@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Madni Traders | Luxury Salon & Beauty</title>
+    <style>
+        :root {
+            --gold: #d4af37;
+            --bg-dark: #0a0a0a;
+            --card-bg: #161616;
+            --text-light: #ffffff;
+            --text-dim: #b0b0b0;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+
+        body { background-color: var(--bg-dark); color: var(--text-light); line-height: 1.6; }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+        /* Navbar */
+        nav { position: fixed; width: 100%; top: 0; background: rgba(10, 10, 10, 0.95); z-index: 1000; padding: 20px 0; border-bottom: 1px solid var(--gold); }
+        nav .container { display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-size: 1.5rem; font-weight: bold; color: var(--gold); letter-spacing: 2px; }
+        .nav-links a { color: var(--text-light); text-decoration: none; margin-left: 20px; font-size: 0.9rem; transition: 0.3s; }
+        .nav-links a:hover { color: var(--gold); }
+
+        /* Hero */
+        .hero { height: 90vh; display: flex; align-items: center; justify-content: center; text-align: center; background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)); }
+        .hero h1 { font-size: 3.5rem; color: var(--gold); margin-bottom: 10px; }
+        .btn-gold { background: var(--gold); color: black; padding: 12px 30px; text-decoration: none; font-weight: bold; border-radius: 5px; display: inline-block; margin-top: 20px; transition: 0.3s; }
+        .btn-gold:hover { background: white; transform: translateY(-3px); }
+
+        /* Sections */
+        section { padding: 80px 0; }
+        h2 { text-align: center; color: var(--gold); margin-bottom: 50px; font-size: 2rem; text-transform: uppercase; letter-spacing: 3px; }
+
+        /* Services Grid */
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .card { background: var(--card-bg); padding: 30px; border: 1px solid #333; text-align: center; transition: 0.3s; }
+        .card:hover { border-color: var(--gold); }
+        .card h3 { color: var(--gold); margin-bottom: 15px; }
+
+        /* Features */
+        .features { display: flex; justify-content: space-around; text-align: center; }
+        .feature-icon { font-size: 3rem; margin-bottom: 15px; }
+
+        /* Gallery */
+        .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .box { height: 200px; background: #222; border: 1px solid var(--gold); display: flex; align-items: center; justify-content: center; }
+
+        /* Testimonials */
+        .testimonials { text-align: center; }
+        .quote { font-style: italic; margin-bottom: 20px; color: var(--text-dim); }
+
+        /* Footer */
+        footer { background: #000; padding: 50px 0; text-align: center; border-top: 1px solid var(--gold); }
+        .footer-info { margin-bottom: 20px; }
+
+        @media (max-width: 768px) { .nav-links { display: none; } }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="container">
+            <div class="logo">MADNI TRADERS</div>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#services">Services</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="container">
+            <h1>Elevate Your Beauty</h1>
+            <p>Experience world-class salon services in the heart of Lahore.</p>
+            <a href="https://wa.me/923214481300" class="btn-gold">Book Your Appointment</a>
+        </div>
+    </section>
+
+    <section id="services">
+        <div class="container">
+            <h2>Our Services</h2>
+            <div class="services-grid">
+                <div class="card"><h3>Haircut & Style</h3><p>Precision cutting tailored to your personality.</p><p><b>PKR 2,500</b></p></div>
+                <div class="card"><h3>Hair Coloring</h3><p>Premium ammonia-free color treatments.</p><p><b>PKR 8,000</b></p></div>
+                <div class="card"><h3>Signature Facial</h3><p>Rejuvenating skin treatment for a glow.</p><p><b>PKR 4,500</b></p></div>
+                <div class="card"><h3>Bridal Makeup</h3><p>Flawless artistry for your big day.</p><p><b>PKR 25,000</b></p></div>
+                <div class="card"><h3>Manicure/Pedicure</h3><p>Hand and foot care for ultimate relaxation.</p><p><b>PKR 3,000</b></p></div>
+                <div class="card"><h3>Spa Therapy</h3><p>Total body relaxation and stress relief.</p><p><b>PKR 6,000</b></p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="why-us">
+        <div class="container">
+            <h2>Why Choose Us</h2>
+            <div class="features">
+                <div><div class="feature-icon">✨</div><h3>Professional Staff</h3></div>
+                <div><div class="feature-icon">🛡️</div><h3>Hygiene Focused</h3></div>
+                <div><div class="feature-icon">💎</div><h3>Premium Products</h3></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <div class="container">
+            <h2>Gallery</h2>
+            <div class="gallery">
+                <div class="box">Salon View</div>
+                <div class="box">Bridal Work</div>
+                <div class="box">Hair Styling</div>
+                <div class="box">Spa Area</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container">
+            <h2>About Us</h2>
+            <p style="text-align: center; max-width: 700px; margin: 0 auto;">Madni Traders brings a fusion of traditional hospitality and modern beauty techniques to Lahore. With over 10 years of experience, we pride ourselves on delivering consistent, high-quality results in a luxurious, serene environment. Your comfort and beauty are our primary goals.</p>
+        </div>
+    </section>
+
+    <section id="testimonials">
+        <div class="container">
+            <h2>Testimonials</h2>
+            <div class="testimonials">
+                <p class="quote">"The best salon experience in Lahore. Truly professional and elegant." - Ayesha K.</p>
+                <p class="quote">"I loved my hair color! The staff is so welcoming and skilled." - Bilal R.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="container">
+            <h3>Visit Madni Traders</h3>
+            <div class="footer-info">
+                <p>Lahore, Pakistan</p>
+                <p>Phone: 0321 4481300</p>
+                <p>Hours: Mon-Sun | 10:00 AM - 9:00 PM</p>
+            </div>
+            <a href="https://wa.me/923214481300" class="btn-gold">WhatsApp Us Now</a>
+        </div>
+    </footer>
+
+</body>
+</html>
