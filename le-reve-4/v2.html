@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Reve | Salon & Beauty Studio - Tipu Road, Lahore</title>
+    <style>
+        /* --- Root Variables & Theme Colors --- */
+        :root {
+            --primary: #FF5E8E;
+            --primary-hover: #E04372;
+            --primary-light: #FFE5EE;
+            --secondary: #8B5CF6;
+            --secondary-light: #F3E8FF;
+            --accent: #FFD166;
+            --accent-light: #FFF9E6;
+            --bg-light: #FFF9FB;
+            --surface: #FFFFFF;
+            --text-dark: #2D3748;
+            --text-muted: #718096;
+            --border-radius-sm: 12px;
+            --border-radius-md: 20px;
+            --border-radius-lg: 32px;
+            --border-radius-pill: 9999px;
+            --shadow-soft: 0 10px 30px rgba(255, 94, 142, 0.08);
+            --shadow-hover: 0 18px 40px rgba(255, 94, 142, 0.18);
+            --shadow-card: 0 8px 24px rgba(149, 157, 165, 0.08);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* --- Reset & Global Styles --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section {
+            padding: 90px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .tag-pill {
+            display: inline-block;
+            padding: 6px 18px;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            border-radius: var(--border-radius-pill);
+            margin-bottom: 12px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 12px;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- Buttons --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 32px;
+            border-radius: var(--border-radius-pill);
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), #FF7B9C);
+            color: white;
+            box-shadow: 0 8px 20px rgba(255, 94, 142, 0.35);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(255, 94, 142, 0.45);
+            background: linear-gradient(135deg, var(--primary-hover), var(--primary));
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: white;
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px rgba(37, 211, 102, 0.4);
+            background: #20BA5A;
+        }
+
+        .btn-secondary {
+            background: var(--surface);
+            color: var(--text-dark);
+            border: 2px solid #E2E8F0;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        /* --- 1. Sticky Navigation Bar --- */
+        .header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 94, 142, 0.1);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo span.highlight {
+            color: var(--primary);
+        }
+
+        .logo-dot {
+            width: 10px;
+            height: 10px;
+            background-color: var(--accent);
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background-color: var(--primary);
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Mobile Nav Toggle Icon */
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-dark);
+        }
+
+        /* --- 2. Hero Section --- */
+        .hero {
+            padding: 70px 0 100px 0;
+            position: relative;
+            background: radial-gradient(circle at 90% 10%, var(--primary-light) 0%, transparent 40%),
+                        radial-gradient(circle at 10% 90%, var(--secondary-light) 0%, transparent 40%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1.15;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 span {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 32px;
+            max-width: 520px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .hero-stats {
+            margin-top: 40px;
+            display: flex;
+            gap: 30px;
+            padding-top: 24px;
+            border-top: 2px dashed #E2E8F0;
+        }
+
+        .stat-item h3 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .stat-item p {
+            font-size: 0.85rem;
+            margin-bottom: 0;
+            font-weight: 600;
+        }
+
+        /* Creative CSS Illustration Graphic for Hero Visual */
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-card-stack {
+            position: relative;
+            width: 100%;
+            max-width: 420px;
+            height: 440px;
+        }
+
+        .main-hero-card {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(145deg, #FFF0F5, #F5E6FF);
+            border-radius: var(--border-radius-lg);
+            border: 4px solid var(--surface);
+            box-shadow: var(--shadow-hover);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .main-hero-card::before {
+            content: '';
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            background: linear-gradient(135deg, rgba(255,94,142,0.2), rgba(139,92,246,0.2));
+            border-radius: 50%;
+            top: -50px;
+            right: -50px;
+        }
+
+        .avatar-circle {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            box-shadow: 0 10px 25px rgba(255,94,142,0.3);
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .floating-badge {
+            position: absolute;
+            background: var(--surface);
+            padding: 12px 20px;
+            border-radius: var(--border-radius-md);
+            box-shadow: var(--shadow-card);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .badge-1 {
+            top: 40px;
+            left: -20px;
+        }
+
+        .badge-2 {
+            bottom: 40px;
+            right: -20px;
+            animation-delay: 2s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* --- 3. Services Section --- */
+        .services {
+            background-color: var(--surface);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--bg-light);
+            border-radius: var(--border-radius-md);
+            padding: 32px;
+            border: 2px solid #F1F5F9;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary-light);
+            box-shadow: var(--shadow-hover);
+            background: var(--surface);
+        }
+
+        .service-icon-box {
+            width: 60px;
+            height: 60px;
+            border-radius: var(--border-radius-sm);
+            background: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+
+        .service-card:hover .service-icon-box {
+            background: var(--primary);
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .service-card h3 {
+            font-size: 1.35rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+        }
+
+        .service-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: 16px;
+            border-top: 1px solid #E2E8F0;
+        }
+
+        .service-price {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .service-price span {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        /* --- 4. Why Choose Us Section --- */
+        .why-us {
+            background: linear-gradient(180deg, var(--bg-light) 0%, #FFF0F5 100%);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 24px;
+        }
+
+        .feature-card {
+            background: var(--surface);
+            padding: 32px 24px;
+            border-radius: var(--border-radius-md);
+            text-align: center;
+            box-shadow: var(--shadow-card);
+            transition: var(--transition);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .feature-shape-icon {
+            width: 70px;
+            height: 70px;
+            margin: 0 auto 20px auto;
+            border-radius: 50%;
+            background: var(--accent-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            position: relative;
+        }
+
+        .feature-card:nth-child(2) .feature-shape-icon { background: var(--primary-light); }
+        .feature-card:nth-child(3) .feature-shape-icon { background: var(--secondary-light); }
+        .feature-card:nth-child(4) .feature-shape-icon { background: #E6F8F6; }
+
+        .feature-card h3 {
+            font-size: 1.15rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* --- 5. Gallery Section --- */
+        .gallery {
+            background-color: var(--surface);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            height: 260px;
+            border-radius: var(--border-radius-md);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            padding: 24px;
+            box-shadow: var(--shadow-card);
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.02);
+            box-shadow: var(--shadow-soft);
+        }
+
+        /* Abstract CSS colored patterns for portfolio images */
+        .gal-1 { background: linear-gradient(135deg, #FF9A9E 0%, #FECFEF 99%); }
+        .gal-2 { background: linear-gradient(120deg, #84FAB0 0%, #8FD3F4 100%); }
+        .gal-3 { background: linear-gradient(120deg, #FCCB90 0%, #D57EEB 100%); }
+        .gal-4 { background: linear-gradient(135deg, #E0C3FC 0%, #8EC5FC 100%); }
+        .gal-5 { background: linear-gradient(120deg, #F6D365 0%, #FDA085 100%); }
+        .gal-6 { background: linear-gradient(135deg, #FFECD2 0%, #FCB69F 100%); }
+
+        .gallery-overlay {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(8px);
+            width: 100%;
+            padding: 16px;
+            border-radius: var(--border-radius-sm);
+            transform: translateY(10px);
+            opacity: 0.9;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .gallery-overlay h4 {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        .gallery-overlay p {
+            font-size: 0.85rem;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* --- 6. Testimonials Section --- */
+        .testimonials {
+            background: var(--bg-light);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .testimonial-card {
+            background: var(--surface);
+            padding: 32px;
+            border-radius: var(--border-radius-md);
+            box-shadow: var(--shadow-card);
+            border: 2px solid #F1F5F9;
+            position: relative;
+        }
+
+        .stars {
+            color: #FFC107;
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+        }
+
+        .testimonial-card p {
+            color: var(--text-dark);
+            font-style: italic;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .client-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .client-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .client-details h4 {
+            font-size: 0.95rem;
+            font-weight: 800;
+        }
+
+        .client-details span {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* --- 7. About Section --- */
+        .about {
+            background-color: var(--surface);
+        }
+
+        .about-box {
+            background: linear-gradient(135deg, #FFF5F8 0%, #F5F0FF 100%);
+            border-radius: var(--border-radius-lg);
+            padding: 60px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            border: 2px solid #FFE5EE;
+        }
+
+        .about-text h2 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            margin-bottom: 16px;
+            color: var(--text-dark);
+        }
+
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+
+        .about-highlights {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .about-check {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 700;
+            font-size: 0.95rem;
+        }
+
+        .about-check-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        .about-visual-box {
+            background: var(--surface);
+            border-radius: var(--border-radius-md);
+            padding: 36px;
+            text-align: center;
+            box-shadow: var(--shadow-card);
+        }
+
+        .about-visual-icon {
+            font-size: 4rem;
+            margin-bottom: 12px;
+        }
+
+        /* --- 8. Contact & Footer Section --- */
+        .contact-footer {
+            background: #1A202C;
+            color: white;
+            padding-top: 80px;
+            padding-bottom: 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-brand h3 {
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 16px;
+            color: white;
+        }
+
+        .footer-brand h3 span {
+            color: var(--primary);
+        }
+
+        .footer-brand p {
+            color: #A0AEC0;
+            margin-bottom: 24px;
+            max-width: 320px;
+        }
+
+        .footer-column h4 {
+            font-size: 1.1rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        .contact-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 16px;
+            color: #CBD5E0;
+            font-size: 0.95rem;
+        }
+
+        .contact-icon {
+            font-size: 1.2rem;
+        }
+
+        .hours-list li {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            color: #CBD5E0;
+            font-size: 0.9rem;
+            border-bottom: 1px dashed #2D3748;
+            padding-bottom: 8px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #2D3748;
+            padding-top: 30px;
+            text-align: center;
+            color: #718096;
+            font-size: 0.85rem;
+        }
+
+        /* Floating Action WhatsApp Button (Fixed) */
+        .float-whatsapp {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background-color: #25D366;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+            z-index: 999;
+            transition: var(--transition);
+        }
+
+        .float-whatsapp:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 30px rgba(37, 211, 102, 0.5);
+        }
+
+        /* --- Responsive Styles --- */
+        @media (max-width: 992px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content p {
+                margin: 0 auto 32px auto;
+            }
+
+            .hero-actions {
+                justify-content: center;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .about-box {
+                grid-template-columns: 1fr;
+                padding: 40px 24px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.6rem;
+            }
+
+            .nav-links {
+                display: none; /* Can be simplified for compact screens */
+            }
+
+            .section {
+                padding: 60px 0;
+            }
+
+            .badge-1, .badge-2 {
+                display: none;
+            }
+
+            .hero-card-stack {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. Sticky Navigation Bar -->
+    <header class="header">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                Le Reve<span class="highlight">.</span><span class="logo-dot"></span>
+            </a>
+            <nav class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#services">Services</a>
+                <a href="#why-us">Why Us</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <a href="https://wa.me/923000000000?text=Hi%20Le%20Reve,%20I%20would%20like%20to%20book%20an%20appointment!" target="_blank" class="btn btn-primary">
+                Book Now 💬
+            </a>
+        </div>
+    </header>
+
+    <!-- 2. Hero Section -->
+    <section id="home" class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <span class="tag-pill">✨ Lahore's Favorite Beauty Destination</span>
+                <h1>Unveil Your Natural <span>Radiance</span> & Elegance</h1>
+                <p>Welcome to Le Reve on Tipu Road, Lahore. Step into a world of vibrant color, relaxing pampering, and world-class beauty expertise tailored just for you.</p>
+                <div class="hero-actions">
+                    <a href="https://wa.me/923000000000?text=Hi%20Le%20Reve,%20I%20want%20to%20book%20an%20appointment!" target="_blank" class="btn btn-whatsapp">
+                        <span>💬 Book via WhatsApp</span>
+                    </a>
+                    <a href="#services" class="btn btn-secondary">Explore Services</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <h3>4.9 ★</h3>
+                        <p>Customer Rating</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>5,000+</h3>
+                        <p>Happy Clients</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>100%</h3>
+                        <p>Organic Products</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <div class="hero-card-stack">
+                    <div class="main-hero-card">
+                        <div class="avatar-circle">🌸</div>
+                        <h3 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 6px;">Le Reve Studio</h3>
+                        <p style="font-size: 0.9rem; color: var(--text-muted);">Tipu Road, Lahore</p>
+                    </div>
+                    <div class="floating-badge badge-1">
+                        <span style="font-size: 1.4rem;">💅</span>
+                        <div>
+                            <div style="font-size: 0.8rem; color: var(--text-muted);">Trending</div>
+                            <div>Luxe Nail Art</div>
+                        </div>
+                    </div>
+                    <div class="floating-badge badge-2">
+                        <span style="font-size: 1.4rem;">💇‍♀️</span>
+                        <div>
+                            <div style="font-size: 0.8rem; color: var(--text-muted);">Certified</div>
+                            <div>Master Stylists</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Why Choose Us Section -->
+    <section id="why-us" class="section why-us">
+        <div class="container">
+            <div class="section-title">
+                <span class="tag-pill">The Le Reve Difference</span>
+                <h2>Why Choose Our Studio</h2>
+                <p>We combine high-end pampering with a warm, friendly ambiance to give you the ultimate self-care experience.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-shape-icon">✨</div>
+                    <h3>Certified Stylists</h3>
+                    <p>Our experienced beauty professionals bring internationally trained skills to every treatment.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-shape-icon">🌿</div>
+                    <h3>Premium Products</h3>
+                    <p>We use only top-tier, dermatologist-approved, skin-friendly and cruelty-free products.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-shape-icon">🧼</div>
+                    <h3>Strict Hygiene</h3>
+                    <p>100% sanitized tools, spotless stations, and single-use towels for your health and peace of mind.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-shape-icon">💖</div>
+                    <h3>Tailored Care</h3>
+                    <p>Personalized consultations before every service to suit your unique features and style preference.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Services Section -->
+    <section id="services" class="section services">
+        <div class="container">
+            <div class="section-title">
+                <span class="tag-pill">Our Service Menu</span>
+                <h2>Popular Treatments & Prices</h2>
+                <p>Indulge in our curated beauty and hair treatments designed to refresh, restore, and illuminate.</p>
+            </div>
+            <div class="services-grid">
+                
+                <!-- Service 1 -->
+                <div class="service-card">
+                    <div>
+                        <div class="service-icon-box">💇‍♀️</div>
+                        <h3>Signature Haircut & Blowdry</h3>
+                        <p>Custom haircut tailored to your face shape, complete with deep hair wash, conditioning, and classic salon blowdry.</p>
+                    </div>
+                    <div class="service-footer">
+                        <div class="service-price">PKR 3,500 <span>/ session</span></div>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card">
+                    <div>
+                        <div class="service-icon-box">🎨</div>
+                        <h3>Balayage & Hair Coloring</h3>
+                        <p>Full dimensional coloring or balayage with high-grade bond protection to keep your hair healthy, vibrant, and soft.</p>
+                    </div>
+                    <div class="service-footer">
+                        <div class="service-price">PKR 14,000 <span>/ starting</span></div>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card">
+                    <div>
+                        <div class="service-icon-box">✨</div>
+                        <h3>Organic Glow Facial</h3>
+                        <p>Deep cleansing, gentle exfoliation, pore extraction, and vitamin infusion to bring back your skin’s natural radiance.</p>
+                    </div>
+                    <div class="service-footer">
+                        <div class="service-price">PKR 5,500 <span>/ session</span></div>
+                    </div>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="service-card">
+                    <div>
+                        <div class="service-icon-box">👑</div>
+                        <h3>Royal Bridal Makeover</h3>
+                        <p>Complete bridal look with high-definition makeup, trial session, skin prep, lash extensions, and intricate hair styling.</p>
+                    </div>
+                    <div class="service-footer">
+                        <div class="service-price">PKR 35,000 <span>/ bridal package</span></div>
+                    </div>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="service-card">
+                    <div>
+                        <div class="service-icon-box">💅</div>
+                        <h3>Luxe Gel Manicure & Pedicure</h3>
+                        <p>Relaxing foot soak, hand scrub, precise cuticle care, relaxing massage, and long-lasting gel polish coating.</p>
+                    </div>
+                    <div class="service-footer">
+                        <div class="service-price">PKR 4,500 <span>/ combo</span></div>
+                    </div>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="service-card">
+                    <div>
+                        <div class="service-icon-box">🌸</div>
+                        <h3>Stress-Relieve Head Spa</h3>
+                        <p>Aromatherapy oil massage, deep conditioning steam treatment, and tension-release neck & shoulder massage.</p>
+                    </div>
+                    <div class="service-footer">
+                        <div class="service-price">PKR 3,000 <span>/ 45 mins</span></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Gallery Section -->
+    <section id="gallery" class="section gallery">
+        <div class="container">
+            <div class="section-title">
+                <span class="tag-pill">Portfolio</span>
+                <h2>Moments of Transformation</h2>
+                <p>A sneak peek at our recent work and the vibrant atmosphere at Le Reve Tipu Road.</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item gal-1">
+                    <div class="gallery-overlay">
+                        <h4>Bridal Hair Artistry</h4>
+                        <p>Classic Updo & Flowers</p>
+                    </div>
+                </div>
+                <div class="gallery-item gal-2">
+                    <div class="gallery-overlay">
+                        <h4>Radiant Skin Glow</h4>
+                        <p>Organic Facial Results</p>
+                    </div>
+                </div>
+                <div class="gallery-item gal-3">
+                    <div class="gallery-overlay">
+                        <h4>Sun-Kissed Balayage</h4>
+                        <p>Custom Color Transformation</p>
+                    </div>
+                </div>
+                <div class="gallery-item gal-4">
+                    <div class="gallery-overlay">
+                        <h4>Trendy Gel Nail Art</h4>
+                        <p>Pastel Aesthetics</p>
+                    </div>
+                </div>
+                <div class="gallery-item gal-5">
+                    <div class="gallery-overlay">
+                        <h4>Glamour Evening Makeup</h4>
+                        <p>Soft Smokey Eyes</p>
+                    </div>
+                </div>
+                <div class="gallery-item gal-6">
+                    <div class="gallery-overlay">
+                        <h4>Cozy Salon Ambience</h4>
+                        <p>Tipu Road Studio</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Testimonials Section -->
+    <section class="section testimonials">
+        <div class="container">
+            <div class="section-title">
+                <span class="tag-pill">Reviews</span>
+                <h2>What Our Clients Say</h2>
+                <p>Read real stories from our valued clients in Lahore.</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"Le Reve made me feel like a queen on my wedding day! The bridal team on Tipu Road listened to exactly what I wanted. Highly recommended!"</p>
+                    <div class="client-info">
+                        <div class="client-avatar">AK</div>
+                        <div class="client-details">
+                            <h4>Ayesha Khan</h4>
+                            <span>Bridal Client</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"The Organic Glow Facial is a lifesaver! My skin felt so soft and radiant immediately after. The atmosphere is super clean, warm, and friendly."</p>
+                    <div class="client-info">
+                        <div class="client-avatar">ZA</div>
+                        <div class="client-details">
+                            <h4>Zara Ahmed</h4>
+                            <span>Regular Visitor</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"Best hair color session I've ever had in Lahore! My balayage turned out so smooth and glossy without damaging my hair. Will definitely return."</p>
+                    <div class="client-info">
+                        <div class="client-avatar">FH</div>
+                        <div class="client-details">
+                            <h4>Fatima Hassan</h4>
+                            <span>Hair Care Client</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. About Section -->
+    <section id="about" class="section about">
+        <div class="container">
+            <div class="about-box">
+                <div class="about-text">
+                    <span class="tag-pill">About Le Reve</span>
+                    <h2>Where Beauty Meets Comfort</h2>
+                    <p>Located on Tipu Road, Lahore, <strong>Le Reve</strong> was born out of a passion to provide women with a peaceful retreat for all their beauty needs. "Le Reve" translates to <em>The Dream</em> — and that is precisely what we aim to deliver: a dreamlike experience of beauty, relaxation, and self-care.</p>
+                    <p>Whether you're stopping by for a quick nail retouch or preparing for your special wedding day, our team ensures every visit leaves you refreshed and glowing.</p>
+                    
+                    <div class="about-highlights">
+                        <div class="about-check">
+                            <span class="about-check-icon">✓</span> Comfortable Environment
+                        </div>
+                        <div class="about-check">
+                            <span class="about-check-icon">✓</span> Friendly Trained Staff
+                        </div>
+                        <div class="about-check">
+                            <span class="about-check-icon">✓</span> Premium Hygiene Standards
+                        </div>
+                        <div class="about-check">
+                            <span class="about-check-icon">✓</span> Easy WhatsApp Booking
+                        </div>
+                    </div>
+                </div>
+                <div class="about-visual-box">
+                    <div class="about-visual-icon">🌺</div>
+                    <h3 style="font-size: 1.4rem; font-weight: 800; margin-bottom: 8px;">Visit Us Today</h3>
+                    <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 20px;">Experience Lahore's warm beauty lounge on Tipu Road.</p>
+                    <a href="https://wa.me/923000000000?text=Hi%20Le%20Reve,%20I'd%20like%20to%20know%20more%20about%20your%20services" target="_blank" class="btn btn-primary">
+                        Connect with Us
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Contact & Footer Section -->
+    <footer id="contact" class="contact-footer">
+        <div class="container">
+            <div class="footer-grid">
+                
+                <div class="footer-brand">
+                    <h3>Le Reve<span>.</span></h3>
+                    <p>Your sanctuary for hair, skin, nails, and bridal beauty in Lahore. Step in and step out glowing.</p>
+                    <a href="https://wa.me/923000000000?text=Hi%20Le%20Reve,%20I'd%20like%20to%20book%20an%20appointment" target="_blank" class="btn btn-whatsapp">
+                        <span>💬 Quick WhatsApp Booking</span>
+                    </a>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Contact Info</h4>
+                    <ul class="contact-list">
+                        <li>
+                            <span class="contact-icon">📍</span>
+                            <span>Tipu Road, Lahore, Pakistan</span>
+                        </li>
+                        <li>
+                            <span class="contact-icon">💬</span>
+                            <span>WhatsApp Booking Available</span>
+                        </li>
+                        <li>
+                            <span class="contact-icon">✨</span>
+                            <span>Walk-ins & Appointments Welcome</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Business Hours</h4>
+                    <ul class="hours-list">
+                        <li><span>Monday - Thursday</span> <span>11:00 AM - 8:00 PM</span></li>
+                        <li><span>Friday - Saturday</span> <span>11:00 AM - 9:00 PM</span></li>
+                        <li><span>Sunday</span> <span>12:00 PM - 8:00 PM</span></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 Le Reve Beauty Salon - Tipu Road, Lahore. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Fixed Floating WhatsApp Button -->
+    <a href="https://wa.me/923000000000?text=Hi%20Le%20Reve,%20I'd%20like%20to%20book%20an%20appointment!" target="_blank" class="float-whatsapp" title="Book via WhatsApp">
+        💬
+    </a>
+
+</body>
+</html>
