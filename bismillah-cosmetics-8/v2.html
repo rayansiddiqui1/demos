@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bismillah Cosmetics & Beauty Lounge | Lahore</title>
+  <style>
+    :root {
+      --primary: #E63968;
+      --primary-light: #FF85A2;
+      --primary-soft: #FFF0F4;
+      --secondary: #FF8A65;
+      --secondary-soft: #FFF3EF;
+      --accent-yellow: #FFD166;
+      --accent-mint: #E8F8F5;
+      --accent-purple: #F3E8FF;
+      --text-dark: #2B2129;
+      --text-muted: #6E5D68;
+      --white: #FFFFFF;
+      --bg-cream: #FAF6F4;
+      --radius-sm: 14px;
+      --radius-md: 22px;
+      --radius-lg: 32px;
+      --radius-pill: 9999px;
+      --shadow-soft: 0 10px 30px rgba(230, 57, 104, 0.08);
+      --shadow-hover: 0 18px 36px rgba(230, 57, 104, 0.16);
+      --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Top Sticky Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+      border-bottom: 2px solid var(--primary-soft);
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 78px;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.5px;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: var(--white);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      box-shadow: 0 4px 10px rgba(230, 57, 104, 0.25);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      padding: 8px 18px;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+      background-color: var(--primary-soft);
+    }
+
+    .nav-cta {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: var(--white) !important;
+      box-shadow: 0 4px 14px rgba(230, 57, 104, 0.25);
+    }
+
+    .nav-cta:hover {
+      opacity: 0.95;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(230, 57, 104, 0.35);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 32px;
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 1rem;
+      transition: var(--transition);
+      cursor: pointer;
+      border: none;
+      text-align: center;
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: var(--white);
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.3);
+    }
+
+    .btn-whatsapp:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 12px 28px rgba(37, 211, 102, 0.4);
+    }
+
+    .btn-secondary {
+      background-color: var(--white);
+      color: var(--primary);
+      border: 2px solid var(--primary-soft);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--primary-soft);
+      transform: translateY(-3px);
+    }
+
+    /* Section Styling */
+    section {
+      padding: 80px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 52px;
+    }
+
+    .tag-badge {
+      display: inline-block;
+      padding: 6px 16px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-radius: var(--radius-pill);
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 2.3rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      letter-spacing: -0.5px;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      padding: 80px 0 100px;
+      background: radial-gradient(circle at 85% 20%, #FFE6EE 0%, rgba(255, 255, 255, 0) 60%),
+                  radial-gradient(circle at 10% 80%, #FFF2EB 0%, rgba(255, 255, 255, 0) 50%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .hero-content h1 {
+      font-size: 3.3rem;
+      line-height: 1.15;
+      font-weight: 900;
+      letter-spacing: -1px;
+      margin-bottom: 20px;
+    }
+
+    .hero-content h1 span {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-tagline {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      margin-bottom: 34px;
+      max-width: 500px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .hero-showcase {
+      position: relative;
+    }
+
+    .hero-visual-card {
+      background: linear-gradient(145deg, #FFE8EF, #FFF6F0);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      position: relative;
+      box-shadow: var(--shadow-soft);
+      border: 3px solid var(--white);
+      text-align: center;
+    }
+
+    .hero-visual-icon {
+      font-size: 4rem;
+      margin-bottom: 20px;
+      display: inline-block;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-12px); }
+    }
+
+    .hero-floating-bubble {
+      position: absolute;
+      background: var(--white);
+      padding: 14px 22px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      font-weight: 700;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .bubble-1 {
+      top: -20px;
+      left: -20px;
+      color: var(--primary);
+    }
+
+    .bubble-2 {
+      bottom: -20px;
+      right: -10px;
+      color: #128C7E;
+    }
+
+    /* Services Section */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 28px;
+    }
+
+    .service-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      padding: 34px 28px;
+      box-shadow: var(--shadow-soft);
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(230, 57, 104, 0.07);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 5px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .service-card:hover::before {
+      opacity: 1;
+    }
+
+    .service-icon-box {
+      width: 58px;
+      height: 58px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+
+    .service-card h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--text-dark);
+    }
+
+    .service-card p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+
+    .service-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 18px;
+      border-top: 1px solid #F6EDEE;
+    }
+
+    .service-price {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .service-tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      background-color: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    /* Why Choose Us */
+    .why-us {
+      background: linear-gradient(180deg, #FFFFFF 0%, #FFF5F7 100%);
+      border-radius: var(--radius-lg);
+      margin: 40px auto;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 26px;
+    }
+
+    .feature-box {
+      background: var(--white);
+      padding: 30px 24px;
+      border-radius: var(--radius-md);
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      transition: var(--transition);
+    }
+
+    .feature-box:hover {
+      transform: translateY(-5px);
+    }
+
+    .feature-icon-circle {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 18px;
+      background: var(--primary-soft);
+      border-radius: var(--radius-pill);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+    }
+
+    .feature-box h4 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .feature-box p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Portfolio / Gallery Section */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .gallery-card {
+      border-radius: var(--radius-md);
+      height: 250px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .gallery-card:hover {
+      transform: scale(1.03);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(30, 20, 25, 0.75) 10%, rgba(0, 0, 0, 0) 70%);
+      z-index: 1;
+    }
+
+    .gallery-content {
+      position: relative;
+      z-index: 2;
+      color: var(--white);
+    }
+
+    .gallery-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(8px);
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .gallery-card h4 {
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    /* Gradients for Gallery Placeholders */
+    .gallery-item-1 { background: linear-gradient(135deg, #FF9A9E, #FECFEF); }
+    .gallery-item-2 { background: linear-gradient(135deg, #A18CD1, #FBC2EB); }
+    .gallery-item-3 { background: linear-gradient(135deg, #84FAB0, #8FD3F4); }
+    .gallery-item-4 { background: linear-gradient(135deg, #FFECD2, #FCB69F); }
+    .gallery-item-5 { background: linear-gradient(135deg, #F6D365, #FDA085); }
+    .gallery-item-6 { background: linear-gradient(135deg, #E0C3FC, #8EC5FC); }
+
+    /* Testimonials */
+    .testimonials {
+      background-color: var(--white);
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 26px;
+    }
+
+    .review-card {
+      background: var(--bg-cream);
+      border-radius: var(--radius-md);
+      padding: 32px 28px;
+      position: relative;
+      border: 1px solid rgba(230, 57, 104, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .star-rating {
+      color: #FFB300;
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+      letter-spacing: 2px;
+    }
+
+    .review-text {
+      font-size: 0.98rem;
+      color: var(--text-dark);
+      font-style: italic;
+      margin-bottom: 22px;
+      line-height: 1.6;
+    }
+
+    .reviewer-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .reviewer-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .reviewer-details h5 {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .reviewer-details span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* About Section */
+    .about-card {
+      background: linear-gradient(135deg, #FFF0F4 0%, #FFF7EE 100%);
+      border-radius: var(--radius-lg);
+      padding: 56px 48px;
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .about-details h2 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      margin-bottom: 18px;
+      line-height: 1.25;
+    }
+
+    .about-details p {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      line-height: 1.7;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .stat-pill {
+      background: var(--white);
+      padding: 22px 18px;
+      border-radius: var(--radius-md);
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+    }
+
+    .stat-pill .num {
+      display: block;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--primary);
+    }
+
+    .stat-pill .desc {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Contact & Footer Section */
+    .footer {
+      background-color: #21171E;
+      color: var(--white);
+      padding: 70px 0 30px;
+      position: relative;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 50px;
+    }
+
+    .footer-col h4 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--white);
+      position: relative;
+      display: inline-block;
+    }
+
+    .footer-col h4::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 30px;
+      height: 3px;
+      background: var(--primary);
+      border-radius: var(--radius-pill);
+    }
+
+    .footer-about p {
+      color: #C0B4BE;
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    .info-list {
+      list-style: none;
+    }
+
+    .info-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+      color: #E2D9E0;
+      font-size: 0.95rem;
+    }
+
+    .info-icon {
+      font-size: 1.2rem;
+      line-height: 1.2;
+    }
+
+    .hours-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: var(--radius-pill);
+      font-size: 0.75rem;
+      margin-top: 4px;
+      color: var(--accent-yellow);
+    }
+
+    .copyright {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding-top: 28px;
+      text-align: center;
+      font-size: 0.88rem;
+      color: #9E8F9B;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-tagline {
+        margin: 0 auto 30px;
+      }
+      .hero-actions {
+        justify-content: center;
+      }
+      .about-card {
+        grid-template-columns: 1fr;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .navbar .nav-links {
+        display: none;
+      }
+      .hero-content h1 {
+        font-size: 2.4rem;
+      }
+      .section-title {
+        font-size: 1.9rem;
+      }
+      .about-card {
+        padding: 32px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navbar -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="brand-logo">
+        <span class="brand-badge">✨</span>
+        <span>Bismillah Cosmetics</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="https://wa.me/?text=Hello%20Bismillah%20Cosmetics%2C%20I%20would%20like%20to%20book%20an%20appointment" class="nav-cta" target="_blank">Book Now</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header id="home" class="hero">
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <span class="tag-badge">🌿 Lahore's Premium Beauty Studio</span>
+        <h1>Enhance Your Natural <span>Glow &amp; Charm</span></h1>
+        <p class="hero-tagline">
+          Step into a vibrant world of bespoke bridal transformations, refreshing skincare, and professional styling designed to bring out your best self.
+        </p>
+        <div class="hero-actions">
+          <a href="https://wa.me/?text=Hello%20Bismillah%20Cosmetics%2C%20I%20would%20like%20to%20book%20an%20appointment" target="_blank" class="btn btn-whatsapp">
+            <span>💬 Book on WhatsApp</span>
+          </a>
+          <a href="#services" class="btn btn-secondary">
+            <span>Explore Services</span>
+          </a>
+        </div>
+      </div>
+      <div class="hero-showcase">
+        <div class="hero-floating-bubble bubble-1">
+          <span>🌸 100% Halal &amp; Safe Care</span>
+        </div>
+        <div class="hero-visual-card">
+          <div class="hero-visual-icon">💄</div>
+          <h3 style="font-size: 1.4rem; font-weight: 800; margin-bottom: 8px;">Signature Studio</h3>
+          <p style="color: var(--text-muted); font-size: 0.95rem;">Empowering Lahore with confident beauty, soft glam, and rejuvenating spa sessions.</p>
+        </div>
+        <div class="hero-floating-bubble bubble-2">
+          <span>⭐ 4.9 Rating in Lahore</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Services Section -->
+  <section id="services">
+    <div class="container">
+      <div class="section-header">
+        <span class="tag-badge">Our Pampering Menu</span>
+        <h2 class="section-title">Beauty &amp; Salon Services</h2>
+        <p class="section-subtitle">Specially curated treatments administered with premium, skin-safe products by seasoned beauty experts.</p>
+      </div>
+
+      <div class="services-grid">
+        <!-- Service 1 -->
+        <div class="service-card">
+          <div>
+            <div class="service-icon-box" style="background-color: #FFE6ED; color: var(--primary);">👰</div>
+            <h3>Bridal &amp; Valima Makeup</h3>
+            <p>Complete HD bridal look tailored to your complexion, featuring 3D lashes, airbrush contour, and traditional dupatta setting.</p>
+          </div>
+          <div class="service-footer">
+            <span class="service-price">PKR 35,000</span>
+            <span class="service-tag">Bridal Suite</span>
+          </div>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="service-card">
+          <div>
+            <div class="service-icon-box" style="background-color: var(--accent-mint); color: #0E9F6E;">✨</div>
+            <h3>HydraGlow Facial</h3>
+            <p>Deep pore extraction, hyaluronic acid infusion, and cooling collagen masks for immediate radiance and glass-like skin.</p>
+          </div>
+          <div class="service-footer">
+            <span class="service-price">PKR 6,500</span>
+            <span class="service-tag">Facial Care</span>
+          </div>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="service-card">
+          <div>
+            <div class="service-icon-box" style="background-color: #FFF3E0; color: var(--secondary);">💇‍♀️</div>
+            <h3>Hair Cut &amp; Gloss Blowdry</h3>
+            <p>Bespoke haircut customized to your face shape, followed by deep conditioning and an ultra-bouncy blowout finish.</p>
+          </div>
+          <div class="service-footer">
+            <span class="service-price">PKR 3,500</span>
+            <span class="service-tag">Hair Styling</span>
+          </div>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="service-card">
+          <div>
+            <div class="service-icon-box" style="background-color: var(--accent-purple); color: #8B5CF6;">🎨</div>
+            <h3>Balayage &amp; Hair Color</h3>
+            <p>Seamless hand-painted color blends, rich chocolate browns, caramel highlights, and nourishing post-color gloss seals.</p>
+          </div>
+          <div class="service-footer">
+            <span class="service-price">PKR 14,000</span>
+            <span class="service-tag">Hair Color</span>
+          </div>
+        </div>
+
+        <!-- Service 5 -->
+        <div class="service-card">
+          <div>
+            <div class="service-icon-box" style="background-color: #E0F2FE; color: #0284C7;">💅</div>
+            <h3>Deluxe Rose Mani-Pedi</h3>
+            <p>Petal-infused milk soak, organic sugar scrub exfoliation, dead skin removal, and long-lasting glossy gel polish.</p>
+          </div>
+          <div class="service-footer">
+            <span class="service-price">PKR 4,200</span>
+            <span class="service-tag">Nails &amp; Spa</span>
+          </div>
+        </div>
+
+        <!-- Service 6 -->
+        <div class="service-card">
+          <div>
+            <div class="service-icon-box" style="background-color: #FDF2E9; color: #D97706;">🧖‍♀️</div>
+            <h3>Relaxing Herbal Spa &amp; Polish</h3>
+            <p>Full body herbal polishing with jasmine essential oils to relieve everyday tension and restore smooth, luminous skin.</p>
+          </div>
+          <div class="service-footer">
+            <span class="service-price">PKR 7,500</span>
+            <span class="service-tag">Body Spa</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="why-us">
+    <div class="container">
+      <div class="section-header">
+        <span class="tag-badge">The Bismillah Standard</span>
+        <h2 class="section-title">Why Beauties in Lahore Love Us</h2>
+        <p class="section-subtitle">We believe beauty should be uplifting, clean, and customized to reflect your individuality.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-box">
+          <div class="feature-icon-circle">👩‍🎨</div>
+          <h4>Certified Stylists</h4>
+          <p>Trained by renowned makeup artists and dermatological specialists.</p>
+        </div>
+        <div class="feature-box">
+          <div class="feature-icon-circle">🌿</div>
+          <h4>100% Pure &amp; Safe</h4>
+          <p>Skin-tested, non-toxic, and premium branded cosmetics on every client.</p>
+        </div>
+        <div class="feature-box">
+          <div class="feature-icon-circle">🫧</div>
+          <h4>Pristine Hygiene</h4>
+          <p>Sterilized tools, single-use disposables, and a spotless sanctuary.</p>
+        </div>
+        <div class="feature-box">
+          <div class="feature-icon-circle">☕</div>
+          <h4>Warm Hospitality</h4>
+          <p>A welcoming, comfortable space with complimentary tea and personal care.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio / Gallery -->
+  <section id="gallery">
+    <div class="container">
+      <div class="section-header">
+        <span class="tag-badge">Our Portfolio</span>
+        <h2 class="section-title">Glimpses of Glamour</h2>
+        <p class="section-subtitle">Real results, radiant brides, and refreshed smiles crafted right here in our salon.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-card gallery-item-1">
+          <div class="gallery-overlay"></div>
+          <div class="gallery-content">
+            <span class="gallery-badge">Bridal Look</span>
+            <h4>Royal Mehndi Glam</h4>
+          </div>
+        </div>
+        <div class="gallery-card gallery-item-2">
+          <div class="gallery-overlay"></div>
+          <div class="gallery-content">
+            <span class="gallery-badge">Color Studio</span>
+            <h4>Caramel Balayage Blend</h4>
+          </div>
+        </div>
+        <div class="gallery-card gallery-item-3">
+          <div class="gallery-overlay"></div>
+          <div class="gallery-content">
+            <span class="gallery-badge">Skin Bar</span>
+            <h4>Post-Hydra Skin Glow</h4>
+          </div>
+        </div>
+        <div class="gallery-card gallery-item-4">
+          <div class="gallery-overlay"></div>
+          <div class="gallery-content">
+            <span class="gallery-badge">Nails</span>
+            <h4>French Ombre Acrylics</h4>
+          </div>
+        </div>
+        <div class="gallery-card gallery-item-5">
+          <div class="gallery-overlay"></div>
+          <div class="gallery-content">
+            <span class="gallery-badge">Party Look</span>
+            <h4>Soft Smokey Evening Eyes</h4>
+          </div>
+        </div>
+        <div class="gallery-card gallery-item-6">
+          <div class="gallery-overlay"></div>
+          <div class="gallery-content">
+            <span class="gallery-badge">Hair Spa</span>
+            <h4>Silky Keratin Treatment</h4>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Customer Testimonials -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <span class="tag-badge">Kind Words</span>
+        <h2 class="section-title">Loved by Our Clients</h2>
+        <p class="section-subtitle">Hear what our beloved clients in Lahore have to say about their transformations.</p>
+      </div>
+
+      <div class="reviews-grid">
+        <!-- Review 1 -->
+        <div class="review-card">
+          <div>
+            <div class="star-rating">★★★★★</div>
+            <p class="review-text">"I booked Bismillah Cosmetics for my Barat day and I cannot thank them enough! The makeup was so lightweight yet completely picture-perfect all evening. Truly the best bridal team in Lahore!"</p>
+          </div>
+          <div class="reviewer-info">
+            <div class="reviewer-avatar">AK</div>
+            <div class="reviewer-details">
+              <h5>Ayesha Khan</h5>
+              <span>Gulberg, Lahore</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="review-card">
+          <div>
+            <div class="star-rating">★★★★★</div>
+            <p class="review-text">"Their HydraGlow Facial gave my tired skin an incredible bounce. The staff is polite, the atmosphere smells heavenly, and they never rush you through treatments. Highly recommended!"</p>
+          </div>
+          <div class="reviewer-info">
+            <div class="reviewer-avatar">FZ</div>
+            <div class="reviewer-details">
+              <h5>Fatima Zahra</h5>
+              <span>DHA Phase 5, Lahore</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="review-card">
+          <div>
+            <div class="star-rating">★★★★★</div>
+            <p class="review-text">"Got my hair colored and styled here for an event. The caramel tones turned out even better than the reference picture I showed them! My hair feels smooth and super shiny."</p>
+          </div>
+          <div class="reviewer-info">
+            <div class="reviewer-avatar">SM</div>
+            <div class="reviewer-details">
+              <h5>Sana Malik</h5>
+              <span>Model Town, Lahore</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <div class="container">
+      <div class="about-card">
+        <div class="about-details">
+          <span class="tag-badge">About Us</span>
+          <h2>Where Grace Meets Precision</h2>
+          <p>
+            Established in the heart of Lahore, <strong>Bismillah Cosmetics</strong> was born from a passion to provide women with a relaxing, cheerful space where they can embrace self-care without compromise.
+          </p>
+          <p>
+            From radiant bridal styling to refreshing weekly facials, our salon pairs high-grade cosmetic formulations with authentic personal care. We are committed to making every client feel cherished, confident, and utterly radiant.
+          </p>
+        </div>
+        <div class="about-stats">
+          <div class="stat-pill">
+            <span class="num">1,200+</span>
+            <span class="desc">Happy Clients</span>
+          </div>
+          <div class="stat-pill">
+            <span class="num">6+</span>
+            <span class="desc">Years of Glow</span>
+          </div>
+          <div class="stat-pill">
+            <span class="num">100%</span>
+            <span class="desc">Quality Products</span>
+          </div>
+          <div class="stat-pill">
+            <span class="num">5★</span>
+            <span class="desc">Service Rating</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Footer Section -->
+  <footer id="contact" class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Col 1 -->
+        <div class="footer-col footer-about">
+          <div class="brand-logo" style="margin-bottom: 16px; color: #FFF;">
+            <span class="brand-badge">✨</span>
+            <span>Bismillah Cosmetics</span>
+          </div>
+          <p>
+            Your trusted beauty lounge in Lahore for bridal aesthetics, modern haircare, and skin restoration. Visit us and experience hospitality designed around you.
+          </p>
+          <a href="https://wa.me/?text=Hello%20Bismillah%20Cosmetics%2C%20I%20would%20like%20to%20inquire%20about%20your%20services" target="_blank" class="btn btn-whatsapp" style="padding: 10px 22px; font-size: 0.9rem;">
+            <span>💬 Chat on WhatsApp</span>
+          </a>
+        </div>
+
+        <!-- Col 2 -->
+        <div class="footer-col">
+          <h4>Visit Our Salon</h4>
+          <ul class="info-list">
+            <li>
+              <span class="info-icon">📍</span>
+              <div>
+                <strong>Location:</strong><br>
+                Main Boulevard, Lahore, Punjab, Pakistan
+              </div>
+            </li>
+            <li>
+              <span class="info-icon">📱</span>
+              <div>
+                <strong>Inquiries &amp; Bookings:</strong><br>
+                Available instantly via WhatsApp
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Col 3 -->
+        <div class="footer-col">
+          <h4>Business Hours</h4>
+          <ul class="info-list">
+            <li>
+              <span class="info-icon">🕒</span>
+              <div>
+                <strong>Monday – Saturday:</strong><br>
+                10:30 AM – 8:00 PM<br>
+                <span class="hours-badge">Appointments Preferred</span>
+              </div>
+            </li>
+            <li>
+              <span class="info-icon">🌸</span>
+              <div>
+                <strong>Sunday:</strong><br>
+                12:00 PM – 7:00 PM<br>
+                <span class="hours-badge">Bridal Bookings Only</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="copyright">
+        <p>&copy; 2025 Bismillah Cosmetics. All Rights Reserved. Crafted with care in Lahore.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
