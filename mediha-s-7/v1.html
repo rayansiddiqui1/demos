@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mediha's | Luxury Salon &amp; Beauty Suite Lahore</title>
+    <style>
+        /* --- RESET & VARIABLES --- */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --bg-primary: #0a0a0c;
+            --bg-secondary: #121216;
+            --bg-card: #18181f;
+            --bg-card-hover: #22222c;
+            
+            --gold-primary: #d4af37;
+            --gold-light: #f3e5ab;
+            --gold-dark: #aa820a;
+            --gold-gradient: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #997509 100%);
+            --gold-border: rgba(212, 175, 55, 0.25);
+            
+            --text-main: #f4f4f6;
+            --text-muted: #a1a1aa;
+            
+            --font-serif: 'Playfair Display', 'Georgia', 'Times New Roman', serif;
+            --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-primary);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            line-height: 1.6;
+        }
+
+        body {
+            overflow-x: hidden;
+        }
+
+        /* --- TYPOGRAPHY UTILITIES --- */
+        h1, h2, h3, .brand-font {
+            font-family: var(--font-serif);
+            letter-spacing: 0.5px;
+        }
+
+        .gold-text {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto 3rem auto;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+        }
+
+        .gold-divider {
+            height: 2px;
+            width: 60px;
+            background: var(--gold-gradient);
+            margin: 1rem auto 1.5rem auto;
+            border-radius: 2px;
+        }
+
+        /* --- BUTTONS --- */
+        .btn-gold {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            background: var(--gold-gradient);
+            color: #000000;
+            font-weight: 700;
+            padding: 0.9rem 2rem;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: var(--transition);
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.25);
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+            filter: brightness(1.1);
+        }
+
+        .btn-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background: transparent;
+            color: var(--gold-light);
+            font-weight: 600;
+            padding: 0.85rem 1.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: var(--transition);
+            border: 1px solid var(--gold-primary);
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .btn-outline:hover {
+            background: rgba(212, 175, 55, 0.1);
+            color: #ffffff;
+            border-color: var(--gold-light);
+            transform: translateY(-2px);
+        }
+
+        /* --- 1. STICKY NAVBAR --- */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(10, 10, 12, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--gold-border);
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: var(--text-main);
+            letter-spacing: 1px;
+        }
+
+        .brand-logo span {
+            color: var(--gold-primary);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background: var(--gold-gradient);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--gold-light);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* --- 2. HERO SECTION --- */
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 4rem 1.5rem;
+            position: relative;
+            background: 
+                radial-gradient(circle at 50% 30%, rgba(212, 175, 55, 0.08) 0%, transparent 60%),
+                radial-gradient(circle at 80% 80%, rgba(24, 24, 31, 0.8) 0%, transparent 50%),
+                linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: repeating-linear-gradient(45deg, rgba(212, 175, 55, 0.015) 0px, rgba(212, 175, 55, 0.015) 2px, transparent 2px, transparent 8px);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 850px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            border: 1px solid var(--gold-border);
+            background: rgba(212, 175, 55, 0.05);
+            padding: 0.4rem 1.2rem;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--gold-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            line-height: 1.15;
+            margin-bottom: 1.2rem;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 650px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* --- 3. SERVICES SECTION --- */
+        .services-section {
+            padding: 6rem 5%;
+            background-color: var(--bg-secondary);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: var(--bg-card);
+            border: 1px solid var(--gold-border);
+            border-radius: 12px;
+            padding: 2.2rem;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 3px;
+            background: var(--gold-gradient);
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-7px);
+            background: var(--bg-card-hover);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+            border-color: rgba(212, 175, 55, 0.5);
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-icon {
+            font-size: 2.2rem;
+            margin-bottom: 1.2rem;
+            display: inline-block;
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            color: var(--text-main);
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .service-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 1rem;
+            margin-top: auto;
+        }
+
+        .service-price {
+            font-family: var(--font-serif);
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--gold-light);
+        }
+
+        .service-book-link {
+            color: var(--gold-primary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: var(--transition);
+        }
+
+        .service-book-link:hover {
+            color: #ffffff;
+        }
+
+        /* --- 4. WHY CHOOSE US SECTION --- */
+        .features-section {
+            padding: 6rem 5%;
+            background: var(--bg-primary);
+            position: relative;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-box {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            background: rgba(24, 24, 31, 0.4);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 12px;
+            transition: var(--transition);
+        }
+
+        .feature-box:hover {
+            border-color: var(--gold-primary);
+            transform: translateY(-5px);
+            background: rgba(24, 24, 31, 0.8);
+        }
+
+        .feature-shape {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 1.5rem auto;
+            border: 1px solid var(--gold-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            background: radial-gradient(circle, rgba(212,175,55,0.15) 0%, transparent 70%);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.1);
+        }
+
+        .feature-box h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            color: var(--gold-light);
+        }
+
+        .feature-box p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* --- 5. GALLERY SECTION --- */
+        .gallery-section {
+            padding: 6rem 5%;
+            background: var(--bg-secondary);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 280px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 1px solid var(--gold-border);
+            cursor: pointer;
+        }
+
+        /* Pure CSS Colored Art Placeholders */
+        .art-placeholder {
+            width: 100%;
+            height: 100%;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .art-1 {
+            background: radial-gradient(circle at 30% 30%, #3a2d10 0%, #121118 70%),
+                        linear-gradient(135deg, rgba(212, 175, 55, 0.2), transparent);
+        }
+
+        .art-2 {
+            background: radial-gradient(circle at 70% 40%, #2a1824 0%, #0d0d12 70%),
+                        linear-gradient(45deg, rgba(212, 175, 55, 0.15), transparent);
+        }
+
+        .art-3 {
+            background: radial-gradient(circle at 50% 50%, #1b2838 0%, #0a0a0d 80%),
+                        linear-gradient(180deg, rgba(212, 175, 55, 0.2), transparent);
+        }
+
+        .art-4 {
+            background: radial-gradient(circle at 20% 80%, #342813 0%, #14141a 70%),
+                        linear-gradient(90deg, rgba(212, 175, 55, 0.15), transparent);
+        }
+
+        .art-5 {
+            background: radial-gradient(circle at 80% 20%, #241d2d 0%, #0c0c10 70%),
+                        linear-gradient(225deg, rgba(212, 175, 55, 0.2), transparent);
+        }
+
+        .art-6 {
+            background: radial-gradient(circle at 40% 60%, #382518 0%, #0f0f14 70%),
+                        linear-gradient(315deg, rgba(212, 175, 55, 0.15), transparent);
+        }
+
+        .art-pattern {
+            position: absolute;
+            inset: 15px;
+            border: 1px dashed rgba(212, 175, 55, 0.3);
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 1rem;
+            background: rgba(10, 10, 12, 0.4);
+            backdrop-filter: blur(4px);
+            transition: var(--transition);
+        }
+
+        .art-pattern span {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .art-pattern h4 {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            color: var(--gold-light);
+            letter-spacing: 1px;
+        }
+
+        .gallery-item:hover .art-placeholder {
+            transform: scale(1.05);
+        }
+
+        .gallery-item:hover .art-pattern {
+            background: rgba(10, 10, 12, 0.7);
+            border-style: solid;
+            border-color: var(--gold-primary);
+        }
+
+        /* --- 6. TESTIMONIALS SECTION --- */
+        .testimonials-section {
+            padding: 6rem 5%;
+            background: var(--bg-primary);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .testimonial-card {
+            background: var(--bg-card);
+            border: 1px solid var(--gold-border);
+            padding: 2rem;
+            border-radius: 12px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .stars {
+            color: var(--gold-primary);
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            letter-spacing: 2px;
+        }
+
+        .testimonial-text {
+            color: var(--text-muted);
+            font-style: italic;
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.7;
+        }
+
+        .client-info {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 1rem;
+        }
+
+        .client-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--gold-gradient);
+            color: #000000;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-family: var(--font-serif);
+        }
+
+        .client-details h4 {
+            font-size: 0.95rem;
+            color: var(--text-main);
+        }
+
+        .client-details span {
+            font-size: 0.75rem;
+            color: var(--gold-primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* --- 7. ABOUT SECTION --- */
+        .about-section {
+            padding: 6rem 5%;
+            background: var(--bg-secondary);
+            position: relative;
+        }
+
+        .about-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border: 1px solid var(--gold-border);
+            border-radius: 16px;
+            padding: 3.5rem 3rem;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+        }
+
+        .about-container::before {
+            content: '“';
+            position: absolute;
+            top: 10px;
+            left: 30px;
+            font-family: var(--font-serif);
+            font-size: 8rem;
+            color: rgba(212, 175, 55, 0.08);
+            line-height: 1;
+            pointer-events: none;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto 2rem auto;
+        }
+
+        .about-highlights {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(212, 175, 55, 0.15);
+        }
+
+        .stat-item h3 {
+            font-size: 2rem;
+            color: var(--gold-light);
+        }
+
+        .stat-item p {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+        }
+
+        /* --- 8. CONTACT & FOOTER SECTION --- */
+        .footer-section {
+            background: var(--bg-primary);
+            border-top: 1px solid var(--gold-border);
+            padding: 5rem 5% 2rem 5%;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto 4rem auto;
+        }
+
+        .footer-col h4 {
+            font-family: var(--font-serif);
+            font-size: 1.3rem;
+            color: var(--gold-light);
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-col h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background: var(--gold-primary);
+        }
+
+        .footer-info-list {
+            list-style: none;
+        }
+
+        .footer-info-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .footer-info-list span {
+            color: var(--gold-primary);
+            font-size: 1.1rem;
+        }
+
+        .hours-table {
+            width: 100%;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .hours-table td {
+            padding: 0.4rem 0;
+        }
+
+        .hours-table td:last-child {
+            text-align: right;
+            color: var(--text-main);
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* --- RESPONSIVE STYLES --- */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 1rem;
+            }
+
+            .nav-links {
+                gap: 1.2rem;
+                flex-wrap: wrap;
+                justify-content: center;
+                font-size: 0.8rem;
+            }
+
+            .hero {
+                min-height: 75vh;
+                padding: 3rem 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .about-container {
+                padding: 2rem 1.5rem;
+            }
+
+            .about-highlights {
+                gap: 1.5rem;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. STICKY NAVBAR -->
+    <nav class="navbar">
+        <a href="#" class="brand-logo">MEDIHA'S<span>.</span></a>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#why-us">Why Us</a></li>
+            <li><a href="#gallery">Gallery</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- 2. HERO SECTION -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <span class="hero-badge">Lahore's Premier Beauty Destination</span>
+            <h1>Elegance &amp; Luxury <br><span class="gold-text">Redefined For You</span></h1>
+            <p>Experience world-class hair styling, glowing skin therapies, and couture bridal transformations in an exclusive, high-end sanctuary.</p>
+            <div class="hero-cta-group">
+                <a href="https://wa.me/923001234567?text=Hello%20Mediha's,%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" class="btn-gold">
+                    <span>💬</span> Book via WhatsApp
+                </a>
+                <a href="#services" class="btn-outline">Explore Menu</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SERVICES SECTION -->
+    <section id="services" class="services-section">
+        <h2 class="section-title">Exclusive <span class="gold-text">Services</span></h2>
+        <div class="gold-divider"></div>
+        <p class="section-subtitle">Tailored beauty rituals designed with precision &amp; care</p>
+
+        <div class="services-grid">
+            <!-- Service 1 -->
+            <div class="service-card">
+                <div>
+                    <span class="service-icon">✂️</span>
+                    <h3>Signature Haircut &amp; Styling</h3>
+                    <p>Personalized consultation, deep conditioning wash, precision cut tailored to your face structure, and flawless signature blowdry.</p>
+                </div>
+                <div class="service-footer">
+                    <span class="service-price">PKR 4,500</span>
+                    <a href="https://wa.me/923001234567?text=I'm%20interested%20in%20booking%20a%20Signature%20Haircut." class="service-book-link">Book Now &rarr;</a>
+                </div>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="service-card">
+                <div>
+                    <span class="service-icon">🎨</span>
+                    <h3>Couture Balayage &amp; Color</h3>
+                    <p>Custom dimensional coloring, seamless highlights, and rich glossy tones crafted with premium damage-free hair dyes.</p>
+                </div>
+                <div class="service-footer">
+                    <span class="service-price">PKR 18,500</span>
+                    <a href="https://wa.me/923001234567?text=I'm%20interested%20in%20booking%20a%20Hair%20Coloring%20session." class="service-book-link">Book Now &rarr;</a>
+                </div>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="service-card">
+                <div>
+                    <span class="service-icon">✨</span>
+                    <h3>24K Gold Glowing Facial</h3>
+                    <p>Deep pore cleansing, lymphatic drainage massage, organic botanical exfoliation, and a pure 24K gold foil radiance mask.</p>
+                </div>
+                <div class="service-footer">
+                    <span class="service-price">PKR 8,500</span>
+                    <a href="https://wa.me/923001234567?text=I'm%20interested%20in%20booking%20a%2024K%20Gold%20Facial." class="service-book-link">Book Now &rarr;</a>
+                </div>
+            </div>
+
+            <!-- Service 4 -->
+            <div class="service-card">
+                <div>
+                    <span class="service-icon">👑</span>
+                    <h3>Royal Bridal Suite</h3>
+                    <p>Complete luxury bridal makeover including HD airbrush makeup, intricate hairstyling, dupatta setting, and jewelry placement.</p>
+                </div>
+                <div class="service-footer">
+                    <span class="service-price">PKR 45,000</span>
+                    <a href="https://wa.me/923001234567?text=I'm%20interested%20in%20the%20Royal%20Bridal%20Suite." class="service-book-link">Book Now &rarr;</a>
+                </div>
+            </div>
+
+            <!-- Service 5 -->
+            <div class="service-card">
+                <div>
+                    <span class="service-icon">💅</span>
+                    <h3>Deluxe Spa Mani-Pedi</h3>
+                    <p>Restorative hand &amp; foot soaking, herbal exfoliation, cuticle care, relaxing reflexology massage, and gel polish finish.</p>
+                </div>
+                <div class="service-footer">
+                    <span class="service-price">PKR 5,500</span>
+                    <a href="https://wa.me/923001234567?text=I'm%20interested%20in%20booking%20a%20Mani-Pedi." class="service-book-link">Book Now &rarr;</a>
+                </div>
+            </div>
+
+            <!-- Service 6 -->
+            <div class="service-card">
+                <div>
+                    <span class="service-icon">🌿</span>
+                    <h3>Aromatherapy Body Spa</h3>
+                    <p>Full-body deep tissue massage using hot essential oils to relieve tension, boost circulation, and restore inner calmness.</p>
+                </div>
+                <div class="service-footer">
+                    <span class="service-price">PKR 9,000</span>
+                    <a href="https://wa.me/923001234567?text=I'm%20interested%20in%20booking%20an%20Aromatherapy%20Spa." class="service-book-link">Book Now &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. WHY CHOOSE US -->
+    <section id="why-us" class="features-section">
+        <h2 class="section-title">The <span class="gold-text">Mediha's</span> Touch</h2>
+        <div class="gold-divider"></div>
+        <p class="section-subtitle">Why our clients trust us for their most important moments</p>
+
+        <div class="features-grid">
+            <div class="feature-box">
+                <div class="feature-shape">💎</div>
+                <h3>Premium Products</h3>
+                <p>We exclusively import dermatologically tested, high-end international beauty brands for safe &amp; stunning results.</p>
+            </div>
+
+            <div class="feature-box">
+                <div class="feature-shape">🏆</div>
+                <h3>Master Stylists</h3>
+                <p>Our team comprises certified senior artists with over a decade of experience in couture bridal &amp; hair artistry.</p>
+            </div>
+
+            <div class="feature-box">
+                <div class="feature-shape">🕯️</div>
+                <h3>Private Ambience</h3>
+                <p>Relax in an opulent, serene environment designed for utmost privacy, comfort, and personalized care.</p>
+            </div>
+
+            <div class="feature-box">
+                <div class="feature-shape">⭐</div>
+                <h3>Hygienic Standard</h3>
+                <p>Strict sterilization protocols, single-use kits, and pristine tools guarantee your absolute health &amp; safety.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. GALLERY SECTION -->
+    <section id="gallery" class="gallery-section">
+        <h2 class="section-title">Lookbook <span class="gold-text">Gallery</span></h2>
+        <div class="gold-divider"></div>
+        <p class="section-subtitle">A glimpse into our signature transformations</p>
+
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <div class="art-placeholder art-1">
+                    <div class="art-pattern">
+                        <span>💄</span>
+                        <h4>Bridal Glamour</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="art-placeholder art-2">
+                    <div class="art-pattern">
+                        <span>✂️</span>
+                        <h4>Balayage Artistry</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="art-placeholder art-3">
+                    <div class="art-pattern">
+                        <span>✨</span>
+                        <h4>Radiant Glow Facial</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="art-placeholder art-4">
+                    <div class="art-pattern">
+                        <span>💅</span>
+                        <h4>Nail Couture</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="art-placeholder art-5">
+                    <div class="art-pattern">
+                        <span>👑</span>
+                        <h4>Royal Makeover</h4>
+                    </div>
+                </div>
+            </div>
+            <div class="gallery-item">
+                <div class="art-placeholder art-6">
+                    <div class="art-pattern">
+                        <span>🌿</span>
+                        <h4>Hair Spa &amp; Care</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. TESTIMONIALS SECTION -->
+    <section class="testimonials-section">
+        <h2 class="section-title">Client <span class="gold-text">Love</span></h2>
+        <div class="gold-divider"></div>
+        <p class="section-subtitle">Read what our cherished guests have to say</p>
+
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <div>
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"Mediha's created absolute magic for my wedding day! The bridal makeup stayed flawless for hours, and the team treated me like royalty. Truly Lahore's finest!"</p>
+                </div>
+                <div class="client-info">
+                    <div class="client-avatar">A</div>
+                    <div class="client-details">
+                        <h4>Ayesha Khan</h4>
+                        <span>Bridal Client</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div>
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"I got my balayage done here and couldn't be happier. The tone is exactly what I wanted with zero damage to my hair. Highly recommend their hair experts!"</p>
+                </div>
+                <div class="client-info">
+                    <div class="client-avatar">Z</div>
+                    <div class="client-details">
+                        <h4>Zainab Malik</h4>
+                        <span>Regular Guest</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card">
+                <div>
+                    <div class="stars">★★★★★</div>
+                    <p class="testimonial-text">"The 24K Gold Facial is worth every single penny. My skin had an instant glow that lasted for weeks. The atmosphere is quiet, luxurious, and super hygienic."</p>
+                </div>
+                <div class="client-info">
+                    <div class="client-avatar">S</div>
+                    <div class="client-details">
+                        <h4>Sara Ahmed</h4>
+                        <span>Skincare Enthusiast</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. ABOUT SECTION -->
+    <section id="about" class="about-section">
+        <div class="about-container">
+            <h2 class="section-title">About <span class="gold-text">Mediha's</span></h2>
+            <div class="gold-divider"></div>
+            <p class="about-text">
+                Located in the heart of Lahore, <strong>Mediha's</strong> is a sanctuary of refined beauty and luxury aesthetics. Founded with a vision to deliver uncompromised international standards in hair design, skincare, and bridal transformations, we blend artistic precision with bespoke personal care. Every service is tailored to accentuate your unique natural grace in an atmosphere of quiet, dark-tinted opulence.
+            </p>
+            
+            <div class="about-highlights">
+                <div class="stat-item">
+                    <h3>10+</h3>
+                    <p>Years of Craft</p>
+                </div>
+                <div class="stat-item">
+                    <h3>5,000+</h3>
+                    <p>Happy Clients</p>
+                </div>
+                <div class="stat-item">
+                    <h3>100%</h3>
+                    <p>Premium Hygiene</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. CONTACT & FOOTER SECTION -->
+    <footer id="contact" class="footer-section">
+        <div class="footer-grid">
+            <!-- Col 1: Brand Info -->
+            <div class="footer-col">
+                <a href="#" class="brand-logo" style="display:inline-block; margin-bottom:1rem;">MEDIHA'S<span>.</span></a>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">
+                    Lahore's sanctuary for couture beauty, signature hair color, and royal bridal experiences.
+                </p>
+                <a href="https://wa.me/923001234567?text=Hello%20Mediha's,%20I'd%20like%20to%20inquire%20about%20a%20booking." target="_blank" class="btn-gold" style="width: 100%;">
+                    <span>💬</span> Instant WhatsApp Booking
+                </a>
+            </div>
+
+            <!-- Col 2: Location & Contact -->
+            <div class="footer-col">
+                <h4>Visit Us</h4>
+                <ul class="footer-info-list">
+                    <li>
+                        <span>📍</span>
+                        <div>
+                            <strong>Location:</strong><br>
+                            Gulberg III, Main Boulevard, Lahore, Pakistan
+                        </div>
+                    </li>
+                    <li>
+                        <span>📱</span>
+                        <div>
+                            <strong>WhatsApp / Appointments:</strong><br>
+                            Available via Instant Booking Link
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Col 3: Business Hours -->
+            <div class="footer-col">
+                <h4>Opening Hours</h4>
+                <table class="hours-table">
+                    <tr>
+                        <td>Monday - Thursday</td>
+                        <td>11:00 AM - 8:00 PM</td>
+                    </tr>
+                    <tr>
+                        <td>Friday - Saturday</td>
+                        <td>11:00 AM - 9:00 PM</td>
+                    </tr>
+                    <tr>
+                        <td>Sunday</td>
+                        <td>12:00 PM - 7:00 PM</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 Mediha's Beauty Suite, Lahore. All rights reserved.</p>
+            <p style="color: var(--gold-primary);">Designed with Elegance &amp; Distinction</p>
+        </div>
+    </footer>
+
+</body>
+</html>
