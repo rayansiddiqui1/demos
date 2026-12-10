@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Irfan Hair Dresser | Luxury Salon & Grooming in Lahore</title>
+    <style>
+        /* --- RESET & GLOBAL STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: #0d0d0d;
+            color: #e6e6e6;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .brand-logo {
+            font-family: 'Playfair Display', 'Georgia', 'Times New Roman', serif;
+            letter-spacing: 0.5px;
+        }
+
+        /* Color Variables */
+        :root {
+            --bg-dark: #0d0d0d;
+            --bg-card: #161616;
+            --bg-card-hover: #1f1f1f;
+            --gold: #d4af37;
+            --gold-light: #f3e5ab;
+            --gold-dark: #aa820a;
+            --text-light: #f5f5f5;
+            --text-muted: #a0a0a0;
+            --border-gold: rgba(212, 175, 55, 0.25);
+            --border-gold-strong: rgba(212, 175, 55, 0.6);
+        }
+
+        /* Helper Classes */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: 90px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 12px;
+            position: relative;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 50px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .gold-divider {
+            width: 60px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+            margin: 15px auto 0 auto;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold), #b8860b);
+            color: #0d0d0d;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.25);
+        }
+
+        .btn-gold:hover {
+            background: linear-gradient(135deg, var(--gold-light), var(--gold));
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--gold);
+            border-color: var(--gold);
+        }
+
+        .btn-outline:hover {
+            background: var(--gold);
+            color: #0d0d0d;
+            transform: translateY(-2px);
+        }
+
+        /* --- STICKY NAVBAR --- */
+        .navbar {
+            position: sticky;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(13, 13, 13, 0.92);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-gold);
+            z-index: 1000;
+            padding: 18px 0;
+            transition: all 0.3s ease;
+        }
+
+        .navbar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .brand-logo span {
+            color: var(--text-light);
+            font-weight: 300;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Mobile Menu Toggle (Pure CSS) */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 2px;
+            background-color: var(--gold);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            position: relative;
+            padding: 140px 0 100px 0;
+            background: linear-gradient(180deg, rgba(13,13,13,0.85) 0%, rgba(13,13,13,0.95) 100%),
+                        radial-gradient(circle at 50% 30%, rgba(212, 175, 55, 0.15) 0%, transparent 60%);
+            border-bottom: 1px solid var(--border-gold);
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 6px 16px;
+            border: 1px solid var(--border-gold);
+            border-radius: 50px;
+            color: var(--gold);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+            background: rgba(212, 175, 55, 0.05);
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            color: var(--text-light);
+            line-height: 1.15;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 650px;
+            margin: 0 auto 35px auto;
+            font-weight: 300;
+        }
+
+        .hero-cta {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        /* --- SERVICES SECTION --- */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+        }
+
+        .service-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: 8px;
+            padding: 35px 30px;
+            transition: all 0.3s ease;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .service-card:hover {
+            background-color: var(--bg-card-hover);
+            border-color: var(--gold);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 15px rgba(212, 175, 55, 0.1);
+        }
+
+        .service-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .service-title {
+            font-size: 1.35rem;
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .service-price {
+            font-size: 1.2rem;
+            color: var(--gold);
+            font-weight: 700;
+            white-space: nowrap;
+            background: rgba(212, 175, 55, 0.1);
+            padding: 4px 10px;
+            border-radius: 4px;
+            border: 1px solid var(--border-gold);
+        }
+
+        .service-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* --- WHY CHOOSE US SECTION --- */
+        .why-us {
+            background-color: #111111;
+            border-top: 1px solid var(--border-gold);
+            border-bottom: 1px solid var(--border-gold);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 30px 20px;
+            background: var(--bg-card);
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            border-radius: 8px;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-5px);
+            border-color: var(--border-gold-strong);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 20px auto;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.1);
+            border: 1px solid var(--gold);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: var(--gold);
+        }
+
+        .feature-title {
+            font-size: 1.15rem;
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+
+        .feature-desc {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* --- GALLERY SECTION --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-card {
+            height: 260px;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid var(--border-gold);
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-card:hover {
+            border-color: var(--gold);
+            transform: scale(1.02);
+        }
+
+        /* Abstract CSS Placeholder Backgrounds */
+        .gallery-bg-1 {
+            background: linear-gradient(135deg, #1f1a0a 0%, #3a2e12 50%, #121212 100%);
+        }
+        .gallery-bg-2 {
+            background: linear-gradient(135deg, #2a220e 0%, #171717 50%, #423512 100%);
+        }
+        .gallery-bg-3 {
+            background: linear-gradient(135deg, #121212 0%, #382d10 50%, #1f1a0a 100%);
+        }
+        .gallery-bg-4 {
+            background: linear-gradient(135deg, #3d3111 0%, #191919 50%, #261f0b 100%);
+        }
+        .gallery-bg-5 {
+            background: linear-gradient(135deg, #1f1a0a 0%, #4a3c15 100%);
+        }
+        .gallery-bg-6 {
+            background: linear-gradient(135deg, #2c240d 0%, #121212 100%);
+        }
+
+        .gallery-card-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .gallery-card-title {
+            font-size: 1.2rem;
+            color: var(--gold-light);
+            margin-bottom: 4px;
+        }
+
+        .gallery-card-sub {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .gallery-watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 4rem;
+            opacity: 0.15;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        /* --- TESTIMONIALS SECTION --- */
+        .testimonials {
+            background-color: #111111;
+            border-top: 1px solid var(--border-gold);
+            border-bottom: 1px solid var(--border-gold);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .testimonial-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-gold);
+            border-radius: 8px;
+            padding: 30px;
+            position: relative;
+        }
+
+        .stars {
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+        }
+
+        .quote {
+            color: var(--text-light);
+            font-style: italic;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+        }
+
+        .client-name {
+            color: var(--gold);
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .client-role {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        /* --- ABOUT SECTION --- */
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            background: var(--bg-card);
+            padding: 50px 40px;
+            border-radius: 8px;
+            border: 1px solid var(--border-gold);
+            position: relative;
+        }
+
+        .about-content p {
+            font-size: 1.05rem;
+            color: var(--text-light);
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .about-highlight {
+            color: var(--gold);
+            font-style: italic;
+        }
+
+        /* --- CONTACT & FOOTER SECTION --- */
+        .footer {
+            background-color: #080808;
+            border-top: 1px solid var(--border-gold);
+            padding-top: 70px;
+            padding-bottom: 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h4 {
+            color: var(--gold);
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 8px;
+        }
+
+        .footer-column h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 30px;
+            height: 2px;
+            background-color: var(--gold);
+        }
+
+        .footer-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 15px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .footer-info-icon {
+            color: var(--gold);
+            font-size: 1.1rem;
+        }
+
+        .hours-list {
+            list-style: none;
+        }
+
+        .hours-list li {
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.05);
+            padding-bottom: 5px;
+        }
+
+        .hours-list li span {
+            color: var(--text-light);
+        }
+
+        .copyright {
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 25px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* --- RESPONSIVE MEDIA QUERIES --- */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none; /* Simple mobile stack for clean view */
+            }
+            
+            .navbar .container {
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .about-content {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. STICKY NAVBAR -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="#" class="brand-logo">
+                IRFAN <span>HAIR DRESSER</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#why-us">Why Us</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 2. HERO SECTION -->
+    <section id="home" class="hero">
+        <div class="container">
+            <span class="hero-badge"> Lahore's Premier Salon</span>
+            <h1>Crafting Style, <span>Defining Confidence</span></h1>
+            <p>Experience world-class hair styling, beard grooming, and facial aesthetic services tailored specifically to your unique personality.</p>
+            <div class="hero-cta">
+                <a href="https://wa.me/?text=Hello%20Irfan%20Hair%20Dresser,%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" class="btn btn-gold">
+                    Book On WhatsApp
+                </a>
+                <a href="#services" class="btn btn-outline">View Services</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SERVICES SECTION -->
+    <section id="services" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">Our Premium Services</h2>
+            <p class="section-subtitle">Tailored grooming treatments executed with precision and high-grade care.</p>
+            
+            <div class="services-grid">
+                <!-- Service 1 -->
+                <div class="service-card">
+                    <div>
+                        <div class="service-header">
+                            <h3 class="service-title">Executive Cut & Style</h3>
+                            <span class="service-price">PKR 1,500</span>
+                        </div>
+                        <p class="service-desc">Personalized hair consultation, precision haircut, relaxing head wash, and professional blow-dry finish.</p>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-card">
+                    <div>
+                        <div class="service-header">
+                            <h3 class="service-title">Royal Beard Sculpting</h3>
+                            <span class="service-price">PKR 1,000</span>
+                        </div>
+                        <p class="service-desc">Detailed beard trimming, razor line definition, hot towel treatment, and nourishing beard oil finish.</p>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-card">
+                    <div>
+                        <div class="service-header">
+                            <h3 class="service-title">Hair Color & Highlights</h3>
+                            <span class="service-price">PKR 6,000</span>
+                        </div>
+                        <p class="service-desc">Premium grey coverage or custom highlights using ammonia-free, hair-safe international products.</p>
+                    </div>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="service-card">
+                    <div>
+                        <div class="service-header">
+                            <h3 class="service-title">Deep Glow Facial</h3>
+                            <span class="service-price">PKR 3,500</span>
+                        </div>
+                        <p class="service-desc">Rejuvenating deep cleansing treatment, gentle scrub exfoliation, steam, and revitalizing skin mask.</p>
+                    </div>
+                </div>
+
+                <!-- Service 5 -->
+                <div class="service-card">
+                    <div>
+                        <div class="service-header">
+                            <h3 class="service-title">Keratin Polish Treatment</h3>
+                            <span class="service-price">PKR 8,000</span>
+                        </div>
+                        <p class="service-desc">Intense protein smoothing treatment designed to restore damaged hair, eliminate frizz, and enhance shine.</p>
+                    </div>
+                </div>
+
+                <!-- Service 6 -->
+                <div class="service-card">
+                    <div>
+                        <div class="service-header">
+                            <h3 class="service-title">Manicure & Hand Spa</h3>
+                            <span class="service-price">PKR 2,500</span>
+                        </div>
+                        <p class="service-desc">Comprehensive nail grooming, skin softening exfoliation, and a relaxing hand massage.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. WHY CHOOSE US SECTION -->
+    <section id="why-us" class="section-padding why-us">
+        <div class="container">
+            <h2 class="section-title">Why Choose Us</h2>
+            <p class="section-subtitle">Delivering perfection through dedication, technique, and luxury surroundings.</p>
+            
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">✂️</div>
+                    <h3 class="feature-title">Master Craftsmen</h3>
+                    <p class="feature-desc">Years of professional experience delivering precise cuts and bespoke styling suited to your face shape.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">✨</div>
+                    <h3 class="feature-title">Luxury Ambience</h3>
+                    <p class="feature-desc">Relax in a clean, sophisticated, dark-and-gold aesthetic environment built for ultimate comfort.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">🧴</div>
+                    <h3 class="feature-title">Top-Tier Products</h3>
+                    <p class="feature-desc">We exclusively use high-grade international hair and skin products to guarantee healthy results.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">⏰</div>
+                    <h3 class="feature-title">Punctual Appointments</h3>
+                    <p class="feature-desc">Your time is valuable. We maintain strict scheduling so you never have to wait unnecessary hours.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. GALLERY SECTION -->
+    <section id="gallery" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">Signature Work</h2>
+            <p class="section-subtitle">A preview of our craft, styling finesse, and salon atmosphere.</p>
+            
+            <div class="gallery-grid">
+                <div class="gallery-card gallery-bg-1">
+                    <div class="gallery-watermark">✂️</div>
+                    <div class="gallery-card-content">
+                        <div class="gallery-card-title">Precision Fade & Cut</div>
+                        <div class="gallery-card-sub">Modern Styling</div>
+                    </div>
+                </div>
+
+                <div class="gallery-card gallery-bg-2">
+                    <div class="gallery-watermark">💈</div>
+                    <div class="gallery-card-content">
+                        <div class="gallery-card-title">Royal Beard Sculpting</div>
+                        <div class="gallery-card-sub">Razor Finish</div>
+                    </div>
+                </div>
+
+                <div class="gallery-card gallery-bg-3">
+                    <div class="gallery-watermark">✨</div>
+                    <div class="gallery-card-content">
+                        <div class="gallery-card-title">Color Artistry</div>
+                        <div class="gallery-card-sub">Highlights & Tones</div>
+                    </div>
+                </div>
+
+                <div class="gallery-card gallery-bg-4">
+                    <div class="gallery-watermark">🌿</div>
+                    <div class="gallery-card-content">
+                        <div class="gallery-card-title">Skin & Facial Spa</div>
+                        <div class="gallery-card-sub">Deep Care</div>
+                    </div>
+                </div>
+
+                <div class="gallery-card gallery-bg-5">
+                    <div class="gallery-watermark">👑</div>
+                    <div class="gallery-card-content">
+                        <div class="gallery-card-title">Groom Grooming Suite</div>
+                        <div class="gallery-card-sub">Special Package</div>
+                    </div>
+                </div>
+
+                <div class="gallery-card gallery-bg-6">
+                    <div class="gallery-watermark">💇‍♂️</div>
+                    <div class="gallery-card-content">
+                        <div class="gallery-card-title">Keratin Hair Polish</div>
+                        <div class="gallery-card-sub">Smooth & Shine</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. TESTIMONIALS SECTION -->
+    <section class="section-padding testimonials">
+        <div class="container">
+            <h2 class="section-title">Client Feedback</h2>
+            <p class="section-subtitle">Read what our valued clients in Lahore have to say about their experience.</p>
+            
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="quote">"Hands down the best beard trim and haircut experience in Lahore. Irfan takes his time and pays incredible attention to detail."</p>
+                    <div class="client-name">Usman Chaudhry</div>
+                    <div class="client-role">Regular Client</div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="quote">"The atmosphere is super modern and relaxing. Their facial treatment left my skin feeling refreshed for weeks. Highly recommended!"</p>
+                    <div class="client-name">Bilal Raza</div>
+                    <div class="client-role">Gulberg, Lahore</div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="quote">"Booked my groom package here and it was worth every rupee. Extremely professional staff and top-tier product quality."</p>
+                    <div class="client-name">Hamza Malik</div>
+                    <div class="client-role">Groom Package Client</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. ABOUT SECTION -->
+    <section id="about" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">About Irfan Hair Dresser</h2>
+            <div class="gold-divider" style="margin-bottom: 30px;"></div>
+            <div class="about-content">
+                <p>
+                    Located in the heart of <span class="about-highlight">Lahore</span>, <strong>Irfan Hair Dresser</strong> is built on a passion for modern male grooming and classic barbershop tradition. We offer a sophisticated escape where gentlemen can unwind, refine their personal look, and receive world-class care.
+                </p>
+                <p>
+                    Whether you are coming in for a quick maintenance trim, custom hair coloring, or a complete grooming makeover, our dedication to hygiene, punctuality, and artistic style guarantees an unmatched salon experience.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. CONTACT & FOOTER SECTION -->
+    <footer id="contact" class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Column 1: Brand Info -->
+                <div>
+                    <a href="#" class="brand-logo" style="margin-bottom: 15px; display: inline-block;">
+                        IRFAN <span>HAIR DRESSER</span>
+                    </a>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px;">
+                        Elevating men's style and grooming standards in Lahore with expert techniques and gold-standard service.
+                    </p>
+                    <a href="https://wa.me/?text=Hello%20Irfan%20Hair%20Dresser,%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" class="btn btn-gold" style="padding: 10px 20px; font-size: 0.85rem;">
+                        💬 Direct WhatsApp
+                    </a>
+                </div>
+
+                <!-- Column 2: Location & Contact -->
+                <div class="footer-column">
+                    <h4>Location & Info</h4>
+                    <div class="footer-info-item">
+                        <span class="footer-info-icon">📍</span>
+                        <span>Main Boulevard, Gulberg III, Lahore, Pakistan</span>
+                    </div>
+                    <div class="footer-info-item">
+                        <span class="footer-info-icon">📱</span>
+                        <span>Available via WhatsApp Booking</span>
+                    </div>
+                    <div class="footer-info-item">
+                        <span class="footer-info-icon">✉️</span>
+                        <span>info@irfanhairdresser.pk</span>
+                    </div>
+                </div>
+
+                <!-- Column 3: Business Hours -->
+                <div class="footer-column">
+                    <h4>Business Hours</h4>
+                    <ul class="hours-list">
+                        <li>Monday – Thursday <span>11:00 AM – 10:00 PM</span></li>
+                        <li>Friday <span>02:00 PM – 11:00 PM</span></li>
+                        <li>Saturday – Sunday <span>11:00 AM – 11:00 PM</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p>&copy; 2023 Irfan Hair Dresser. All Rights Reserved. Located in Lahore.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
