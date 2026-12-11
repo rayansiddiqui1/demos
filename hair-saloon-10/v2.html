@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hair saloon | Premier Beauty Salon in Lahore</title>
+  <style>
+    /* --- Root Variables & Theme Setup --- */
+    :root {
+      --primary: #FF5E8E;
+      --primary-hover: #E04373;
+      --secondary: #8A4FFF;
+      --accent-yellow: #FFD166;
+      --accent-green: #25D366;
+      --bg-light: #FFF5F8;
+      --bg-card: #FFFFFF;
+      --text-dark: #2D1E2F;
+      --text-muted: #6C5A6E;
+      --border-radius-lg: 24px;
+      --border-radius-md: 16px;
+      --border-radius-pill: 50px;
+      --shadow-soft: 0 10px 30px rgba(255, 94, 142, 0.12);
+      --shadow-hover: 0 15px 35px rgba(255, 94, 142, 0.22);
+      --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    /* --- Reset & Global Styles --- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      color: var(--text-dark);
+      background-color: var(--bg-light);
+      line-height: 1.6;
+    }
+
+    body {
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+
+    .section-padding {
+      padding: 90px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+      font-size: 2.5rem;
+      color: var(--text-dark);
+      font-weight: 800;
+      margin-bottom: 12px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title h2::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      border-radius: 10px;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 15px auto 0;
+    }
+
+    /* --- Buttons --- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 32px;
+      font-size: 1rem;
+      font-weight: 700;
+      border-radius: var(--border-radius-pill);
+      transition: var(--transition);
+      cursor: pointer;
+      border: none;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #FF80A6);
+      color: #FFFFFF;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--primary-hover), var(--primary));
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .btn-whatsapp {
+      background-color: var(--accent-green);
+      color: #FFFFFF;
+    }
+
+    .btn-whatsapp:hover {
+      background-color: #20BA5A;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+    }
+
+    /* --- 1. Sticky Navbar --- */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid rgba(255, 94, 142, 0.1);
+      padding: 18px 0;
+      transition: var(--transition);
+    }
+
+    .navbar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 900;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-badge {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      font-weight: 600;
+      color: var(--text-dark);
+      transition: var(--transition);
+      font-size: 1rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* --- 2. Hero Section --- */
+    .hero {
+      padding: 100px 0 120px;
+      background: linear-gradient(135deg, #FFF0F5 0%, #F3E8FF 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-shape-1 {
+      position: absolute;
+      top: -100px;
+      right: -100px;
+      width: 400px;
+      height: 400px;
+      background: rgba(255, 94, 142, 0.15);
+      border-radius: 50%;
+      filter: blur(60px);
+    }
+
+    .hero-shape-2 {
+      position: absolute;
+      bottom: -80px;
+      left: -80px;
+      width: 350px;
+      height: 350px;
+      background: rgba(138, 79, 255, 0.15);
+      border-radius: 50%;
+      filter: blur(60px);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 50px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-content h1 {
+      font-size: 3.5rem;
+      line-height: 1.15;
+      font-weight: 900;
+      color: var(--text-dark);
+      margin-bottom: 20px;
+    }
+
+    .hero-content h1 span {
+      color: var(--primary);
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-content p {
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      margin-bottom: 35px;
+      max-width: 540px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .hero-card {
+      background: var(--bg-card);
+      border-radius: 30px;
+      padding: 40px;
+      box-shadow: 0 20px 40px rgba(138, 79, 255, 0.1);
+      border: 3px solid #FFFFFF;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero-card-badge {
+      display: inline-block;
+      background: var(--accent-yellow);
+      color: var(--text-dark);
+      padding: 6px 16px;
+      border-radius: var(--border-radius-pill);
+      font-weight: 800;
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+
+    .hero-card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 15px;
+      color: var(--text-dark);
+    }
+
+    .hero-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 25px;
+    }
+
+    /* --- 3. Services Section --- */
+    .services {
+      background-color: var(--bg-light);
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border-radius: var(--border-radius-lg);
+      padding: 35px 30px;
+      box-shadow: var(--shadow-soft);
+      transition: var(--transition);
+      border: 2px solid transparent;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-hover);
+      border-color: rgba(255, 94, 142, 0.2);
+    }
+
+    .service-icon {
+      width: 65px;
+      height: 65px;
+      border-radius: 20px;
+      background: #FFF0F5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    .service-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 12px;
+      color: var(--text-dark);
+    }
+
+    .service-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 25px;
+      flex-grow: 1;
+    }
+
+    .service-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 15px;
+      border-top: 1px dashed #F0E0E8;
+    }
+
+    .service-price {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .service-tag {
+      background-color: #F3E8FF;
+      color: var(--secondary);
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    /* --- 4. Why Choose Us Section --- */
+    .why-us {
+      background: #FFFFFF;
+      border-radius: 40px;
+      margin: 40px 0;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 30px;
+    }
+
+    .why-card {
+      text-align: center;
+      padding: 30px 20px;
+      border-radius: var(--border-radius-md);
+      background: var(--bg-light);
+      transition: var(--transition);
+    }
+
+    .why-card:hover {
+      transform: translateY(-5px);
+      background: #FFF0F5;
+    }
+
+    .why-shape {
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      color: white;
+      box-shadow: 0 8px 20px rgba(255, 94, 142, 0.25);
+    }
+
+    .why-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+      color: var(--text-dark);
+    }
+
+    .why-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* --- 5. Gallery Section --- */
+    .gallery {
+      background-color: var(--bg-light);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .gallery-item {
+      height: 260px;
+      border-radius: var(--border-radius-lg);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      padding: 25px;
+      box-shadow: var(--shadow-soft);
+      transition: var(--transition);
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.02);
+      box-shadow: var(--shadow-hover);
+    }
+
+    /* Colored Placeholder Patterns */
+    .gallery-bg-1 {
+      background: linear-gradient(135deg, #FF9A9E 0%, #FECFEF 100%);
+    }
+    .gallery-bg-2 {
+      background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+    }
+    .gallery-bg-3 {
+      background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #feada6 100%);
+    }
+    .gallery-bg-4 {
+      background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);
+    }
+    .gallery-bg-5 {
+      background: linear-gradient(135deg, #fdcbf1 0%, #e6dee9 100%);
+    }
+    .gallery-bg-6 {
+      background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(45, 30, 47, 0.75) 0%, transparent 70%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 25px;
+      color: white;
+    }
+
+    .gallery-overlay h4 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .gallery-overlay p {
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    .gallery-badge {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(5px);
+      padding: 6px 14px;
+      border-radius: var(--border-radius-pill);
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--text-dark);
+    }
+
+    /* --- 6. Testimonials Section --- */
+    .testimonials {
+      background: #FFFFFF;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .testimonial-card {
+      background: var(--bg-light);
+      border-radius: var(--border-radius-lg);
+      padding: 35px;
+      position: relative;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.03);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .stars {
+      color: #FFB800;
+      font-size: 1.2rem;
+      margin-bottom: 15px;
+    }
+
+    .testimonial-card p {
+      color: var(--text-muted);
+      font-style: italic;
+      margin-bottom: 25px;
+      font-size: 1rem;
+    }
+
+    .client-info {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .client-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+
+    .client-details h4 {
+      font-size: 1rem;
+      color: var(--text-dark);
+    }
+
+    .client-details span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* --- 7. About Section --- */
+    .about {
+      background: linear-gradient(135deg, #FFF0F5 0%, #F8F0FF 100%);
+      position: relative;
+    }
+
+    .about-box {
+      background: var(--bg-card);
+      border-radius: 30px;
+      padding: 60px;
+      box-shadow: var(--shadow-soft);
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+      border: 2px solid rgba(255, 94, 142, 0.1);
+    }
+
+    .about-box p {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 25px;
+    }
+
+    .about-highlights {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .about-chip {
+      background: var(--bg-light);
+      padding: 10px 22px;
+      border-radius: var(--border-radius-pill);
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.95rem;
+      border: 1px solid rgba(255, 94, 142, 0.2);
+    }
+
+    /* --- 8. Contact & Footer Section --- */
+    .footer {
+      background-color: #231625;
+      color: #FFFFFF;
+      padding: 80px 0 30px;
+      border-top-left-radius: 40px;
+      border-top-right-radius: 40px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 50px;
+      margin-bottom: 60px;
+    }
+
+    .footer-col h3 {
+      font-size: 1.5rem;
+      margin-bottom: 20px;
+      color: #FFFFFF;
+      position: relative;
+      display: inline-block;
+    }
+
+    .footer-col h3::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 40px;
+      height: 3px;
+      background: var(--primary);
+      border-radius: 5px;
+    }
+
+    .footer-col p {
+      color: #B5A7B7;
+      margin-bottom: 15px;
+      font-size: 0.95rem;
+    }
+
+    .footer-info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 15px;
+      color: #D6CBD8;
+    }
+
+    .footer-info-item span {
+      font-size: 1.2rem;
+    }
+
+    .hours-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: #D6CBD8;
+      font-size: 0.95rem;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 30px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      color: #8C7B8E;
+      font-size: 0.9rem;
+    }
+
+    /* --- Responsive Queries --- */
+    @media (max-width: 991px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-content p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .hero-actions {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .navbar .container {
+        flex-direction: column;
+        gap: 15px;
+      }
+      .nav-links {
+        gap: 18px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+      .section-title h2 {
+        font-size: 2rem;
+      }
+      .about-box {
+        padding: 35px 20px;
+      }
+      .section-padding {
+        padding: 60px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. STICKY NAVBAR -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="#" class="logo">
+        ✂️ Hair saloon <span class="logo-badge">Lahore</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#why-us">Why Us</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- 2. HERO SECTION -->
+  <section id="home" class="hero">
+    <div class="hero-shape-1"></div>
+    <div class="hero-shape-2"></div>
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-content">
+          <h1>Unleash Your True <span>Beauty & Glow</span></h1>
+          <p>Welcome to Hair saloon in Lahore! Step into a vibrant world of self-care with expert hairstyling, refreshing facials, and glamourous makeover packages.</p>
+          <div class="hero-actions">
+            <a href="https://wa.me/923001234567?text=Hi%20Hair%20saloon,%20I%20would%20like%20to%20book%20an%20appointment!" target="_blank" class="btn btn-whatsapp">
+              💬 Book via WhatsApp
+            </a>
+            <a href="#services" class="btn btn-primary">
+              Explore Services
+            </a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <span class="hero-card-badge">✨ Special Offer</span>
+          <h3>Glow Up Package</h3>
+          <p>Get Hair Treatment + Refreshing Facial + Mani-Pedi at an exclusive package price today!</p>
+          <a href="https://wa.me/923001234567?text=Hi,%20I%20want%20to%20claim%20the%20Glow%20Up%20Package" target="_blank" class="btn btn-primary" style="width: 100%;">
+            Claim Discount Now
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SERVICES SECTION -->
+  <section id="services" class="services section-padding">
+    <div class="container">
+      <div class="section-title">
+        <h2>Our Popular Services</h2>
+        <p>Premium beauty and hair solutions designed to make you look and feel extraordinary.</p>
+      </div>
+      <div class="services-grid">
+        <!-- Service 1 -->
+        <div class="service-card">
+          <div>
+            <div class="service-icon">💇‍♀️</div>
+            <h3>Precision Haircut & Styling</h3>
+            <p>Custom tailored haircuts, trendy layers, and professional blow-dry styling tailored to your face shape.</p>
+          </div>
+          <div class="service-footer">
+            <span class="service-price">PKR 2,500</span>
+            <span class="service-tag">Popular</span>
+          </div>
+        </div>
+        <!-- Service 2 -->
+        <div class="service-card">
+          <div>
+            <div class="service-icon">🎨</div>
+            <h3>Radiant Hair Color & Balayage</h3>
+            <p>Rich single tone, ammonia-free root touchups, highlights, or trendy dimensional balayage.</p>
+          </div>
+          <div class="service-footer">
+            <span class="service-price">PKR 8,000</span>
+            <span class="service-tag">Trending</span>
+          </div>
+        </div>
+        <!-- Service 3 -->
+        <div class="service-card">
+          <div>
+            <div class="service-icon">🌸</div>
+            <h3>Glowing Skin Facial</h3>
+            <p>Deep pore cleansing, exfoliation, herbal detox mask, and relaxing face massage for instant shine.</p>
+          </div>
+          <div class="service-footer">
+            <span class="service-price">PKR 4,500</span>
+            <span class="service-tag">Best Glow</span>
+          </div>
+        </div>
+        <!-- Service 4 -->
+        <div class="service-card">
+          <div>
+            <div class="service-icon">👑</div>
+            <h3>Royal Bridal Makeup</h3>
+            <p>High-definition makeover, luxury hair setting, lash extensions, and draping for your big day.</p>
+          </div>
+          <div class="service-footer">
+            <span class="service-price">PKR 25,000</span>
+            <span class="service-tag">Luxury</span>
+          </div>
+        </div>
+        <!-- Service 5 -->
+        <div class="service-card">
+          <div>
+            <div class="service-icon">💅</div>
+            <h3>Luxury Mani-Pedi Spa</h3>
+            <p>Nourishing hand and foot soak, scrub exfoliation, massage, and flawless nail color application.</p>
+          </div>
+          <div class="service-footer">
+            <span class="service-price">PKR 3,500</span>
+            <span class="service-tag">Relaxing</span>
+          </div>
+        </div>
+        <!-- Service 6 -->
+        <div class="service-card">
+          <div>
+            <div class="service-icon">✨</div>
+            <h3>Keratin & Hair Spa Therapy</h3>
+            <p>Intensive damage repair treatment to transform frizzy hair into silky, smooth, and shiny locks.</p>
+          </div>
+          <div class="service-footer">
+            <span class="service-price">PKR 6,500</span>
+            <span class="service-tag">Repair</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. WHY CHOOSE US SECTION -->
+  <section id="why-us" class="why-us section-padding">
+    <div class="container">
+      <div class="section-title">
+        <h2>Why Choose Hair saloon</h2>
+        <p>We combine modern beauty techniques with warm Pakistani hospitality.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-shape">✂️</div>
+          <h3>Expert Stylists</h3>
+          <p>Our certified artists are trained in top techniques for haircuts and colors.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-shape">🌿</div>
+          <h3>Organic Products</h3>
+          <p>We use high-grade, skin-friendly, and cruelty-free organic cosmetics.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-shape">🧼</div>
+          <h3>Strict Hygiene</h3>
+          <p>Sterilized tools, fresh towels, and a pristine sanitized salon environment.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-shape">💖</div>
+          <h3>Friendly Atmosphere</h3>
+          <p>Relax and unwind with soft music, complimentary tea, and personalized care.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. GALLERY SECTION -->
+  <section id="gallery" class="gallery section-padding">
+    <div class="container">
+      <div class="section-title">
+        <h2>Our Creative Work</h2>
+        <p>A glimpse into our stunning makeovers, vibrant hair transformations, and nail art.</p>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item gallery-bg-1">
+          <span class="gallery-badge">Hair Styling</span>
+          <div class="gallery-overlay">
+            <h4>Dimensional Balayage</h4>
+            <p>Soft caramel hues & wave styling</p>
+          </div>
+        </div>
+        <div class="gallery-item gallery-bg-2">
+          <span class="gallery-badge">Facial Glow</span>
+          <div class="gallery-overlay">
+            <h4>Hydra-Glow Facial</h4>
+            <p>Deep skin rejuvenation</p>
+          </div>
+        </div>
+        <div class="gallery-item gallery-bg-3">
+          <span class="gallery-badge">Bridal</span>
+          <div class="gallery-overlay">
+            <h4>Traditional Bridal Glam</h4>
+            <p>HD makeup & traditional hair work</p>
+          </div>
+        </div>
+        <div class="gallery-item gallery-bg-4">
+          <span class="gallery-badge">Nails</span>
+          <div class="gallery-overlay">
+            <h4>Pastel Nail Art</h4>
+            <p>Gel polish & custom glitter art</p>
+          </div>
+        </div>
+        <div class="gallery-item gallery-bg-5">
+          <span class="gallery-badge">Haircut</span>
+          <div class="gallery-overlay">
+            <h4>Modern Layered Cut</h4>
+            <p>Volume blow-dry & soft fringe</p>
+          </div>
+        </div>
+        <div class="gallery-item gallery-bg-6">
+          <span class="gallery-badge">Spa</span>
+          <div class="gallery-overlay">
+            <h4>Keratin Smooth Finish</h4>
+            <p>Silky frizz-free hair transformation</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. TESTIMONIALS SECTION -->
+  <section class="testimonials section-padding">
+    <div class="container">
+      <div class="section-title">
+        <h2>Happy Clients Say</h2>
+        <p>Real stories from our valued clients across Lahore.</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"Hair saloon completely transformed my hair! Their balayage treatment gave me so many compliments. The staff in Lahore is super friendly and welcoming."</p>
+          <div class="client-info">
+            <div class="client-avatar">A</div>
+            <div class="client-details">
+              <h4>Ayesha Khan</h4>
+              <span>Gulberg, Lahore</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"I booked my bridal makeup here and it was the best decision ever! Flawless look that lasted all night without feeling heavy. Highly recommended!"</p>
+          <div class="client-info">
+            <div class="client-avatar">F</div>
+            <div class="client-details">
+              <h4>Fatima Zahra</h4>
+              <span>DHA, Lahore</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"The facial and Mani-Pedi package was pure relaxation. Very clean salon, excellent hygiene standards, and reasonable prices for the top quality."</p>
+          <div class="client-info">
+            <div class="client-avatar">S</div>
+            <div class="client-details">
+              <h4>Sana Ahmed</h4>
+              <span>Model Town, Lahore</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. ABOUT SECTION -->
+  <section id="about" class="about section-padding">
+    <div class="container">
+      <div class="about-box">
+        <div class="section-title" style="margin-bottom: 25px;">
+          <h2>About Hair saloon</h2>
+        </div>
+        <p>
+          Located in the heart of Lahore, <strong>Hair saloon</strong> is a boutique beauty space dedicated to celebrating your individuality. We believe every person deserves a touch of pampering and luxury in their daily routine. Our salon brings together skilled beauty artisans, high-quality international & organic products, and a bright, cozy atmosphere where you can sit back, relax, and shine.
+        </p>
+        <div class="about-highlights">
+          <span class="about-chip">✨ Certified Stylists</span>
+          <span class="about-chip">📍 Prime Lahore Location</span>
+          <span class="about-chip">🌸 Warm & Friendly Vibe</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. CONTACT & FOOTER SECTION -->
+  <footer id="contact" class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Col 1 -->
+        <div class="footer-col">
+          <h3>Hair saloon</h3>
+          <p>Your friendly neighborhood salon in Lahore for all hair, skin, and bridal needs.</p>
+          <div style="margin-top: 20px;">
+            <a href="https://wa.me/923001234567?text=Hi%20Hair%20saloon,%20I'd%20like%20to%20ask%20a%20question" target="_blank" class="btn btn-whatsapp">
+              💬 Chat on WhatsApp
+            </a>
+          </div>
+        </div>
+        <!-- Col 2 -->
+        <div class="footer-col">
+          <h3>Visit Us</h3>
+          <div class="footer-info-item">
+            <span>📍</span>
+            <p>MM Alam Road, Gulberg III, Lahore, Punjab, Pakistan</p>
+          </div>
+          <div class="footer-info-item">
+            <span>📞</span>
+            <p>+92 300 1234567</p>
+          </div>
+          <div class="footer-info-item">
+            <span>💌</span>
+            <p>info@hairsaloon-lahore.com</p>
+          </div>
+        </div>
+        <!-- Col 3 -->
+        <div class="footer-col">
+          <h3>Business Hours</h3>
+          <ul class="hours-list">
+            <li><span>Monday - Thursday</span> <span>11:00 AM - 8:00 PM</span></li>
+            <li><span>Friday - Saturday</span> <span>11:00 AM - 9:00 PM</span></li>
+            <li><span>Sunday</span> <span>2:00 PM - 8:00 PM</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Hair saloon (Lahore). All Rights Reserved. Crafted with care.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
