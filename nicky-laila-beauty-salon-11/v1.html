@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nicky & Laila Beauty Salon | Luxury Salon in Lahore</title>
+  <style>
+    :root {
+      --bg-primary: #0a090c;
+      --bg-secondary: #121117;
+      --bg-card: #18161f;
+      --gold-primary: #d4af37;
+      --gold-light: #f3e5ab;
+      --gold-dark: #aa820a;
+      --gold-glow: rgba(212, 175, 55, 0.25);
+      --gold-subtle: rgba(212, 175, 55, 0.12);
+      --text-primary: #f8f6f0;
+      --text-muted: #a39ea8;
+      --border-gold: rgba(212, 175, 55, 0.28);
+      --font-serif: "Playfair Display", "Didot", "Bodoni MT", "Georgia", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+      --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+    }
+
+    body {
+      overflow-x: hidden;
+      background-color: var(--bg-primary);
+    }
+
+    /* Typography */
+    h1, h2, h3, h4, .brand-logo {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+
+    p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .section-tag {
+      display: inline-block;
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 0.25em;
+      color: var(--gold-primary);
+      margin-bottom: 0.75rem;
+      font-weight: 600;
+      position: relative;
+    }
+
+    .section-title {
+      font-size: 2.35rem;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+      line-height: 1.25;
+    }
+
+    .section-title span {
+      color: var(--gold-primary);
+      font-style: italic;
+    }
+
+    .section-subtitle {
+      max-width: 600px;
+      margin: 0 auto;
+      font-size: 1rem;
+      color: var(--text-muted);
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    /* Utilities */
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    section {
+      padding: 6rem 0;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.9rem 2rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #d4af37 0%, #aa820a 100%);
+      color: #0c0b0e;
+      border: 1px solid var(--gold-light);
+      box-shadow: 0 4px 20px var(--gold-glow);
+    }
+
+    .btn-gold:hover {
+      background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(212, 175, 55, 0.4);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--gold-primary);
+      border: 1px solid var(--gold-primary);
+    }
+
+    .btn-outline:hover {
+      background: var(--gold-subtle);
+      color: var(--gold-light);
+      border-color: var(--gold-light);
+      transform: translateY(-2px);
+    }
+
+    /* Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      width: 100%;
+      background: rgba(10, 9, 12, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-gold);
+      z-index: 1000;
+      transition: var(--transition);
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.1rem 0;
+    }
+
+    .brand-logo {
+      font-size: 1.45rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      letter-spacing: 0.08em;
+    }
+
+    .brand-logo span {
+      color: var(--gold-primary);
+    }
+
+    .brand-logo small {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 0.6rem;
+      letter-spacing: 0.35em;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      margin-top: -2px;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      align-items: center;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-primary);
+    }
+
+    .nav-cta {
+      padding: 0.6rem 1.3rem;
+      font-size: 0.78rem;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      min-height: 85vh;
+      display: flex;
+      align-items: center;
+      background: radial-gradient(circle at 75% 30%, rgba(212, 175, 55, 0.08) 0%, transparent 60%),
+                  radial-gradient(circle at 15% 80%, rgba(170, 130, 10, 0.06) 0%, transparent 50%),
+                  var(--bg-primary);
+      border-bottom: 1px solid var(--border-gold);
+      overflow: hidden;
+    }
+
+    .hero-glow-orb {
+      position: absolute;
+      width: 450px;
+      height: 450px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+      top: 10%;
+      right: 5%;
+      filter: blur(40px);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      max-width: 680px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 1rem;
+      border: 1px solid var(--border-gold);
+      border-radius: 50px;
+      background: var(--gold-subtle);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      line-height: 1.15;
+      margin-bottom: 1.5rem;
+      color: #ffffff;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      line-height: 1.8;
+      margin-bottom: 2.2rem;
+      color: #c4bfcb;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .hero-feature-pills {
+      margin-top: 3.5rem;
+      display: flex;
+      gap: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 1.5rem;
+    }
+
+    .hero-pill-item {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .hero-pill-item strong {
+      display: block;
+      color: var(--gold-light);
+      font-size: 1.1rem;
+      font-family: var(--font-serif);
+    }
+
+    /* Services Section */
+    .services {
+      background-color: var(--bg-secondary);
+      position: relative;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 2rem;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      border-radius: 4px;
+      padding: 2.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 0;
+      background: linear-gradient(to bottom, var(--gold-light), var(--gold-dark));
+      transition: var(--transition);
+    }
+
+    .service-card:hover {
+      border-color: var(--gold-primary);
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), 0 0 15px var(--gold-subtle);
+    }
+
+    .service-card:hover::before {
+      height: 100%;
+    }
+
+    .service-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 1rem;
+      border-bottom: 1px dashed rgba(212, 175, 55, 0.2);
+      padding-bottom: 0.75rem;
+    }
+
+    .service-name {
+      font-size: 1.35rem;
+      color: #fff;
+    }
+
+    .service-price {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: var(--gold-primary);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .service-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      line-height: 1.65;
+    }
+
+    .service-footer-link {
+      font-size: 0.8rem;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: var(--transition);
+    }
+
+    .service-card:hover .service-footer-link {
+      color: var(--gold-primary);
+      transform: translateX(4px);
+    }
+
+    /* Why Choose Us Section */
+    .why-us {
+      background-color: var(--bg-primary);
+      position: relative;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+    }
+
+    .why-card {
+      background: linear-gradient(180deg, rgba(24, 22, 31, 0.7) 0%, rgba(18, 17, 23, 0.9) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      border-radius: 4px;
+      padding: 2.2rem 1.8rem;
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .why-card:hover {
+      border-color: var(--gold-primary);
+      transform: translateY(-4px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+    }
+
+    .why-icon-box {
+      width: 65px;
+      height: 65px;
+      margin: 0 auto 1.5rem;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--gold-subtle) 0%, transparent 80%);
+      border: 1px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      color: var(--gold-primary);
+    }
+
+    .why-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 0.75rem;
+      color: var(--text-primary);
+    }
+
+    .why-card p {
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    /* Gallery Section */
+    .gallery {
+      background-color: var(--bg-secondary);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 4px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      transition: var(--transition);
+      display: flex;
+      align-items: flex-end;
+      padding: 1.5rem;
+      cursor: pointer;
+    }
+
+    .gallery-item:hover {
+      border-color: var(--gold-primary);
+      transform: scale(1.02);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Elegant CSS Graphic Placeholders */
+    .gallery-item-1 {
+      background: radial-gradient(circle at 80% 20%, #4a3821 0%, #1c161f 60%, #0d0a11 100%);
+    }
+    .gallery-item-2 {
+      background: linear-gradient(135deg, #2b1f3d 0%, #13111b 50%, #291e10 100%);
+    }
+    .gallery-item-3 {
+      background: radial-gradient(circle at 20% 80%, #3f2f18 0%, #16151c 65%, #0e0c12 100%);
+    }
+    .gallery-item-4 {
+      background: linear-gradient(215deg, #3d2424 0%, #17151e 50%, #1b262c 100%);
+    }
+    .gallery-item-5 {
+      background: radial-gradient(circle at 50% 50%, #3a321d 0%, #18151f 70%, #0c0b10 100%);
+    }
+    .gallery-item-6 {
+      background: linear-gradient(45deg, #18232c 0%, #171620 50%, #3f311c 100%);
+    }
+
+    .gallery-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.25;
+      background-image: radial-gradient(var(--gold-primary) 1px, transparent 1px);
+      background-size: 20px 20px;
+      transition: var(--transition);
+    }
+
+    .gallery-item:hover .gallery-pattern {
+      opacity: 0.45;
+      transform: scale(1.08);
+    }
+
+    .gallery-overlay {
+      position: relative;
+      z-index: 2;
+      background: rgba(10, 9, 12, 0.85);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      padding: 0.8rem 1.2rem;
+      width: 100%;
+      border-radius: 2px;
+      backdrop-filter: blur(4px);
+    }
+
+    .gallery-tag {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--gold-primary);
+      display: block;
+    }
+
+    .gallery-title {
+      font-size: 1.1rem;
+      color: #ffffff;
+      font-family: var(--font-serif);
+    }
+
+    /* Testimonials Section */
+    .testimonials {
+      background-color: var(--bg-primary);
+      position: relative;
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .testimonial-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      border-radius: 4px;
+      padding: 2.2rem;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: var(--transition);
+    }
+
+    .testimonial-card:hover {
+      border-color: var(--gold-primary);
+      transform: translateY(-4px);
+    }
+
+    .testimonial-quote {
+      font-size: 3rem;
+      line-height: 1;
+      font-family: var(--font-serif);
+      color: var(--gold-dark);
+      opacity: 0.5;
+      margin-bottom: -0.5rem;
+    }
+
+    .testimonial-text {
+      font-style: italic;
+      color: #d1cdd6;
+      margin-bottom: 1.8rem;
+      font-size: 0.98rem;
+      line-height: 1.7;
+      position: relative;
+      z-index: 2;
+    }
+
+    .client-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding-top: 1rem;
+    }
+
+    .client-avatar-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold-primary), #4e3f16);
+      color: #0c0b0e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-family: var(--font-serif);
+    }
+
+    .client-name {
+      font-size: 1rem;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .client-location {
+      font-size: 0.8rem;
+      color: var(--gold-primary);
+    }
+
+    /* About Section */
+    .about {
+      background-color: var(--bg-secondary);
+      border-top: 1px solid var(--border-gold);
+      border-bottom: 1px solid var(--border-gold);
+    }
+
+    .about-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-visual {
+      position: relative;
+      min-height: 380px;
+      background: radial-gradient(circle at center, #261f2e 0%, #121017 80%);
+      border: 1px solid var(--border-gold);
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .about-visual::before {
+      content: "";
+      position: absolute;
+      inset: 15px;
+      border: 1px dashed rgba(212, 175, 55, 0.3);
+      border-radius: 2px;
+      pointer-events: none;
+    }
+
+    .about-crest {
+      font-size: 3rem;
+      color: var(--gold-primary);
+      margin-bottom: 1rem;
+    }
+
+    .about-visual-quote {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      color: var(--gold-light);
+      max-width: 320px;
+      line-height: 1.4;
+    }
+
+    .about-visual-sub {
+      margin-top: 0.75rem;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--text-muted);
+    }
+
+    .about-content h2 {
+      margin-bottom: 1.25rem;
+    }
+
+    .about-content p {
+      margin-bottom: 1.25rem;
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    .about-highlights {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .about-stat-box {
+      border-left: 2px solid var(--gold-primary);
+      padding-left: 1rem;
+    }
+
+    .about-stat-number {
+      font-family: var(--font-serif);
+      font-size: 1.8rem;
+      color: var(--gold-light);
+      display: block;
+      line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+
+    .about-stat-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    /* Contact / Footer Section */
+    .contact-footer {
+      background-color: #08070a;
+      padding-top: 5rem;
+      padding-bottom: 2.5rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1.2fr;
+      gap: 3.5rem;
+      margin-bottom: 4rem;
+    }
+
+    .footer-col h3 {
+      font-size: 1.3rem;
+      color: #fff;
+      margin-bottom: 1.5rem;
+      position: relative;
+      display: inline-block;
+    }
+
+    .footer-col h3::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 35px;
+      height: 2px;
+      background: var(--gold-primary);
+    }
+
+    .footer-col p {
+      font-size: 0.95rem;
+      margin-bottom: 1.2rem;
+      line-height: 1.7;
+    }
+
+    .contact-info-list {
+      list-style: none;
+    }
+
+    .contact-info-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+      color: #ccc8d4;
+    }
+
+    .contact-info-icon {
+      color: var(--gold-primary);
+      font-size: 1.1rem;
+      line-height: 1.4;
+    }
+
+    .hours-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .hours-table tr {
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .hours-table td {
+      padding: 0.55rem 0;
+      color: var(--text-muted);
+    }
+
+    .hours-table td:last-child {
+      text-align: right;
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    .hours-table .highlight-day td {
+      color: var(--gold-light);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(212, 175, 55, 0.15);
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: #797480;
+    }
+
+    .footer-bottom a {
+      color: var(--gold-primary);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .footer-bottom a:hover {
+      text-decoration: underline;
+    }
+
+    /* WhatsApp floating indicator */
+    .whatsapp-btn {
+      background-color: #25D366;
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+    }
+
+    .whatsapp-btn:hover {
+      background-color: #20ba59;
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.45);
+      color: #ffffff;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 992px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .about-wrapper {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .section-title {
+        font-size: 2rem;
+      }
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+      .hero-feature-pills {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navbar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="brand-logo">
+        Nicky <span>&amp;</span> Laila
+        <small>Beauty Salon • Lahore</small>
+      </a>
+
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#why-us">Why Choose Us</a></li>
+          <li><a href="#gallery">Portfolio</a></li>
+          <li><a href="#testimonials">Reviews</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <a href="https://wa.me/?text=Hello%20Nicky%20%26%20Laila%20Beauty%20Salon,%20I%20would%20like%20to%20inquire%20about%20booking%20an%20appointment." target="_blank" rel="noopener noreferrer" class="btn btn-gold nav-cta">
+        Book on WhatsApp
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-glow-orb"></div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span>✨</span> Couture Beauty In Lahore
+        </div>
+        <h1>Refined Elegance, Timeless Radiance.</h1>
+        <p>Experience Lahore's sanctuary for bespoke bridal transformations, precision styling, and rejuvenating skin therapies tailored to enhance your natural grace.</p>
+        
+        <div class="hero-actions">
+          <a href="https://wa.me/?text=Hello%20Nicky%20%26%20Laila%20Beauty%20Salon,%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener noreferrer" class="btn btn-gold whatsapp-btn">
+            <span>💬</span> Book Now via WhatsApp
+          </a>
+          <a href="#services" class="btn btn-outline">
+            Explore Services
+          </a>
+        </div>
+
+        <div class="hero-feature-pills">
+          <div class="hero-pill-item">
+            <strong>Gulberg, Lahore</strong>
+            Prime Luxury Location
+          </div>
+          <div class="hero-pill-item">
+            <strong>100% Bespoke</strong>
+            Personalized Treatments
+          </div>
+          <div class="hero-pill-item">
+            <strong>Top Certified</strong>
+            Artisanal Stylists
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Signature Offerings</span>
+        <h2 class="section-title">Curated Salon &amp; Spa <span>Services</span></h2>
+        <p class="section-subtitle">Indulge in meticulous self-care with our high-performance treatments, each performed using premium salon formulas.</p>
+      </div>
+
+      <div class="services-grid">
+        <!-- Service 1 -->
+        <article class="service-card">
+          <div>
+            <div class="service-card-header">
+              <h3 class="service-name">Precision Haircut &amp; Blowout</h3>
+              <div class="service-price">PKR 4,500</div>
+            </div>
+            <p class="service-desc">Tailored hair sculpture designed around your face contour, accompanied by an invigorating scalp wash, caviar mask conditioning, and our signature red-carpet blowout.</p>
+          </div>
+          <a href="https://wa.me/?text=Hello%2C%20I%20want%20to%20book%20the%20Precision%20Haircut%20service." target="_blank" rel="noopener noreferrer" class="service-footer-link">
+            Reserve Appointment &rarr;
+          </a>
+        </article>
+
+        <!-- Service 2 -->
+        <article class="service-card">
+          <div>
+            <div class="service-card-header">
+              <h3 class="service-name">24K Gold Hydra-Facial</h3>
+              <div class="service-price">PKR 9,500</div>
+            </div>
+            <p class="service-desc">A deep pore-cleansing and intensive infusive therapy featuring botanical serums, ultrasonic peel, microcurrent lifting, and a nourishing 24k gold leaf finishing veil.</p>
+          </div>
+          <a href="https://wa.me/?text=Hello%2C%20I%20want%20to%20book%20the%2024K%20Gold%20Hydra-Facial." target="_blank" rel="noopener noreferrer" class="service-footer-link">
+            Reserve Appointment &rarr;
+          </a>
+        </article>
+
+        <!-- Service 3 -->
+        <article class="service-card">
+          <div>
+            <div class="service-card-header">
+              <h3 class="service-name">Couture Bridal Makeup</h3>
+              <div class="service-price">PKR 48,000</div>
+            </div>
+            <p class="service-desc">The ultimate bridal journey. High-definition airbrush makeup, intricate hairstyling, premium faux mink lashes, jewelry positioning, and dupatta draping artistry.</p>
+          </div>
+          <a href="https://wa.me/?text=Hello%2C%20I%20want%20to%20inquire%20about%20the%20Couture%20Bridal%20Package." target="_blank" rel="noopener noreferrer" class="service-footer-link">
+            Reserve Appointment &rarr;
+          </a>
+        </article>
+
+        <!-- Service 4 -->
+        <article class="service-card">
+          <div>
+            <div class="service-card-header">
+              <h3 class="service-name">Balayage &amp; Gloss Therapy</h3>
+              <div class="service-price">PKR 18,500</div>
+            </div>
+            <p class="service-desc">Hand-painted multidimensional highlights using organic Italian bond-builders, concluded with a high-shine tonal glaze to preserve hair integrity and luster.</p>
+          </div>
+          <a href="https://wa.me/?text=Hello%2C%20I%20want%20to%20book%20the%20Balayage%20and%20Gloss%20Treatment." target="_blank" rel="noopener noreferrer" class="service-footer-link">
+            Reserve Appointment &rarr;
+          </a>
+        </article>
+
+        <!-- Service 5 -->
+        <article class="service-card">
+          <div>
+            <div class="service-card-header">
+              <h3 class="service-name">Velvet Spa Mani-Pedi</h3>
+              <div class="service-price">PKR 6,000</div>
+            </div>
+            <p class="service-desc">Complete hand and foot pampering featuring dead sea salt exfoliation, aromatic candle massage, cuticle care, and chip-resistant gel polish perfection.</p>
+          </div>
+          <a href="https://wa.me/?text=Hello%2C%20I%20want%20to%20book%20the%20Velvet%20Spa%20Mani-Pedi." target="_blank" rel="noopener noreferrer" class="service-footer-link">
+            Reserve Appointment &rarr;
+          </a>
+        </article>
+
+        <!-- Service 6 -->
+        <article class="service-card">
+          <div>
+            <div class="service-card-header">
+              <h3 class="service-name">Botanical Scalp &amp; Body Ritual</h3>
+              <div class="service-price">PKR 8,000</div>
+            </div>
+            <p class="service-desc">An Ayurvedic-inspired pressure-point scalp and shoulder massage with hot herbal compresses designed to melt stress and stimulate vibrant hair growth.</p>
+          </div>
+          <a href="https://wa.me/?text=Hello%2C%20I%20want%20to%20book%20the%20Botanical%20Scalp%20and%20Body%20Ritual." target="_blank" rel="noopener noreferrer" class="service-footer-link">
+            Reserve Appointment &rarr;
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us Section -->
+  <section class="why-us" id="why-us">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">The Nicky &amp; Laila Standard</span>
+        <h2 class="section-title">Why Discerning Clients <span>Choose Us</span></h2>
+        <p class="section-subtitle">We believe luxury is found in detail, hygiene, unhurried attention, and genuine hospitality.</p>
+      </div>
+
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-icon-box">✦</div>
+          <h3>Artisanal Maestros</h3>
+          <p>Our senior hair and makeup artists bring international certifications and over a decade of high-fashion expertise.</p>
+        </div>
+
+        <div class="why-card">
+          <div class="why-icon-box">◈</div>
+          <h3>Hospital-Grade Hygiene</h3>
+          <p>Every utensil is autoclaved, work stations sanitized before each visit, and single-use disposables utilized without exception.</p>
+        </div>
+
+        <div class="why-card">
+          <div class="why-icon-box">⚜</div>
+          <h3>Bespoke Suites</h3>
+          <p>Private treatment rooms that offer secluded comfort, calm lighting, and an oasis away from the city's hustle.</p>
+        </div>
+
+        <div class="why-card">
+          <div class="why-icon-box">❦</div>
+          <h3>Premium Formulations</h3>
+          <p>We source authentic, dermatologically tested, cruelty-free professional formulas imported directly from Europe and Japan.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio / Gallery Section -->
+  <section class="gallery" id="gallery">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Visual Portfolio</span>
+        <h2 class="section-title">Masterpieces In <span>Artistry</span></h2>
+        <p class="section-subtitle">A glimpse into recent transformations, couture looks, and nail architecture completed at our Lahore studio.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <!-- Item 1 -->
+        <div class="gallery-item gallery-item-1">
+          <div class="gallery-pattern"></div>
+          <div class="gallery-overlay">
+            <span class="gallery-tag">Bridal Perfection</span>
+            <h4 class="gallery-title">Royal Barat Glow &amp; Veil Styling</h4>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="gallery-item gallery-item-2">
+          <div class="gallery-pattern"></div>
+          <div class="gallery-overlay">
+            <span class="gallery-tag">Color Architecture</span>
+            <h4 class="gallery-title">Champagne Caramel Balayage</h4>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="gallery-item gallery-item-3">
+          <div class="gallery-pattern"></div>
+          <div class="gallery-overlay">
+            <span class="gallery-tag">Complexion</span>
+            <h4 class="gallery-title">Glass-Skin Post Hydra-Dermabrasion</h4>
+          </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="gallery-item gallery-item-4">
+          <div class="gallery-pattern"></div>
+          <div class="gallery-overlay">
+            <span class="gallery-tag">Evening Glamour</span>
+            <h4 class="gallery-title">Smokey Bronze Walima Ensemble</h4>
+          </div>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="gallery-item gallery-item-5">
+          <div class="gallery-pattern"></div>
+          <div class="gallery-overlay">
+            <span class="gallery-tag">Precision Cut</span>
+            <h4 class="gallery-title">Modern Parisian Textured Bob</h4>
+          </div>
+        </div>
+
+        <!-- Item 6 -->
+        <div class="gallery-item gallery-item-6">
+          <div class="gallery-pattern"></div>
+          <div class="gallery-overlay">
+            <span class="gallery-tag">Nail Couture</span>
+            <h4 class="gallery-title">Gold Leaf French Gel Extension</h4>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Words of Praise</span>
+        <h2 class="section-title">Cherished <span>Client Stories</span></h2>
+        <p class="section-subtitle">Read firsthand experiences from women who rely on Nicky &amp; Laila for their most memorable occasions.</p>
+      </div>
+
+      <div class="testimonials-grid">
+        <!-- Review 1 -->
+        <div class="testimonial-card">
+          <div class="testimonial-quote">“</div>
+          <p class="testimonial-text">Nicky &amp; Laila made my wedding day unforgettable. The bridal glow was dewy, perfectly matched to my skin, and did not crease despite 10 hours of celebrations. Truly the most graceful team in Lahore.</p>
+          <div class="client-info">
+            <div class="client-avatar-badge">AK</div>
+            <div>
+              <div class="client-name">Areeba Khan</div>
+              <div class="client-location">DHA Phase 5, Lahore</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="testimonial-card">
+          <div class="testimonial-quote">“</div>
+          <p class="testimonial-text">I have trusted them with my hair for over two years now. From subtle root melts to bold dimensional balayage, they never compromise hair health. The salon atmosphere is peaceful and pure luxury.</p>
+          <div class="client-info">
+            <div class="client-avatar-badge">ZM</div>
+            <div>
+              <div class="client-name">Zainab Malik</div>
+              <div class="client-location">Gulberg III, Lahore</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="testimonial-card">
+          <div class="testimonial-quote">“</div>
+          <p class="testimonial-text">Their 24K Gold Hydra-Facial is the best skincare treatment in the city. My skin felt restored, plump, and deeply hydrated. The private room ambiance and soothing service are second to none.</p>
+          <div class="client-info">
+            <div class="client-avatar-badge">MI</div>
+            <div>
+              <div class="client-name">Maham Imtiaz</div>
+              <div class="client-location">Model Town, Lahore</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-wrapper">
+        <div class="about-visual">
+          <div class="about-crest">⚜</div>
+          <div class="about-visual-quote">"Where personal panache meets thoughtful pampering."</div>
+          <div class="about-visual-sub">Established in Lahore</div>
+        </div>
+
+        <div class="about-content">
+          <span class="section-tag">Our Story</span>
+          <h2 class="section-title">The Essence of <span>Nicky &amp; Laila</span></h2>
+          <p>Founded on the principle that beauty is an intimate art, Nicky &amp; Laila Beauty Salon has evolved into one of Lahore’s premier boutique destinations. We intentionally eschew noisy, crowded assembly-line salon models in favor of private consultations, individualized formulations, and unhurried appointments.</p>
+          <p>Whether preparing a bride for her once-in-a-lifetime moment or refreshing a signature haircut, our master stylists synthesize international beauty trends with cultural warmth and traditional Pakistani grace.</p>
+
+          <div class="about-highlights">
+            <div class="about-stat-box">
+              <span class="about-stat-number">10+</span>
+              <span class="about-stat-label">Years of Experience</span>
+            </div>
+            <div class="about-stat-box">
+              <span class="about-stat-number">5,000+</span>
+              <span class="about-stat-label">Happy Clients</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Footer Section -->
+  <footer class="contact-footer" id="contact">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Col 1 -->
+        <div class="footer-col">
+          <a href="#home" class="brand-logo">
+            Nicky <span>&amp;</span> Laila
+            <small>Beauty Salon • Lahore</small>
+          </a>
+          <p style="margin-top: 1.25rem;">A sanctuary of refinement and calm in Lahore. Dedicated to elevating your personal style with immaculate technique and genuine hospitality.</p>
+          <a href="https://wa.me/?text=Hello%20Nicky%20%26%20Laila%20Beauty%20Salon,%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener noreferrer" class="btn btn-gold whatsapp-btn" style="font-size: 0.8rem; padding: 0.7rem 1.4rem;">
+            <span>💬</span> Instant WhatsApp Booking
+          </a>
+        </div>
+
+        <!-- Col 2 -->
+        <div class="footer-col">
+          <h3>Salon Hours</h3>
+          <table class="hours-table">
+            <tbody>
+              <tr>
+                <td>Monday – Thursday</td>
+                <td>11:00 AM – 8:00 PM</td>
+              </tr>
+              <tr class="highlight-day">
+                <td>Friday</td>
+                <td>2:30 PM – 9:00 PM</td>
+              </tr>
+              <tr>
+                <td>Saturday</td>
+                <td>11:00 AM – 8:30 PM</td>
+              </tr>
+              <tr>
+                <td>Sunday</td>
+                <td>12:00 PM – 7:00 PM</td>
+              </tr>
+            </tbody>
+          </table>
+          <p style="font-size: 0.8rem; margin-top: 1rem; color: var(--gold-light);">*Bridal appointments available on special hours upon advance booking.</p>
+        </div>
+
+        <!-- Col 3 -->
+        <div class="footer-col">
+          <h3>Visit Our Studio</h3>
+          <ul class="contact-info-list">
+            <li class="contact-info-item">
+              <span class="contact-info-icon">📍</span>
+              <span>Near M.M. Alam Road, Gulberg II, Lahore, Punjab, Pakistan</span>
+            </li>
+            <li class="contact-info-item">
+              <span class="contact-info-icon">📱</span>
+              <span>Direct WhatsApp: Available for Consultations &amp; Bookings</span>
+            </li>
+            <li class="contact-info-item">
+              <span class="contact-info-icon">✉️</span>
+              <span>concierge@nickyandlaila.pk</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2025 Nicky &amp; Laila Beauty Salon. All rights reserved. Lahore, Pakistan.</p>
+        <p>Crafted for elegance &bull; <a href="#home">Back to top &uarr;</a></p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
