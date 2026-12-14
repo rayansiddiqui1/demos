@@ -1,0 +1,1311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masooma's Avant Garde SALON | Lahore</title>
+  <style>
+    :root {
+      --primary: #FF5E7E;
+      --primary-light: #FFEBF0;
+      --secondary: #FFAA5A;
+      --accent-purple: #8B78FF;
+      --accent-mint: #38D9A9;
+      --dark: #2C2830;
+      --text: #4A4453;
+      --text-muted: #7E7688;
+      --bg: #FFFDFE;
+      --card-bg: #FFFFFF;
+      --gradient-main: linear-gradient(135deg, #FF5E7E 0%, #FFAA5A 100%);
+      --gradient-card: linear-gradient(145deg, #FFFFFF, #FFF9FA);
+      --gradient-badge: linear-gradient(135deg, #8B78FF, #FF5E7E);
+      --shadow-sm: 0 6px 16px rgba(255, 94, 126, 0.08);
+      --shadow-md: 0 12px 32px rgba(255, 94, 126, 0.12);
+      --shadow-lg: 0 20px 40px rgba(139, 120, 255, 0.15);
+      --radius-sm: 14px;
+      --radius-md: 22px;
+      --radius-lg: 32px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Container */
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Typography helpers */
+    h1, h2, h3, h4 {
+      color: var(--dark);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 18px;
+      background-color: var(--primary-light);
+      color: var(--primary);
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .section-title-wrap {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 52px;
+    }
+
+    .section-title {
+      font-size: 2.3rem;
+      margin-bottom: 12px;
+      line-height: 1.25;
+    }
+
+    .section-subtitle {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    /* Sticky Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 253, 254, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 94, 126, 0.12);
+      transition: all 0.3s ease;
+    }
+
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 80px;
+    }
+
+    .nav-brand {
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+    }
+
+    .nav-brand .brand-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-brand .brand-title span {
+      background: var(--gradient-main);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .nav-brand .brand-sub {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--accent-purple);
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 8px 14px;
+      border-radius: var(--radius-pill);
+      transition: all 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 28px;
+      border-radius: var(--radius-pill);
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-whatsapp {
+      background-color: #25D366;
+      color: #FFFFFF;
+      box-shadow: 0 10px 24px rgba(37, 211, 102, 0.28);
+    }
+
+    .btn-whatsapp:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 14px 28px rgba(37, 211, 102, 0.38);
+      background-color: #20bd5a;
+    }
+
+    .btn-primary {
+      background: var(--gradient-main);
+      color: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 80px 0 100px;
+      position: relative;
+      background: radial-gradient(circle at 85% 20%, #FFF0F3 0%, transparent 45%),
+                  radial-gradient(circle at 10% 80%, #FFF5EB 0%, transparent 40%);
+    }
+
+    .hero-content {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .hero-text h1 {
+      font-size: 3.2rem;
+      line-height: 1.18;
+      margin-bottom: 20px;
+      color: var(--dark);
+    }
+
+    .hero-text h1 span {
+      background: var(--gradient-main);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-text p {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      margin-bottom: 34px;
+      max-width: 520px;
+    }
+
+    .hero-features {
+      display: flex;
+      gap: 18px;
+      margin-top: 36px;
+      flex-wrap: wrap;
+    }
+
+    .hero-feature-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+      background: #FFFFFF;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+      border: 1px solid rgba(255, 94, 126, 0.15);
+    }
+
+    .hero-visual {
+      position: relative;
+    }
+
+    .hero-composition {
+      position: relative;
+      height: 420px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, #FFE3E8 0%, #FFECD2 50%, #EAE7FF 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      border: 6px solid #FFFFFF;
+    }
+
+    .hero-circle-accent {
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      background: #FFFFFF;
+      border-radius: 50%;
+      opacity: 0.7;
+      filter: blur(20px);
+    }
+
+    .hero-art {
+      position: relative;
+      text-align: center;
+      z-index: 1;
+      padding: 24px;
+    }
+
+    .hero-art-icon {
+      font-size: 5rem;
+      display: block;
+      margin-bottom: 12px;
+      filter: drop-shadow(0 10px 15px rgba(255, 94, 126, 0.2));
+      animation: float 4s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .hero-art h3 {
+      font-size: 1.5rem;
+      color: var(--dark);
+      margin-bottom: 4px;
+    }
+
+    .hero-art p {
+      font-size: 0.9rem;
+      color: var(--primary);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .floating-pill {
+      position: absolute;
+      background: #FFFFFF;
+      padding: 12px 20px;
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      z-index: 2;
+    }
+
+    .pill-1 {
+      top: 24px;
+      right: -10px;
+      border-left: 4px solid var(--primary);
+    }
+
+    .pill-2 {
+      bottom: 28px;
+      left: -15px;
+      border-left: 4px solid var(--accent-purple);
+    }
+
+    /* Section padding */
+    .section {
+      padding: 90px 0;
+    }
+
+    /* Services Section */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .service-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-md);
+      padding: 36px 30px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(255, 94, 126, 0.12);
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(255, 94, 126, 0.4);
+    }
+
+    .service-icon-box {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      background: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      margin-bottom: 22px;
+      color: var(--primary);
+    }
+
+    .service-card:nth-child(2) .service-icon-box {
+      background: #FFF0E6;
+    }
+    .service-card:nth-child(3) .service-icon-box {
+      background: #EBE8FF;
+    }
+    .service-card:nth-child(4) .service-icon-box {
+      background: #E8F9F3;
+    }
+    .service-card:nth-child(5) .service-icon-box {
+      background: #FFF6D6;
+    }
+    .service-card:nth-child(6) .service-icon-box {
+      background: #FCE8FF;
+    }
+
+    .service-title {
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+    }
+
+    .service-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+      flex-grow: 1;
+    }
+
+    .service-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-top: 18px;
+      border-top: 1px dashed rgba(0, 0, 0, 0.08);
+    }
+
+    .price-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .price-amount {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    /* Why Choose Us Section */
+    .why-section {
+      background: linear-gradient(180deg, rgba(255, 235, 240, 0.4) 0%, rgba(255, 255, 255, 0.9) 100%);
+      border-radius: var(--radius-lg);
+      margin: 20px 0;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .feature-card {
+      background: #FFFFFF;
+      padding: 34px 24px;
+      border-radius: var(--radius-md);
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(255, 170, 90, 0.15);
+      transition: all 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .feature-shape {
+      width: 66px;
+      height: 66px;
+      margin: 0 auto 20px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      background: var(--gradient-main);
+      color: #FFFFFF;
+      box-shadow: 0 10px 20px rgba(255, 94, 126, 0.25);
+    }
+
+    .shape-2 {
+      background: linear-gradient(135deg, #FFAA5A, #FFD166);
+    }
+    .shape-3 {
+      background: linear-gradient(135deg, #8B78FF, #A29BFE);
+    }
+    .shape-4 {
+      background: linear-gradient(135deg, #38D9A9, #63E6BE);
+    }
+
+    .feature-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+    }
+
+    .feature-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* Gallery Section */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .gallery-item {
+      height: 280px;
+      border-radius: var(--radius-md);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px;
+      transition: all 0.35s ease;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.02);
+      box-shadow: var(--shadow-md);
+    }
+
+    /* Rich CSS-only abstract styling */
+    .gallery-item-1 {
+      background: radial-gradient(circle at 20% 30%, #FF85A1 0%, #FFAAA6 40%, #FFD3B6 100%);
+    }
+    .gallery-item-2 {
+      background: radial-gradient(circle at 80% 20%, #A084E8 0%, #BEADFA 45%, #DFCCFB 100%);
+    }
+    .gallery-item-3 {
+      background: radial-gradient(circle at 30% 70%, #FF9A8B 0%, #FF6A88 55%, #FF99AC 100%);
+    }
+    .gallery-item-4 {
+      background: radial-gradient(circle at 70% 80%, #4E65FF 0%, #92EFFD 100%);
+    }
+    .gallery-item-5 {
+      background: radial-gradient(circle at 10% 50%, #FAD7A1 0%, #E96D71 100%);
+    }
+    .gallery-item-6 {
+      background: radial-gradient(circle at 90% 40%, #FF758C 0%, #FF7EB3 100%);
+    }
+
+    .gallery-pattern {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      opacity: 0.22;
+      background-image: radial-gradient(#FFFFFF 2px, transparent 2px);
+      background-size: 18px 18px;
+    }
+
+    .gallery-shape-decor {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(4px);
+    }
+
+    .gallery-content {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(8px);
+      padding: 16px 20px;
+      border-radius: var(--radius-sm);
+    }
+
+    .gallery-content h4 {
+      font-size: 1.15rem;
+      margin-bottom: 2px;
+    }
+
+    .gallery-content p {
+      font-size: 0.82rem;
+      color: var(--primary);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Testimonials Section */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .testimonial-card {
+      background: var(--card-bg);
+      border-radius: var(--radius-md);
+      padding: 36px 30px;
+      box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(255, 94, 126, 0.12);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .stars {
+      color: #FFB800;
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+      letter-spacing: 2px;
+    }
+
+    .testimonial-text {
+      font-style: italic;
+      color: var(--text);
+      font-size: 0.96rem;
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    .client-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .client-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--gradient-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      color: #FFFFFF;
+      font-size: 1.1rem;
+    }
+
+    .avatar-2 {
+      background: linear-gradient(135deg, #8B78FF, #FF5E7E);
+    }
+
+    .avatar-3 {
+      background: linear-gradient(135deg, #38D9A9, #FFAA5A);
+    }
+
+    .client-details h4 {
+      font-size: 1rem;
+      color: var(--dark);
+    }
+
+    .client-details span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    /* About Section */
+    .about-wrap {
+      background: linear-gradient(135deg, #FFF6F8 0%, #F5F3FF 100%);
+      border-radius: var(--radius-lg);
+      padding: 60px 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+      border: 1px solid rgba(255, 94, 126, 0.1);
+    }
+
+    .about-text h2 {
+      font-size: 2.2rem;
+      margin-bottom: 18px;
+      line-height: 1.25;
+    }
+
+    .about-text p {
+      font-size: 1.02rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-top: 28px;
+    }
+
+    .stat-box {
+      background: #FFFFFF;
+      padding: 18px 22px;
+      border-radius: var(--radius-sm);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.04);
+    }
+
+    .stat-number {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .about-card-visual {
+      background: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 36px;
+      box-shadow: var(--shadow-md);
+      border: 2px solid #FFF0F3;
+      text-align: center;
+      position: relative;
+    }
+
+    .about-logo-badge {
+      width: 100px;
+      height: 100px;
+      margin: 0 auto 20px;
+      border-radius: 50%;
+      background: var(--gradient-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 2.8rem;
+      box-shadow: 0 10px 24px rgba(255, 94, 126, 0.3);
+    }
+
+    .about-card-visual h3 {
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+    }
+
+    .about-card-visual p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* Contact & Footer Section */
+    .footer {
+      background: #25202B;
+      color: #E2DFE7;
+      padding: 80px 0 30px;
+      margin-top: 80px;
+      position: relative;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 40px;
+      padding-bottom: 50px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-brand .brand-title {
+      font-size: 1.4rem;
+      color: #FFFFFF;
+      margin-bottom: 6px;
+      font-weight: 800;
+    }
+
+    .footer-brand .brand-sub {
+      color: var(--secondary);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 18px;
+    }
+
+    .footer-brand p {
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: #A9A4B2;
+      max-width: 320px;
+      margin-bottom: 24px;
+    }
+
+    .footer-col h4 {
+      color: #FFFFFF;
+      font-size: 1.15rem;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .footer-col h4::after {
+      content: '';
+      display: block;
+      width: 34px;
+      height: 3px;
+      background: var(--primary);
+      border-radius: var(--radius-pill);
+      margin-top: 8px;
+    }
+
+    .footer-info-item {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 16px;
+      font-size: 0.95rem;
+      color: #C8C4D0;
+    }
+
+    .footer-info-item span:first-child {
+      font-size: 1.2rem;
+    }
+
+    .hours-table {
+      width: 100%;
+      font-size: 0.9rem;
+      color: #C8C4D0;
+    }
+
+    .hours-table tr {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+    }
+
+    .hours-table .open-badge {
+      color: var(--accent-mint);
+      font-weight: 700;
+    }
+
+    .footer-bottom {
+      padding-top: 30px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #8C8697;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .testimonials-grid {
+        grid-template-columns: 1fr;
+      }
+      .about-wrap {
+        grid-template-columns: 1fr;
+        padding: 40px 24px;
+      }
+      .footer-top {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero-text p {
+        margin: 0 auto 30px;
+      }
+      .hero-features {
+        justify-content: center;
+      }
+      .hero-text h1 {
+        font-size: 2.4rem;
+      }
+      .nav-container {
+        flex-direction: column;
+        height: auto;
+        padding: 16px 0;
+        gap: 12px;
+      }
+      .nav-links {
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .nav-links a {
+        font-size: 0.85rem;
+        padding: 6px 10px;
+      }
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+      .floating-pill {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Navbar -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="nav-brand">
+        <div class="brand-title">✨ <span>Masooma's</span></div>
+        <div class="brand-sub">Avant Garde SALON</div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#why-us">Why Us</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero">
+    <div class="container hero-content">
+      <div class="hero-text">
+        <span class="badge">Lahore's Premier Beauty Lounge</span>
+        <h1>Redefine Your Radiance with <span>Avant-Garde</span> Glamour</h1>
+        <p>Step into an inspiring sanctuary in Lahore where bespoke luxury meets modern artistry. From runway-ready hair to radiant bridal transformations, we craft your signature look.</p>
+        
+        <div>
+          <!-- WhatsApp Link -->
+          <a href="https://wa.me/?text=Hello%20Masooma%27s%20Avant%20Garde%20Salon!%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener" class="btn btn-whatsapp">
+            <span>💬</span> Book Now via WhatsApp
+          </a>
+        </div>
+
+        <div class="hero-features">
+          <div class="hero-feature-item">🌸 Premium Care</div>
+          <div class="hero-feature-item">💄 Master Artists</div>
+          <div class="hero-feature-item">✨ Lahore Exclusive</div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="floating-pill pill-1">
+          <span>💖</span> 500+ Happy Brides
+        </div>
+        <div class="floating-pill pill-2">
+          <span>⭐</span> 4.9 Rated in Lahore
+        </div>
+        <div class="hero-composition">
+          <div class="hero-circle-accent"></div>
+          <div class="hero-art">
+            <span class="hero-art-icon">👑</span>
+            <h3>Avant-Garde Studio</h3>
+            <p>Elegance Redefined</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="section">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="badge">Indulge Yourself</span>
+        <h2 class="section-title">Signature Salon Services</h2>
+        <p class="section-subtitle">Meticulously curated beauty rituals using premium formulations to bring out your effortless elegance.</p>
+      </div>
+
+      <div class="services-grid">
+        <!-- Service 1 -->
+        <div class="service-card">
+          <div class="service-icon-box">✂️</div>
+          <h3 class="service-title">Haute Haircut &amp; Blowdry</h3>
+          <p class="service-desc">Tailored consultation, precision sculpting, wash, conditioning, and a high-glamour signature blowdry finish.</p>
+          <div class="service-footer">
+            <span class="price-label">Starting at</span>
+            <span class="price-amount">PKR 4,500</span>
+          </div>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="service-card">
+          <div class="service-icon-box">🎨</div>
+          <h3 class="service-title">Balayage &amp; Couture Color</h3>
+          <p class="service-desc">Custom-blended multi-dimensional hair coloring, soft balayage, or vibrant highlights with bond-protecting gloss.</p>
+          <div class="service-footer">
+            <span class="price-label">Starting at</span>
+            <span class="price-amount">PKR 18,500</span>
+          </div>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="service-card">
+          <div class="service-icon-box">✨</div>
+          <h3 class="service-title">Hydra-Dew Glow Facial</h3>
+          <p class="service-desc">Deep ultrasonic cleansing, lymphatic massage, and intense hydration infuse your skin with an instant, dewy glass glow.</p>
+          <div class="service-footer">
+            <span class="price-label">Starting at</span>
+            <span class="price-amount">PKR 7,500</span>
+          </div>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="service-card">
+          <div class="service-icon-box">👰</div>
+          <h3 class="service-title">Signature Bridal Makeover</h3>
+          <p class="service-desc">Complete high-definition bridal glam including jewelry setting, premium dupatta draping, and airbrushed longevity.</p>
+          <div class="service-footer">
+            <span class="price-label">Starting at</span>
+            <span class="price-amount">PKR 45,000</span>
+          </div>
+        </div>
+
+        <!-- Service 5 -->
+        <div class="service-card">
+          <div class="service-icon-box">💅</div>
+          <h3 class="service-title">Rose Petal Spa Mani-Pedi</h3>
+          <p class="service-desc">Relaxing herbal soak, gentle scrub, cuticle care, reflexology massage, and chip-free gel polish application.</p>
+          <div class="service-footer">
+            <span class="price-label">Starting at</span>
+            <span class="price-amount">PKR 5,000</span>
+          </div>
+        </div>
+
+        <!-- Service 6 -->
+        <div class="service-card">
+          <div class="service-icon-box">🌿</div>
+          <h3 class="service-title">Botanical Scalp &amp; Hair Spa</h3>
+          <p class="service-desc">Restorative keratin and botanical oil therapy to repair damaged hair, promote density, and soothe tension.</p>
+          <div class="service-footer">
+            <span class="price-label">Starting at</span>
+            <span class="price-amount">PKR 6,500</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us Section -->
+  <section id="why-us" class="section why-section">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="badge">The Avant-Garde Experience</span>
+        <h2 class="section-title">Why Lahore Trusts Us</h2>
+        <p class="section-subtitle">We believe pampering should be an unforgettable escape of luxury, care, and artful precision.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-shape shape-1">🌟</div>
+          <h3>Certified Masters</h3>
+          <p>Trained by international styling academies, bringing global fashion trends directly to Lahore.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-shape shape-2">🧴</div>
+          <h3>Couture Products</h3>
+          <p>Exclusively authentic, world-renowned hair and skincare formulas gentle on your skin.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-shape shape-3">🧼</div>
+          <h3>Pristine Hygiene</h3>
+          <p>Medical-grade sterilization for every instrument and a delightfully sanitized, fresh ambiance.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-shape shape-4">☕</div>
+          <h3>VIP Hospitality</h3>
+          <p>Complimentary artisanal teas, serene lounge seating, and individualized beauty consultations.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery Section -->
+  <section id="gallery" class="section">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="badge">Our Portfolio</span>
+        <h2 class="section-title">Artistry In Every Detail</h2>
+        <p class="section-subtitle">A glimpse into recent transformations, signature styles, and radiant aesthetics created at our studio.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item gallery-item-1">
+          <div class="gallery-pattern"></div>
+          <div class="gallery-shape-decor"></div>
+          <div class="gallery-content">
+            <h4>Bespoke Bridal Elegance</h4>
+            <p>Traditional &amp; Modern Fusion</p>
+          </div>
+        </div>
+
+        <div class="gallery-item gallery-item-2">
+          <div class="gallery-pattern"></div>
+          <div class="gallery-shape-decor"></div>
+          <div class="gallery-content">
+            <h4>Honey Caramel Balayage</h4>
+            <p>Seamless Dimensional Glow</p>
+          </div>
+        </div>
+
+        <div class="gallery-item gallery-item-3">
+          <div class="gallery-pattern"></div>
+          <div class="gallery-shape-decor"></div>
+          <div class="gallery-content">
+            <h4>Velvet Red Party Glam</h4>
+            <p>Soft Smokey &amp; Luminous Skin</p>
+          </div>
+        </div>
+
+        <div class="gallery-item gallery-item-4">
+          <div class="gallery-pattern"></div>
+          <div class="gallery-shape-decor"></div>
+          <div class="gallery-content">
+            <h4>Chic French Mani-Pedicure</h4>
+            <p>Glossy Finish Nail Art</p>
+          </div>
+        </div>
+
+        <div class="gallery-item gallery-item-5">
+          <div class="gallery-pattern"></div>
+          <div class="gallery-shape-decor"></div>
+          <div class="gallery-content">
+            <h4>Hydra Glow Rejuvenation</h4>
+            <p>Fresh &amp; Dewy Results</p>
+          </div>
+        </div>
+
+        <div class="gallery-item gallery-item-6">
+          <div class="gallery-pattern"></div>
+          <div class="gallery-shape-decor"></div>
+          <div class="gallery-content">
+            <h4>Textured Layered Cut</h4>
+            <p>Light, Bouncy &amp; Voluminous</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="section" style="background-color: #FFF9FA;">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="badge">Client Love</span>
+        <h2 class="section-title">Words from Our Beauties</h2>
+        <p class="section-subtitle">Real experiences shared by clients across Lahore who love our welcoming space.</p>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div>
+            <div class="stars">★★★★★</div>
+            <p class="testimonial-text">"Masooma's Avant Garde Salon did my Barat makeup, and I received endless compliments! The look stayed dewy and flawless until the end of the night. Their bridal suite is so calm and royal."</p>
+          </div>
+          <div class="client-info">
+            <div class="client-avatar">A</div>
+            <div class="client-details">
+              <h4>Ayesha Malik</h4>
+              <span>Gulberg, Lahore</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div>
+            <div class="stars">★★★★★</div>
+            <p class="testimonial-text">"I was nervous about coloring my virgin hair, but the team gave me the softest, most stunning caramel balayage without any dryness. Their hair spa afterward was pure heaven."</p>
+          </div>
+          <div class="client-info">
+            <div class="client-avatar avatar-2">Z</div>
+            <div class="client-details">
+              <h4>Zahra Siddiqui</h4>
+              <span>DHA Phase 5, Lahore</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div>
+            <div class="stars">★★★★★</div>
+            <p class="testimonial-text">"Such a bright and cheerful atmosphere! The hygiene standards are impeccable, and the staff treats you like royalty. My monthly hydra facial here is an absolute non-negotiable!"</p>
+          </div>
+          <div class="client-info">
+            <div class="client-avatar avatar-3">M</div>
+            <div class="client-details">
+              <h4>Mahnoor Tariq</h4>
+              <span>Model Town, Lahore</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="about-wrap">
+        <div class="about-text">
+          <span class="badge">About The Salon</span>
+          <h2>A Fusion of High Fashion &amp; Heartfelt Care</h2>
+          <p>Founded in Lahore with a passion for visionary beauty, <strong>Masooma's Avant Garde SALON</strong> is more than just a beauty parlor. We are a creative sanctuary dedicated to uplifting and celebrating every individual who walks through our doors.</p>
+          <p>We blend modern international beauty techniques with Pakistani warmth and hospitality. Every consultation is customized to your personal style, skin tone, and hair texture to guarantee you feel confident and glowing.</p>
+          
+          <div class="about-stats">
+            <div class="stat-box">
+              <div class="stat-number">8+</div>
+              <div class="stat-label">Years of Excellence</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-number">10k+</div>
+              <div class="stat-label">Clients Pampered</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-card-visual">
+          <div class="about-logo-badge">🌺</div>
+          <h3>Masooma's Promise</h3>
+          <p>"Every client deserves an avant-garde touch of perfection, customized warmth, and unforgettable glam."</p>
+          <div style="margin-top: 24px;">
+            <a href="#services" class="btn btn-primary" style="padding: 10px 22px; font-size: 0.9rem;">Explore Menu</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Footer Section -->
+  <footer id="contact" class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="brand-title">Masooma's Avant Garde</div>
+          <span class="brand-sub">Luxury Salon • Lahore</span>
+          <p>Bringing high-fashion hair, indulgent skin care rituals, and radiant bridal glam to the heart of Lahore.</p>
+          <a href="https://wa.me/?text=Hello%20Masooma%27s%20Avant%20Garde%20Salon!%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener" class="btn btn-whatsapp" style="font-size: 0.9rem; padding: 10px 22px;">
+            <span>💬</span> Chat &amp; Book on WhatsApp
+          </a>
+        </div>
+
+        <div class="footer-col">
+          <h4>Visit &amp; Contact</h4>
+          <div class="footer-info-item">
+            <span>📍</span>
+            <div>
+              <strong>Location:</strong><br>
+              Gulberg III, Near MM Alam Road,<br>
+              Lahore, Pakistan
+            </div>
+          </div>
+          <div class="footer-info-item">
+            <span>📞</span>
+            <div>
+              <strong>Inquiries:</strong><br>
+              Direct Booking via WhatsApp
+            </div>
+          </div>
+          <div class="footer-info-item">
+            <span>💌</span>
+            <div>
+              <strong>Appointments:</strong><br>
+              Walk-ins welcome &amp; VIP priority slots
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Business Hours</h4>
+          <table class="hours-table">
+            <tr>
+              <td>Tuesday – Saturday</td>
+              <td class="open-badge">11:00 AM – 8:00 PM</td>
+            </tr>
+            <tr>
+              <td>Sunday</td>
+              <td class="open-badge">12:00 PM – 7:00 PM</td>
+            </tr>
+            <tr>
+              <td>Monday</td>
+              <td style="color: #FF5E7E;">Closed (Team Rest Day)</td>
+            </tr>
+            <tr>
+              <td>Bridal Bookings</td>
+              <td style="color: var(--secondary);">By Early Appointment</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2025 Masooma's Avant Garde SALON • All rights reserved • Lahore, Pakistan.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
