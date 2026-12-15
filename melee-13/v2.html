@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Melee | Beauty & Salon in Lahore</title>
+    <style>
+        :root {
+            --primary: #FF8FAB;
+            --secondary: #FFB7C5;
+            --accent: #E8A87C;
+            --dark: #4A4A4A;
+            --light: #FFF5F7;
+            --white: #FFFFFF;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; color: var(--dark); background: var(--light); }
+
+        /* Navigation */
+        nav { position: sticky; top: 0; background: var(--white); padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.05); z-index: 1000; border-radius: 0 0 30px 30px; }
+        .logo { font-weight: 800; font-size: 1.5rem; color: var(--primary); }
+        .nav-links a { text-decoration: none; color: var(--dark); margin-left: 20px; font-weight: 500; }
+
+        /* Sections */
+        section { padding: 4rem 5%; }
+        .btn { display: inline-block; padding: 12px 25px; border-radius: 50px; text-decoration: none; font-weight: bold; transition: transform 0.3s, background 0.3s; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn:hover { transform: translateY(-3px); opacity: 0.9; }
+
+        /* Hero */
+        .hero { text-align: center; background: linear-gradient(135deg, var(--secondary), var(--white)); border-radius: 0 0 50px 50px; padding: 80px 5%; }
+        .hero h1 { font-size: 3rem; color: var(--primary); margin-bottom: 10px; }
+
+        /* Services Grid */
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 30px; }
+        .card { background: white; padding: 30px; border-radius: 30px; border: 2px solid var(--secondary); transition: 0.3s; }
+        .card:hover { transform: scale(1.02); }
+
+        /* Features */
+        .features { display: flex; justify-content: space-around; flex-wrap: wrap; text-align: center; gap: 20px; }
+        .feat-box { font-size: 3rem; margin-bottom: 10px; }
+
+        /* Gallery */
+        .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; }
+        .g-item { height: 150px; border-radius: 20px; background: var(--secondary); display: flex; align-items: center; justify-content: center; }
+
+        /* Testimonials */
+        .testi { background: #fff; padding: 40px; border-radius: 30px; margin: 10px; font-style: italic; }
+
+        footer { text-align: center; padding: 40px; background: var(--dark); color: white; border-radius: 50px 50px 0 0; }
+        
+        @media (max-width: 768px) { .nav-links { display: none; } }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Melee</div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#services">Services</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <header class="hero" id="home">
+        <h1>Welcome to Melee</h1>
+        <p>Enhancing your natural glow in the heart of Lahore.</p>
+        <br>
+        <a href="#" class="btn btn-primary">Book Now via WhatsApp</a>
+    </header>
+
+    <section id="services">
+        <h2 style="text-align:center; margin-bottom: 40px;">Our Services</h2>
+        <div class="services-grid">
+            <div class="card"><h3>Haircut</h3><p>Precision styling tailored to your face shape.</p><b>1,500 PKR</b></div>
+            <div class="card"><h3>Hair Color</h3><p>Vibrant, professional coloring and highlights.</p><b>5,000 PKR</b></div>
+            <div class="card"><h3>Facial</h3><p>Deep cleansing for a radiant, healthy glow.</p><b>3,500 PKR</b></div>
+            <div class="card"><h3>Bridal Makeup</h3><p>Make your special day truly unforgettable.</p><b>25,000 PKR</b></div>
+            <div class="card"><h3>Manicure</h3><p>Elegant nail care and premium polish.</p><b>1,200 PKR</b></div>
+            <div class="card"><h3>Relaxing Spa</h3><p>Full body rejuvenation and relaxation.</p><b>4,500 PKR</b></div>
+        </div>
+    </section>
+
+    <section style="background: #fff;">
+        <h2 style="text-align:center; margin-bottom: 40px;">Why Choose Us?</h2>
+        <div class="features">
+            <div class="feat-box">✨<p style="font-size: 1rem;">Expert Stylists</p></div>
+            <div class="feat-box">🌿<p style="font-size: 1rem;">Organic Products</p></div>
+            <div class="feat-box">🕒<p style="font-size: 1rem;">Hygienic Space</p></div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <h2 style="text-align:center; margin-bottom: 40px;">Our Work</h2>
+        <div class="gallery">
+            <div class="g-item">Work 1</div><div class="g-item" style="background:var(--primary);">Work 2</div>
+            <div class="g-item" style="background:var(--accent);">Work 3</div><div class="g-item">Work 4</div>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 style="text-align:center;">About Melee</h2>
+        <p style="max-width: 800px; margin: 20px auto; text-align: center;">Melee is Lahore's premier destination for beauty and self-care. We believe in providing a friendly, colorful environment where you can relax while our professional stylists work their magic. From everyday grooming to special occasions, we are here for you.</p>
+    </section>
+
+    <section>
+        <h2 style="text-align:center;">Client Love</h2>
+        <div class="testi">"Best facial in Lahore! The atmosphere at Melee is so bright and welcoming." — <i>Ayesha K.</i></div>
+        <div class="testi">"Had a haircut here and loved it. Professional staff and great service." — <i>Sara K.</i></div>
+    </section>
+
+    <footer id="contact">
+        <h3>Melee Salon</h3>
+        <p>Lahore, Pakistan</p>
+        <p>Hours: Mon-Sat | 11:00 AM - 8:00 PM</p>
+        <br>
+        <a href="#" class="btn" style="background: white; color: var(--dark);">Chat with us on WhatsApp</a>
+    </footer>
+
+</body>
+</html>
