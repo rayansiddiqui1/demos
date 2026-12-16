@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anam Beauty Bar | Lahore</title>
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --gold: #d4af37;
+            --text: #e0e0e0;
+            --card: #161616;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        body { background-color: var(--bg); color: var(--text); line-height: 1.6; }
+
+        /* Navbar */
+        nav { position: fixed; top: 0; width: 100%; display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 5%; background: rgba(10, 10, 10, 0.95); z-index: 1000; border-bottom: 1px solid var(--gold); }
+        .logo { font-size: 1.5rem; font-weight: bold; color: var(--gold); letter-spacing: 2px; }
+        .nav-links a { color: var(--text); text-decoration: none; margin-left: 2rem; font-size: 0.9rem; transition: 0.3s; }
+        .nav-links a:hover { color: var(--gold); }
+
+        /* Hero */
+        .hero { height: 90vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 0 5%; }
+        h1 { font-size: 3.5rem; color: var(--gold); margin-bottom: 1rem; }
+        .btn { padding: 1rem 2rem; background: var(--gold); color: black; text-decoration: none; font-weight: bold; border-radius: 5px; transition: 0.3s; margin-top: 2rem; display: inline-block; }
+        .btn:hover { background: #fff; transform: scale(1.05); }
+
+        /* Sections */
+        section { padding: 5rem 5%; }
+        h2 { text-align: center; color: var(--gold); margin-bottom: 3rem; font-size: 2rem; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .card { background: var(--card); padding: 2rem; border-radius: 8px; border: 1px solid #333; text-align: center; transition: 0.3s; }
+        .card:hover { border-color: var(--gold); }
+
+        /* Services & Gallery */
+        .price { color: var(--gold); font-weight: bold; display: block; margin-top: 10px; }
+        .gallery-item { height: 200px; background: #222; display: flex; align-items: center; justify-content: center; border: 2px solid var(--gold); font-weight: bold; color: var(--gold); }
+
+        /* Testimonials */
+        .testimonial { font-style: italic; margin-bottom: 1rem; }
+
+        /* Footer */
+        footer { background: var(--card); padding: 3rem 5%; text-align: center; border-top: 1px solid var(--gold); }
+        .footer-info { margin-bottom: 2rem; }
+
+        @media (max-width: 768px) { .nav-links { display: none; } h1 { font-size: 2.2rem; } }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">ANAM BEAUTY BAR</div>
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<section id="home" class="hero">
+    <h1>Elegance Refined</h1>
+    <p>Premium beauty services in the heart of Lahore.</p>
+    <a href="#" class="btn">Book Now via WhatsApp</a>
+</section>
+
+<section id="services">
+    <h2>Our Services</h2>
+    <div class="grid">
+        <div class="card"><h3>Haircut & Style</h3><p>Precision cutting and blowouts.</p><span class="price">PKR 3,500</span></div>
+        <div class="card"><h3>Hair Coloring</h3><p>Custom balayage and highlights.</p><span class="price">PKR 8,000+</span></div>
+        <div class="card"><h3>Luxury Facial</h3><p>Deep cleansing and hydration.</p><span class="price">PKR 5,000</span></div>
+        <div class="card"><h3>Bridal Makeup</h3><p>Signature look for your big day.</p><span class="price">PKR 25,000</span></div>
+        <div class="card"><h3>Manicure & Pedicure</h3><p>Classic grooming and nail care.</p><span class="price">PKR 4,000</span></div>
+        <div class="card"><h3>Body Spa</h3><p>Relaxing massage and therapy.</p><span class="price">PKR 6,000</span></div>
+    </div>
+</section>
+
+<section id="why-us">
+    <h2>Why Choose Us</h2>
+    <div class="grid">
+        <div class="card"><h3>✦</h3><p>Experienced & Certified Artists</p></div>
+        <div class="card"><h3>❖</h3><p>Premium Quality Products</p></div>
+        <div class="card"><h3>★</h3><p>Modern & Hygienic Environment</p></div>
+    </div>
+</section>
+
+<section id="gallery">
+    <h2>Portfolio</h2>
+    <div class="grid">
+        <div class="gallery-item">TRANSFORMATION 01</div>
+        <div class="gallery-item">BRIDAL LOOK</div>
+        <div class="gallery-item">STYLING</div>
+        <div class="gallery-item">NAIL ART</div>
+    </div>
+</section>
+
+<section id="about">
+    <h2>About Us</h2>
+    <p style="text-align: center; max-width: 800px; margin: 0 auto;">At Anam Beauty Bar, we believe beauty is an art. Located in Lahore, our salon provides a tranquil space where traditional techniques meet modern aesthetics. We are dedicated to providing personalized experiences that make you look and feel your absolute best.</p>
+</section>
+
+<section id="testimonials">
+    <h2>Client Reviews</h2>
+    <div class="grid">
+        <div class="card"><p class="testimonial">"The best bridal makeup in Lahore! Highly recommended."</p><b>- Ayesha K.</b></div>
+        <div class="card"><p class="testimonial">"So professional and hygienic. Loved my hair color."</p><b>- Sara M.</b></div>
+    </div>
+</section>
+
+<footer id="contact">
+    <div class="footer-info">
+        <h3>Anam Beauty Bar</h3>
+        <p>Lahore, Pakistan</p>
+        <p>Hours: Mon-Sat | 11:00 AM - 9:00 PM</p>
+    </div>
+    <a href="#" class="btn" style="margin-top:0">Chat on WhatsApp</a>
+</footer>
+
+</body>
+</html>
