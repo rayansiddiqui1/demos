@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Players Lounge | Luxury Salon & Spa Lahore</title>
+  <style>
+    /* --- CSS VARIABLES & RESET --- */
+    :root {
+      --bg-dark: #0a0a0a;
+      --bg-surface: #141414;
+      --bg-card: #1e1e1e;
+      --gold-primary: #d4af37;
+      --gold-light: #f3e5ab;
+      --gold-dark: #aa7c11;
+      --gold-gradient: linear-gradient(135deg, #bf953f 0%, #fcf6ba 25%, #b38728 50%, #fbf5b7 75%, #aa7c11 100%);
+      --text-main: #f5f5f5;
+      --text-muted: #a0a0a0;
+      --border-gold: rgba(212, 175, 55, 0.3);
+      --border-dark: #2a2a2a;
+      --radius-sm: 6px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+      --max-width: 1200px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      width: 90%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-title h2 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* --- BUTTONS --- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 32px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border-radius: 50px;
+      transition: var(--transition);
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-gold {
+      background: var(--gold-gradient);
+      color: #000;
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5);
+      background: linear-gradient(135deg, #fcf6ba 0%, #bf953f 50%, #fbf5b7 100%);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--gold-primary);
+      border: 2px solid var(--gold-primary);
+    }
+
+    .btn-outline:hover {
+      background: rgba(212, 175, 55, 0.1);
+      color: var(--gold-light);
+      border-color: var(--gold-light);
+      transform: translateY(-3px);
+    }
+
+    /* --- STICKY NAVBAR --- */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: rgba(10, 10, 10, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+      padding: 1rem 0;
+      transition: var(--transition);
+    }
+
+    .navbar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-main);
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -4px;
+      left: 0;
+      background: var(--gold-primary);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--gold-primary);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      padding: 8px 20px;
+      font-size: 0.85rem;
+    }
+
+    .mobile-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    .mobile-toggle span {
+      width: 25px;
+      height: 2px;
+      background-color: var(--gold-primary);
+      transition: var(--transition);
+    }
+
+    /* --- HERO SECTION --- */
+    .hero {
+      position: relative;
+      padding: 140px 0 100px;
+      background: radial-gradient(circle at 50% 30%, rgba(212, 175, 55, 0.12) 0%, rgba(10, 10, 10, 1) 70%);
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.03) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 18px;
+      border: 1px solid var(--border-gold);
+      border-radius: 30px;
+      background: rgba(212, 175, 55, 0.05);
+      color: var(--gold-primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: 3.8rem;
+      font-weight: 800;
+      line-height: 1.15;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 span {
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: block;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      max-width: 650px;
+      margin: 0 auto 2.5rem;
+      font-weight: 300;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    /* --- SERVICES SECTION --- */
+    .services {
+      padding: 100px 0;
+      background-color: var(--bg-surface);
+      position: relative;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-dark);
+      border-radius: var(--radius-md);
+      padding: 2.5rem 2rem;
+      transition: var(--transition);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--gold-gradient);
+      opacity: 0;
+      transition: var(--transition);
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      border-color: var(--border-gold);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 15px rgba(212, 175, 55, 0.1);
+    }
+
+    .service-card:hover::before {
+      opacity: 1;
+    }
+
+    .service-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+    }
+
+    .service-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .service-price {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--gold-primary);
+      white-space: nowrap;
+      background: rgba(212, 175, 55, 0.1);
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .service-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .service-tag {
+      font-size: 0.8rem;
+      color: var(--gold-light);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+    }
+
+    /* --- WHY CHOOSE US --- */
+    .features {
+      padding: 100px 0;
+      background-color: var(--bg-dark);
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .feature-card {
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      background: var(--bg-surface);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-dark);
+      transition: var(--transition);
+    }
+
+    .feature-card:hover {
+      border-color: var(--border-gold);
+      transform: translateY(-5px);
+    }
+
+    .feature-icon-box {
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 1.5rem;
+      border-radius: 50%;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+    }
+
+    .feature-card h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: var(--text-main);
+    }
+
+    .feature-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* --- GALLERY SECTION --- */
+    .gallery {
+      padding: 100px 0;
+      background-color: var(--bg-surface);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .gallery-item {
+      height: 260px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      position: relative;
+      border: 1px solid var(--border-dark);
+      transition: var(--transition);
+      display: flex;
+      align-items: flex-end;
+      padding: 1.5rem;
+    }
+
+    .gallery-item:hover {
+      border-color: var(--border-gold);
+      transform: scale(1.02);
+    }
+
+    /* Pure CSS Placeholders with Patterns */
+    .gallery-bg-1 {
+      background: linear-gradient(135deg, #1f1c18 0%, #000000 100%), radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.25) 0%, transparent 50%);
+    }
+
+    .gallery-bg-2 {
+      background: linear-gradient(135deg, #2c2416 0%, #121212 100%), radial-gradient(circle at 20% 80%, rgba(212, 175, 55, 0.2) 0%, transparent 50%);
+    }
+
+    .gallery-bg-3 {
+      background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%), radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.3) 0%, transparent 60%);
+    }
+
+    .gallery-bg-4 {
+      background: linear-gradient(135deg, #241f17 0%, #141414 100%), radial-gradient(circle at 70% 70%, rgba(212, 175, 55, 0.2) 0%, transparent 50%);
+    }
+
+    .gallery-bg-5 {
+      background: linear-gradient(135deg, #111111 0%, #201a0e 100%), radial-gradient(circle at 30% 30%, rgba(212, 175, 55, 0.25) 0%, transparent 50%);
+    }
+
+    .gallery-bg-6 {
+      background: linear-gradient(135deg, #2b2318 0%, #0d0d0d 100%), radial-gradient(circle at 90% 10%, rgba(212, 175, 55, 0.3) 0%, transparent 50%);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10, 10, 10, 0.9) 0%, rgba(10, 10, 10, 0.2) 60%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.5rem;
+      transition: var(--transition);
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      background: linear-gradient(to top, rgba(10, 10, 10, 0.95) 0%, rgba(10, 10, 10, 0.4) 100%);
+    }
+
+    .gallery-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .gallery-subtitle {
+      font-size: 0.85rem;
+      color: var(--gold-primary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .gallery-icon-shape {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--border-gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(10, 10, 10, 0.5);
+      color: var(--gold-primary);
+      font-size: 1.2rem;
+    }
+
+    /* --- TESTIMONIALS SECTION --- */
+    .testimonials {
+      padding: 100px 0;
+      background-color: var(--bg-dark);
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+
+    .testimonial-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-dark);
+      padding: 2rem;
+      border-radius: var(--radius-md);
+      position: relative;
+      transition: var(--transition);
+    }
+
+    .testimonial-card:hover {
+      border-color: var(--border-gold);
+      transform: translateY(-5px);
+    }
+
+    .stars {
+      color: var(--gold-primary);
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+      letter-spacing: 2px;
+    }
+
+    .quote {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-bottom: 1.5rem;
+      line-height: 1.7;
+    }
+
+    .client-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .client-avatar {
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      background: var(--gold-gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #000;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .client-details h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .client-details span {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* --- ABOUT SECTION --- */
+    .about {
+      padding: 100px 0;
+      background-color: var(--bg-surface);
+    }
+
+    .about-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .about-text h2 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+
+    .about-text h2 span {
+      color: var(--gold-primary);
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      margin-bottom: 1.2rem;
+      font-size: 1.05rem;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .stat-box {
+      background: var(--bg-card);
+      padding: 1.5rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-dark);
+      text-align: center;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--gold-primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .about-card-visual {
+      background: linear-gradient(145deg, #1e1e1e 0%, #121212 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-lg);
+      padding: 3rem 2rem;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+    }
+
+    .about-card-visual h3 {
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+      background: var(--gold-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* --- CONTACT & FOOTER --- */
+    .contact-footer {
+      background-color: var(--bg-dark);
+      border-top: 1px solid var(--border-dark);
+      padding: 80px 0 30px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 3rem;
+      margin-bottom: 60px;
+    }
+
+    .footer-col h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--gold-primary);
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .footer-col p {
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+
+    .contact-list li {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 1rem;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .contact-list span.icon {
+      color: var(--gold-primary);
+      font-weight: bold;
+    }
+
+    .hours-list li {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px dotted var(--border-dark);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .hours-list li span:last-child {
+      color: var(--gold-light);
+      font-weight: 600;
+    }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border-dark);
+      padding-top: 30px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* --- RESPONSIVE STYLES --- */
+    @media (max-width: 992px) {
+      .hero h1 {
+        font-size: 3rem;
+      }
+      .about-content {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .mobile-toggle {
+        display: flex;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background-color: var(--bg-surface);
+        flex-direction: column;
+        padding: 2rem 0;
+        gap: 1.5rem;
+        border-bottom: 1px solid var(--border-gold);
+        transform: translateY(-150%);
+        transition: var(--transition);
+        z-index: 999;
+      }
+
+      .nav-links.active {
+        transform: translateY(0);
+      }
+
+      .hero h1 {
+        font-size: 2.3rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .section-title h2 {
+        font-size: 2rem;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. STICKY NAVBAR -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="#" class="logo">
+        <span>◆</span> The Players Lounge
+      </a>
+
+      <button class="mobile-toggle" id="menuToggle" aria-label="Toggle Navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <ul class="nav-links" id="navMenu">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li>
+          <a href="https://wa.me/923000000000?text=Hello%20The%20Players%20Lounge,%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" class="btn btn-gold nav-cta">Book Now</a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- 2. HERO SECTION -->
+  <section id="home" class="hero">
+    <div class="container">
+      <span class="hero-badge">Lahore's Premier Beauty & Grooming Sanctuary</span>
+      <h1>
+        Elevate Your Persona 
+        <span>With Signature Luxury</span>
+      </h1>
+      <p>Master artistry, bespoke grooming, and tranquil spa treatments crafted to deliver an unmatched standard of refine elegance.</p>
+      
+      <div class="hero-buttons">
+        <a href="https://wa.me/923000000000?text=Hello%20The%20Players%20Lounge,%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" class="btn btn-gold">
+          <span>💬</span> Book via WhatsApp
+        </a>
+        <a href="#services" class="btn btn-outline">Explore Services</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SERVICES SECTION -->
+  <section id="services" class="services">
+    <div class="container">
+      <div class="section-title">
+        <h2>Our Exclusive Services</h2>
+        <p>Curated grooming and beauty experiences performed by industry leading artists using top-tier international products.</p>
+      </div>
+
+      <div class="services-grid">
+        <!-- Service 1 -->
+        <div class="service-card">
+          <div>
+            <div class="service-header">
+              <h3 class="service-title">Executive Cut & Styling</h3>
+              <span class="service-price">PKR 3,500</span>
+            </div>
+            <p class="service-desc">Precision bespoke hair craft, scalp detox wash, tailored blow-dry, and professional styling consultation.</p>
+          </div>
+          <span class="service-tag">Hair & Styling</span>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="service-card">
+          <div>
+            <div class="service-header">
+              <h3 class="service-title">Signature Beard Sculpting</h3>
+              <span class="service-price">PKR 2,000</span>
+            </div>
+            <p class="service-desc">Hot towel therapy, botanical oil treatment, precision razor edge finish, and beard conditioning.</p>
+          </div>
+          <span class="service-tag">Grooming</span>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="service-card">
+          <div>
+            <div class="service-header">
+              <h3 class="service-title">Deep Hydration Facial</h3>
+              <span class="service-price">PKR 6,500</span>
+            </div>
+            <p class="service-desc">Multi-step skin rejuvenation including deep pore cleansing, gentle exfoliation, and custom collagen mask.</p>
+          </div>
+          <span class="service-tag">Skin Therapy</span>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="service-card">
+          <div>
+            <div class="service-header">
+              <h3 class="service-title">Royal Bridal / Groom Suite</h3>
+              <span class="service-price">PKR 25,000</span>
+            </div>
+            <p class="service-desc">Complete luxury overhaul: Hair styling, makeup/grooming, luxury facial, manicure & pedicure treatment.</p>
+          </div>
+          <span class="service-tag">VIP Package</span>
+        </div>
+
+        <!-- Service 5 -->
+        <div class="service-card">
+          <div>
+            <div class="service-header">
+              <h3 class="service-title">Spa Manicure & Pedicure</h3>
+              <span class="service-price">PKR 4,500</span>
+            </div>
+            <p class="service-desc">Exfoliating botanical scrub, nail shaping, cuticle nourishment, and a relaxing hand and foot massage.</p>
+          </div>
+          <span class="service-tag">Nail & Hands</span>
+        </div>
+
+        <!-- Service 6 -->
+        <div class="service-card">
+          <div>
+            <div class="service-header">
+              <h3 class="service-title">Custom Hair Color & Highlights</h3>
+              <span class="service-price">PKR 8,000+</span>
+            </div>
+            <p class="service-desc">Ammonia-free luxury hair coloring, balayage, or highlights paired with an intensive bond repair treatment.</p>
+          </div>
+          <span class="service-tag">Hair Color</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. WHY CHOOSE US -->
+  <section class="features">
+    <div class="container">
+      <div class="section-title">
+        <h2>Why Choose Us</h2>
+        <p>Experience the ultimate standard of luxury salon care tailored specifically to your individual lifestyle.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon-box">✂️</div>
+          <h3>Master Stylists</h3>
+          <p>Internationally certified professionals with years of experience crafting flawless looks.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-box">✨</div>
+          <h3>Premium Products</h3>
+          <p>We exclusively use organic, high-end imported skincare and haircare brands.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-box">🍸</div>
+          <h3>Private VIP Suites</h3>
+          <p>Relax in an exclusive, high-comfort environment designed for your privacy and peace.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-box">🧼</div>
+          <h3>Hygienic Excellence</h3>
+          <p>Strict clinical-grade sterilization of all tools and single-use essentials guaranteed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. GALLERY SECTION -->
+  <section id="gallery" class="gallery">
+    <div class="container">
+      <div class="section-title">
+        <h2>Lounge Showcase</h2>
+        <p>A glimpse into our luxurious atmosphere and dedicated aesthetics spaces.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item gallery-bg-1">
+          <div class="gallery-icon-shape">✂️</div>
+          <div class="gallery-overlay">
+            <span class="gallery-subtitle">Atmosphere</span>
+            <h3 class="gallery-title">Styling Suite</h3>
+          </div>
+        </div>
+
+        <div class="gallery-item gallery-bg-2">
+          <div class="gallery-icon-shape">🌿</div>
+          <div class="gallery-overlay">
+            <span class="gallery-subtitle">Relaxation</span>
+            <h3 class="gallery-title">Facial & Skin Care Studio</h3>
+          </div>
+        </div>
+
+        <div class="gallery-item gallery-bg-3">
+          <div class="gallery-icon-shape">👑</div>
+          <div class="gallery-overlay">
+            <span class="gallery-subtitle">Exclusive</span>
+            <h3 class="gallery-title">VIP Private Lounge</h3>
+          </div>
+        </div>
+
+        <div class="gallery-item gallery-bg-4">
+          <div class="gallery-icon-shape">💅</div>
+          <div class="gallery-overlay">
+            <span class="gallery-subtitle">Care</span>
+            <h3 class="gallery-title">Manicure & Spa Pavilion</h3>
+          </div>
+        </div>
+
+        <div class="gallery-item gallery-bg-5">
+          <div class="gallery-icon-shape">💈</div>
+          <div class="gallery-overlay">
+            <span class="gallery-subtitle">Precision</span>
+            <h3 class="gallery-title">Barbering Station</h3>
+          </div>
+        </div>
+
+        <div class="gallery-item gallery-bg-6">
+          <div class="gallery-icon-shape">⭐</div>
+          <div class="gallery-overlay">
+            <span class="gallery-subtitle">Experience</span>
+            <h3 class="gallery-title">Reception & Bar</h3>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. TESTIMONIALS SECTION -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="section-title">
+        <h2>Client Reviews</h2>
+        <p>Read what our valued clientele has to say about their experience with us.</p>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="quote">"Hands down the best grooming experience in Lahore. The attention to detail and atmosphere at The Players Lounge is unmatched."</p>
+          <div class="client-info">
+            <div class="client-avatar">AH</div>
+            <div class="client-details">
+              <h4>Ali Hassan</h4>
+              <span>Gulberg III, Lahore</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="quote">"Booked their Groom Suite package for my wedding. The staff went above and beyond to make sure everything was perfect. 10/10 recommended!"</p>
+          <div class="client-info">
+            <div class="client-avatar">SK</div>
+            <div class="client-details">
+              <h4>Shahid Khan</h4>
+              <span>DHA Phase 5, Lahore</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="quote">"Their facial treatments are magical! Very professional team, polite behavior, and the dark luxury theme gives such a relaxing vibe."</p>
+          <div class="client-info">
+            <div class="client-avatar">MA</div>
+            <div class="client-details">
+              <h4>Mariam Ahmed</h4>
+              <span>Model Town, Lahore</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. ABOUT SECTION -->
+  <section id="about" class="about">
+    <div class="container">
+      <div class="about-content">
+        <div class="about-text">
+          <h2>Setting New Standards In <span>Lahore's Beauty Culture</span></h2>
+          <p>Situated in the heart of Lahore, <strong>The Players Lounge</strong> was established to offer a refined oasis where luxury, modern styling techniques, and personal comfort intersect seamlessly.</p>
+          <p>We pride ourselves on an uncompromising commitment to quality. From our bespoke haircutting and facial treatments to our serene VIP spa suites, every detail is engineered for discerning individuals who appreciate excellence.</p>
+
+          <div class="about-stats">
+            <div class="stat-box">
+              <div class="stat-number">5+</div>
+              <div class="stat-label">Years Experience</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-number">10k+</div>
+              <div class="stat-label">Happy Clients</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-card-visual">
+          <h3>The Players Lounge</h3>
+          <p style="color: var(--text-muted); margin-bottom: 2rem;">Where luxury meets perfection in every cut, shave, and treatment.</p>
+          <a href="https://wa.me/923000000000?text=Hello%20The%20Players%20Lounge,%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" class="btn btn-gold">
+            Reserve Your Slot
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. CONTACT / FOOTER SECTION -->
+  <footer id="contact" class="contact-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="#" class="logo" style="margin-bottom: 1rem;">
+            <span>◆</span> The Players Lounge
+          </a>
+          <p>Lahore’s premier beauty, spa, and grooming destination designed for ultimate luxury and personal care.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Contact Details</h3>
+          <ul class="contact-list">
+            <li>
+              <span class="icon">📍</span>
+              <span>MM Alam Road, Gulberg III, Lahore, Pakistan</span>
+            </li>
+            <li>
+              <span class="icon">📞</span>
+              <span>Phone / WhatsApp Booking Available</span>
+            </li>
+            <li>
+              <span class="icon">💬</span>
+              <a href="https://wa.me/923000000000" target="_blank" style="color: var(--gold-primary); text-decoration: underline;">Chat on WhatsApp directly</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Business Hours</h3>
+          <ul class="hours-list">
+            <li><span>Monday - Thursday</span> <span>11:00 AM - 9:00 PM</span></li>
+            <li><span>Friday</span> <span>02:00 PM - 10:00 PM</span></li>
+            <li><span>Saturday - Sunday</span> <span>11:00 AM - 10:00 PM</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2025 The Players Lounge Lahore. All Rights Reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MOBILE MENU INTERACTIVITY -->
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navMenu = document.getElementById('navMenu');
+
+    menuToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('active');
+    });
+
+    // Close mobile menu on link click
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navMenu.classList.remove('active');
+      });
+    });
+  </script>
+</body>
+</html>
