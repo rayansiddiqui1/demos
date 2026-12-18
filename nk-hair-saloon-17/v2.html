@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NK Hair Saloon | Lahore</title>
+    <style>
+        :root {
+            --primary: #ff7e95;
+            --secondary: #a8e6cf;
+            --accent: #ffd3b6;
+            --text: #4a4a4a;
+            --bg: #fffafb;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; line-height: 1.6; color: var(--text); background: var(--bg); }
+        
+        /* Navbar */
+        nav { position: sticky; top: 0; background: rgba(255, 255, 255, 0.95); padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.05); z-index: 1000; }
+        .logo { font-size: 1.5rem; font-weight: bold; color: var(--primary); }
+        .nav-links a { margin-left: 20px; text-decoration: none; color: var(--text); font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+
+        /* Hero */
+        .hero { padding: 4rem 5%; text-align: center; background: linear-gradient(135deg, var(--accent), var(--secondary)); border-bottom-left-radius: 50px; border-bottom-right-radius: 50px; }
+        .hero h1 { font-size: 3rem; margin-bottom: 1rem; color: #fff; }
+        .btn { display: inline-block; padding: 12px 30px; background: var(--primary); color: white; text-decoration: none; border-radius: 30px; font-weight: bold; transition: transform 0.2s, box-shadow 0.2s; margin-top: 20px; }
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(255, 126, 149, 0.4); }
+
+        /* Sections */
+        section { padding: 4rem 5%; }
+        h2 { text-align: center; margin-bottom: 3rem; color: var(--primary); font-size: 2.2rem; }
+        
+        /* Services */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+        .card { background: white; padding: 2rem; border-radius: 20px; text-align: center; box-shadow: 0 5px 15px rgba(0,0,0,0.05); border: 2px solid transparent; transition: 0.3s; }
+        .card:hover { border-color: var(--primary); }
+        .price { font-weight: bold; color: var(--primary); display: block; margin-top: 10px; }
+
+        /* Why Us */
+        .features { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 2rem; }
+        .feat-box { text-align: center; width: 200px; }
+        .icon { font-size: 3rem; margin-bottom: 1rem; }
+
+        /* Gallery */
+        .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; }
+        .box { height: 150px; border-radius: 15px; }
+
+        /* Testimonials */
+        .testi { background: #fff; padding: 2rem; border-radius: 20px; max-width: 600px; margin: 1rem auto; font-style: italic; }
+
+        /* Footer */
+        footer { background: var(--text); color: white; padding: 3rem 5%; text-align: center; }
+        
+        @media (max-width: 768px) { .nav-links { display: none; } }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">NK Hair Saloon</div>
+    <div class="nav-links">
+        <a href="#home">Home</a><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<section id="home" class="hero">
+    <h1>Elevate Your Beauty</h1>
+    <p>Professional care, stunning results in the heart of Lahore.</p>
+    <a href="https://wa.me/923000000000" class="btn">Book via WhatsApp</a>
+</section>
+
+<section id="services">
+    <h2>Our Services</h2>
+    <div class="grid">
+        <div class="card"><h3>Haircut & Style</h3><p>Precision cuts tailored to your unique face shape.</p><span class="price">PKR 2,500</span></div>
+        <div class="card"><h3>Hair Color</h3><p>Vibrant, ammonia-free coloring for lasting shine.</p><span class="price">PKR 8,000</span></div>
+        <div class="card"><h3>Signature Facial</h3><p>Deep cleansing and hydration for glowing skin.</p><span class="price">PKR 4,500</span></div>
+        <div class="card"><h3>Bridal Makeup</h3><p>Elegant and flawless looks for your special day.</p><span class="price">PKR 25,000</span></div>
+        <div class="card"><h3>Manicure</h3><p>Nail care and polish for a sophisticated finish.</p><span class="price">PKR 1,500</span></div>
+        <div class="card"><h3>Spa Therapy</h3><p>Total relaxation with aromatic essential oils.</p><span class="price">PKR 5,000</span></div>
+    </div>
+</section>
+
+<section id="features">
+    <h2>Why Choose Us</h2>
+    <div class="features">
+        <div class="feat-box"><div class="icon">✨</div><h3>Professional Staff</h3></div>
+        <div class="feat-box"><div class="icon">🌿</div><h3>Organic Products</h3></div>
+        <div class="feat-box"><div class="icon">🧼</div><h3>Sanitized Tools</h3></div>
+    </div>
+</section>
+
+<section id="gallery">
+    <h2>Gallery</h2>
+    <div class="gallery">
+        <div class="box" style="background: #ff7e95;"></div>
+        <div class="box" style="background: #a8e6cf;"></div>
+        <div class="box" style="background: #ffd3b6;"></div>
+        <div class="box" style="background: #ff7e95;"></div>
+    </div>
+</section>
+
+<section id="testimonials">
+    <h2>Client Reviews</h2>
+    <div class="testi">"The best haircut I've had in Lahore! The atmosphere is so welcoming." - Sara A.</div>
+    <div class="testi">"Absolutely loved my bridal makeup. Professional and polite staff." - Hina K.</div>
+</section>
+
+<section id="about">
+    <h2>About Us</h2>
+    <p style="max-width: 800px; margin: 0 auto; text-align: center;">NK Hair Saloon was founded with a simple goal: to provide high-quality beauty services in a space that feels like home. Our expert stylists in Lahore are dedicated to making you look and feel your absolute best every single time you visit.</p>
+</section>
+
+<footer id="contact">
+    <h3>NK Hair Saloon</h3>
+    <p>Lahore, Pakistan</p>
+    <p>Hours: 11:00 AM - 9:00 PM (Daily)</p>
+    <br>
+    <a href="https://wa.me/923000000000" class="btn" style="background: #25d366;">Chat on WhatsApp</a>
+</footer>
+
+</body>
+</html>
