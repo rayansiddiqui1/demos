@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Milano Salon for Men | Lahore</title>
+    <style>
+        :root {
+            --gold: #d4af37;
+            --dark: #0a0a0a;
+            --dark-gray: #1a1a1a;
+            --light: #f4f4f4;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--dark); color: var(--light); line-height: 1.6; }
+
+        /* Navbar */
+        nav { position: fixed; width: 100%; top: 0; background: rgba(10, 10, 10, 0.95); padding: 1.5rem 5%; display: flex; justify-content: space-between; align-items: center; z-index: 1000; border-bottom: 1px solid var(--gold); }
+        .logo { font-size: 1.5rem; font-weight: bold; color: var(--gold); letter-spacing: 2px; text-transform: uppercase; }
+        .nav-links a { color: var(--light); text-decoration: none; margin-left: 2rem; transition: 0.3s; font-size: 0.9rem; }
+        .nav-links a:hover { color: var(--gold); }
+
+        /* Hero */
+        .hero { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 0 1rem; background: linear-gradient(rgba(10,10,10,0.8), rgba(10,10,10,0.8)); }
+        .hero h1 { font-size: 3.5rem; color: var(--gold); margin-bottom: 1rem; }
+        .btn { padding: 1rem 2rem; background: var(--gold); color: var(--dark); text-decoration: none; font-weight: bold; margin-top: 2rem; transition: 0.3s; border-radius: 2px; }
+        .btn:hover { background: #fff; transform: scale(1.05); }
+
+        /* Sections */
+        section { padding: 5rem 10%; }
+        h2 { text-align: center; color: var(--gold); margin-bottom: 3rem; font-size: 2rem; }
+        
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+        .card { background: var(--dark-gray); padding: 2rem; border-left: 3px solid var(--gold); }
+        
+        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; text-align: center; }
+        .icon-box { font-size: 3rem; margin-bottom: 1rem; }
+        
+        .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
+        .box { height: 250px; background: #222; display: flex; align-items: center; justify-content: center; border: 1px solid #333; }
+        
+        .testimonials { background: var(--dark-gray); }
+        .t-card { font-style: italic; margin-bottom: 2rem; }
+
+        footer { text-align: center; padding: 3rem; border-top: 1px solid var(--gold); }
+        
+        @media (max-width: 768px) { .nav-links { display: none; } .hero h1 { font-size: 2.5rem; } }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Milano Salon</div>
+        <div class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#services">Services</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <header class="hero" id="home">
+        <h1>Refined Grooming for Men</h1>
+        <p>Experience the ultimate blend of modern style and traditional comfort in the heart of Lahore.</p>
+        <a href="https://wa.me/923000000000" class="btn">BOOK ON WHATSAPP</a>
+    </header>
+
+    <section id="services">
+        <h2>Our Services</h2>
+        <div class="services-grid">
+            <div class="card"><h3>Executive Haircut</h3><p>Precision cutting tailored to your face shape.</p><strong>PKR 2,500</strong></div>
+            <div class="card"><h3>Beard Sculpting</h3><p>Detailed lining and hot towel treatment.</p><strong>PKR 1,500</strong></div>
+            <div class="card"><h3>Deep Cleansing Facial</h3><p>Revitalize your skin with premium ingredients.</p><strong>PKR 4,000</strong></div>
+            <div class="card"><h3>Hair Coloring</h3><p>Professional gray coverage or bold styling.</p><strong>PKR 3,500</strong></div>
+            <div class="card"><h3>Manicure</h3><p>Hand grooming for a clean, professional look.</p><strong>PKR 2,000</strong></div>
+            <div class="card"><h3>Stress Relief Spa</h3><p>Head and shoulder massage therapy.</p><strong>PKR 3,000</strong></div>
+        </div>
+    </section>
+
+    <section id="features">
+        <h2>Why Choose Us</h2>
+        <div class="features">
+            <div><div class="icon-box">✂️</div><h3>Master Barbers</h3></div>
+            <div><div class="icon-box">✨</div><h3>Premium Products</h3></div>
+            <div><div class="icon-box">⏱️</div><h3>Punctual Service</h3></div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <h2>Gallery</h2>
+        <div class="gallery">
+            <div class="box" style="background:#1a1a1a;">Interior View</div>
+            <div class="box" style="background:#222;">Style One</div>
+            <div class="box" style="background:#1a1a1a;">Barber Station</div>
+        </div>
+    </section>
+
+    <section class="testimonials" id="testimonials">
+        <h2>Client Reviews</h2>
+        <div class="t-card">"Best grooming experience in Lahore. Very professional and clean." – Ahmed R.</div>
+        <div class="t-card">"The attention to detail on my beard was unmatched. Highly recommended." – Ali K.</div>
+    </section>
+
+    <section id="about">
+        <h2>About Milano</h2>
+        <p style="max-width: 800px; margin: 0 auto; text-align: center;">Milano Salon for Men is Lahore's premier destination for gentlemen who value precision, quality, and a sophisticated atmosphere. Our team of expert stylists is dedicated to providing a personalized experience that leaves you looking sharp and feeling refreshed.</p>
+    </section>
+
+    <footer id="contact">
+        <h3>Contact Us</h3>
+        <p>Gulberg, Lahore, Pakistan</p>
+        <p>Hours: Mon - Sun | 11:00 AM - 10:00 PM</p>
+        <br>
+        <a href="https://wa.me/923000000000" class="btn" style="display:inline-block;">Chat via WhatsApp</a>
+    </footer>
+
+</body>
+</html>
