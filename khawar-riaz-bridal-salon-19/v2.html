@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khawar Riaz Bridal Salon | Lahore</title>
+    <style>
+        :root {
+            --primary: #ff7e8f;
+            --secondary: #a8dadc;
+            --accent: #f1faee;
+            --text: #457b9d;
+            --white: #ffffff;
+            --soft-pink: #fff0f3;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+        html { scroll-behavior: smooth; }
+        body { background-color: var(--soft-pink); color: var(--text); line-height: 1.6; }
+
+        /* Navbar */
+        nav { position: sticky; top: 0; background: var(--white); padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.05); border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; }
+        .logo { font-weight: bold; font-size: 1.5rem; color: var(--primary); }
+        .nav-links a { text-decoration: none; color: var(--text); margin-left: 20px; font-weight: 500; transition: 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+
+        /* Hero */
+        .hero { padding: 4rem 5%; text-align: center; background: linear-gradient(135deg, var(--white) 0%, var(--soft-pink) 100%); }
+        .hero h1 { font-size: 3rem; color: var(--primary); margin-bottom: 1rem; }
+        .btn { display: inline-block; padding: 12px 30px; background: var(--primary); color: white; border-radius: 30px; text-decoration: none; font-weight: bold; margin-top: 20px; transition: transform 0.2s, background 0.3s; }
+        .btn:hover { transform: scale(1.05); background: #ff5c72; }
+
+        /* Sections */
+        section { padding: 4rem 5%; }
+        h2 { text-align: center; margin-bottom: 3rem; color: var(--primary); font-size: 2.2rem; }
+
+        /* Services Grid */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .card { background: var(--white); padding: 2rem; border-radius: 25px; text-align: center; transition: 0.3s; border: 1px solid #eee; }
+        .card:hover { transform: translateY(-10px); box-shadow: 0 10px 20px rgba(0,0,0,0.05); }
+        .price { font-weight: bold; color: var(--primary); margin-top: 10px; display: block; }
+
+        /* Gallery */
+        .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; }
+        .box { height: 200px; border-radius: 20px; }
+
+        /* Testimonials */
+        .testimonials { background: var(--white); border-radius: 50px; margin: 0 5%; padding: 3rem; }
+        .t-item { font-style: italic; margin-bottom: 20px; border-left: 4px solid var(--primary); padding-left: 15px; }
+
+        /* Footer */
+        footer { background: var(--text); color: white; padding: 3rem 5%; text-align: center; margin-top: 2rem; }
+        .footer-links { margin: 20px 0; }
+
+        @media (max-width: 768px) { .nav-links { display: none; } }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">Khawar Riaz Bridal</div>
+    <div class="nav-links">
+        <a href="#home">Home</a><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<section id="home" class="hero">
+    <h1>Experience Elegance in Lahore</h1>
+    <p>Your premier destination for luxury bridal makeup and beauty treatments.</p>
+    <a href="https://wa.me/923000000000" class="btn">Book via WhatsApp</a>
+</section>
+
+<section id="services">
+    <h2>Our Services</h2>
+    <div class="grid">
+        <div class="card"><h3>Bridal Makeup</h3><p>Complete transformation for your big day.</p><span class="price">PKR 25,000</span></div>
+        <div class="card"><h3>Haircut & Styling</h3><p>Modern cuts tailored to your face shape.</p><span class="price">PKR 3,500</span></div>
+        <div class="card"><h3>Hair Coloring</h3><p>Professional coloring with premium products.</p><span class="price">PKR 8,000</span></div>
+        <div class="card"><h3>Signature Facial</h3><p>Deep cleansing for a radiant glow.</p><span class="price">PKR 5,000</span></div>
+        <div class="card"><h3>Manicure & Pedicure</h3><p>Relaxing spa treatment for your hands & feet.</p><span class="price">PKR 4,000</span></div>
+        <div class="card"><h3>Full Body Waxing</h3><p>Professional and gentle hair removal.</p><span class="price">PKR 6,000</span></div>
+    </div>
+</section>
+
+<section id="why">
+    <h2>Why Choose Us?</h2>
+    <div class="grid">
+        <div class="card">✨<p>Expert Stylists with 10+ years of experience.</p></div>
+        <div class="card">🌿<p>We use premium, skin-friendly beauty products.</p></div>
+        <div class="card">📍<p>Centrally located in the heart of Lahore.</p></div>
+    </div>
+</section>
+
+<section id="gallery">
+    <h2>Gallery</h2>
+    <div class="gallery">
+        <div class="box" style="background:#ff9aa2"></div>
+        <div class="box" style="background:#ffb7b2"></div>
+        <div class="box" style="background:#ffdac1"></div>
+        <div class="box" style="background:#e2f0cb"></div>
+    </div>
+</section>
+
+<section class="testimonials">
+    <h2>Happy Clients</h2>
+    <div class="t-item">"The best bridal makeup I've ever had! Khawar Riaz made me look stunning." - Sarah A.</div>
+    <div class="t-item">"Professional, clean, and friendly service. Highly recommend the facials!" - Maria K.</div>
+</section>
+
+<section id="about">
+    <h2>About Us</h2>
+    <p style="text-align: center; max-width: 800px; margin: auto;">Khawar Riaz Bridal Salon has been serving the Lahore community for years, blending traditional techniques with modern beauty trends. We believe every client deserves to feel pampered and beautiful in a comfortable, welcoming environment.</p>
+</section>
+
+<footer id="contact">
+    <h3>Visit Us</h3>
+    <p>Gulberg, Lahore, Pakistan</p>
+    <div class="footer-links">
+        <p>Hours: Mon-Sat, 10:00 AM - 8:00 PM</p>
+    </div>
+    <a href="https://wa.me/923000000000" class="btn" style="background: white; color: var(--text);">WhatsApp Us</a>
+</footer>
+
+</body>
+</html>
