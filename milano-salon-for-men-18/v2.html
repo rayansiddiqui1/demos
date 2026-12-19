@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Milano Salon for Men | Lahore</title>
+    <style>
+        :root {
+            --primary: #FF6B6B;
+            --secondary: #4ECDC4;
+            --accent: #FFE66D;
+            --dark: #2F3640;
+            --light: #F7F9FC;
+            --radius: 20px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+        body { background-color: var(--light); color: var(--dark); line-height: 1.6; }
+
+        /* Navbar */
+        nav { position: sticky; top: 0; background: white; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .logo { font-weight: 800; font-size: 1.5rem; color: var(--primary); }
+        .nav-links a { text-decoration: none; color: var(--dark); margin-left: 20px; font-weight: 500; transition: 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+
+        /* Hero */
+        .hero { padding: 80px 5%; text-align: center; background: linear-gradient(135deg, #FF6B6B22, #4ECDC422); border-radius: 0 0 50px 50px; }
+        h1 { font-size: 3rem; margin-bottom: 1rem; color: var(--dark); }
+        .btn { display: inline-block; padding: 12px 30px; background: var(--primary); color: white; border-radius: 50px; text-decoration: none; font-weight: bold; margin-top: 20px; transition: transform 0.3s; }
+        .btn:hover { transform: translateY(-3px); background: #ff5252; }
+
+        /* Sections */
+        section { padding: 80px 5%; max-width: 1200px; margin: auto; }
+        h2 { text-align: center; margin-bottom: 40px; font-size: 2.2rem; }
+        
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .card { background: white; padding: 30px; border-radius: var(--radius); box-shadow: 0 10px 20px rgba(0,0,0,0.05); text-align: center; }
+        
+        /* Services */
+        .service-icon { font-size: 2.5rem; margin-bottom: 15px; }
+        .price { color: var(--primary); font-weight: bold; font-size: 1.2rem; margin-top: 10px; display: block; }
+
+        /* Gallery */
+        .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+        .box { height: 200px; border-radius: var(--radius); }
+
+        /* Testimonials */
+        .testi { font-style: italic; background: #fff; padding: 20px; border-left: 5px solid var(--secondary); margin-bottom: 20px; }
+
+        /* Footer */
+        footer { background: var(--dark); color: white; padding: 50px 5%; text-align: center; }
+        .footer-links { margin: 20px 0; }
+    </style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">Milano Salon</div>
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </div>
+</nav>
+
+<section id="home" class="hero">
+    <h1>Experience Premium Grooming in Lahore</h1>
+    <p>Modern styles, professional care, and a look you'll love. Elevate your confidence at Milano.</p>
+    <a href="#" class="btn">Book via WhatsApp</a>
+</section>
+
+<section id="services">
+    <h2>Our Signature Services</h2>
+    <div class="grid">
+        <div class="card"><div class="service-icon">✂️</div><h3>Modern Haircut</h3><p>Precision cut tailored to your facial structure.</p><span class="price">PKR 1,500</span></div>
+        <div class="card"><div class="service-icon">🎨</div><h3>Hair Coloring</h3><p>Professional gray blending and trend colors.</p><span class="price">PKR 3,000</span></div>
+        <div class="card"><div class="service-icon">🧼</div><h3>Deep Facial</h3><p>Refreshing cleanse to rejuvenate your skin.</p><span class="price">PKR 2,500</span></div>
+        <div class="card"><div class="service-icon">🧔</div><h3>Beard Trim</h3><p>Sharp, defined lines with hot towel service.</p><span class="price">PKR 800</span></div>
+        <div class="card"><div class="service-icon">💅</div><h3>Manicure</h3><p>Expert nail grooming and hand care.</p><span class="price">PKR 1,200</span></div>
+        <div class="card"><div class="service-icon">🧖</div><h3>Relaxing Spa</h3><p>Full head and neck stress relief therapy.</p><span class="price">PKR 2,000</span></div>
+    </div>
+</section>
+
+<section id="about">
+    <h2>Why Choose Milano?</h2>
+    <div class="grid">
+        <div class="card"><h3>✨ Expert Stylists</h3><p>Years of experience in men's grooming and trends.</p></div>
+        <div class="card"><h3>📍 Located in Lahore</h3><p>Centrally located for your convenience.</p></div>
+        <div class="card"><h3>🧼 Hygienic Standards</h3><p>Sterilized tools and premium branded products.</p></div>
+    </div>
+    <div style="margin-top: 50px; text-align: center;">
+        <p>Milano Salon for Men is the premier destination for gentlemen who value precision, comfort, and top-tier grooming. Our mission is to provide an elite experience in a relaxed, friendly environment.</p>
+    </div>
+</section>
+
+<section id="gallery">
+    <h2>Gallery</h2>
+    <div class="gallery-grid">
+        <div class="box" style="background: #FF6B6B;"></div>
+        <div class="box" style="background: #4ECDC4;"></div>
+        <div class="box" style="background: #FFE66D;"></div>
+    </div>
+</section>
+
+<section id="testimonials">
+    <h2>What Clients Say</h2>
+    <div class="testi">"The best haircut I've had in Lahore. Very professional and clean environment!" — Ali R.</div>
+    <div class="testi">"Great atmosphere and the staff really knows their craft. Highly recommended." — Ahmed M.</div>
+</section>
+
+<footer id="contact">
+    <h3>Milano Salon for Men</h3>
+    <p>Lahore, Pakistan</p>
+    <p>Hours: Mon-Sun: 11:00 AM - 10:00 PM</p>
+    <div class="footer-links">
+        <a href="#" class="btn" style="background: #25D366;">Message us on WhatsApp</a>
+    </div>
+    <p>&copy; 2023 Milano Salon. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
