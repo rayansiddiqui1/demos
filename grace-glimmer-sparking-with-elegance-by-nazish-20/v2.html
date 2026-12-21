@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grace & Glimmer | Sparking With Elegance By Nazish</title>
+  <style>
+    /* --- CSS RESET & VARIABLES --- */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --primary: #F25C84;
+      --primary-hover: #E0436C;
+      --primary-light: #FFF0F4;
+      --secondary: #FF85A1;
+      --accent: #FFD166;
+      --text-dark: #2D1B2D;
+      --text-muted: #6B556B;
+      --bg-main: #FFF9FA;
+      --bg-card: #FFFFFF;
+      --gold-gradient: linear-gradient(135deg, #FFE89C, #F2A93B);
+      --pink-gradient: linear-gradient(135deg, #FF85A1, #F25C84);
+      --hero-gradient: linear-gradient(135deg, #FFF0F4 0%, #FFE3EC 50%, #FFF5F7 100%);
+      --radius-sm: 12px;
+      --radius-md: 20px;
+      --radius-lg: 32px;
+      --radius-pill: 50px;
+      --shadow-soft: 0 10px 30px rgba(242, 92, 132, 0.08);
+      --shadow-hover: 0 15px 35px rgba(242, 92, 132, 0.18);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+
+    .section-title h2 {
+      font-size: 2.4rem;
+      color: var(--text-dark);
+      margin-bottom: 12px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section-title h2::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 4px;
+      background: var(--pink-gradient);
+      border-radius: 4px;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      max-width: 600px;
+      margin: 12px auto 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 32px;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--pink-gradient);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(242, 92, 132, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 25px rgba(242, 92, 132, 0.4);
+    }
+
+    .btn-whatsapp {
+      background: #25D366;
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+    }
+
+    .btn-whatsapp:hover {
+      background: #20BA5A;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 25px rgba(37, 211, 102, 0.4);
+    }
+
+    /* --- STICKY NAVBAR --- */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(242, 92, 132, 0.1);
+      padding: 16px 0;
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-main {
+      font-size: 1.4rem;
+      font-weight: 800;
+      background: var(--pink-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: -0.5px;
+    }
+
+    .logo-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      font-weight: 500;
+      color: var(--text-dark);
+      transition: color 0.2s ease;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    /* --- HERO SECTION --- */
+    .hero {
+      background: var(--hero-gradient);
+      padding: 90px 0 110px;
+      position: relative;
+      overflow: hidden;
+      border-bottom-left-radius: var(--radius-lg);
+      border-bottom-right-radius: var(--radius-lg);
+    }
+
+    .hero-bg-circle-1 {
+      position: absolute;
+      top: -100px;
+      right: -50px;
+      width: 350px;
+      height: 350px;
+      background: rgba(255, 133, 161, 0.15);
+      border-radius: 50%;
+      filter: blur(40px);
+    }
+
+    .hero-bg-circle-2 {
+      position: absolute;
+      bottom: -80px;
+      left: -80px;
+      width: 300px;
+      height: 300px;
+      background: rgba(255, 209, 102, 0.2);
+      border-radius: 50%;
+      filter: blur(50px);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 750px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 6px 18px;
+      background: rgba(242, 92, 132, 0.1);
+      color: var(--primary);
+      border-radius: var(--radius-pill);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: 3.2rem;
+      line-height: 1.2;
+      color: var(--text-dark);
+      margin-bottom: 20px;
+      font-weight: 800;
+    }
+
+    .hero h1 span {
+      background: var(--pink-gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      margin-bottom: 36px;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* --- SERVICES SECTION --- */
+    .services {
+      padding: 100px 0;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 30px;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 32px;
+      border: 1px solid rgba(242, 92, 132, 0.1);
+      box-shadow: var(--shadow-soft);
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--pink-gradient);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .service-card:hover::before {
+      opacity: 1;
+    }
+
+    .service-icon {
+      width: 56px;
+      height: 56px;
+      background: var(--primary-light);
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+
+    .service-title {
+      font-size: 1.3rem;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .service-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 24px;
+      flex-grow: 1;
+    }
+
+    .service-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 16px;
+      border-top: 1px dashed rgba(242, 92, 132, 0.15);
+    }
+
+    .service-price {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .service-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: var(--primary-light);
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* --- WHY CHOOSE US --- */
+    .why-us {
+      background: var(--primary-light);
+      padding: 90px 0;
+      border-radius: var(--radius-lg);
+      margin: 20px 0;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 30px;
+    }
+
+    .feature-card {
+      background: var(--bg-card);
+      padding: 30px 24px;
+      border-radius: var(--radius-md);
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.3s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .feature-icon-wrapper {
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 20px;
+      background: var(--hero-gradient);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      box-shadow: 0 6px 15px rgba(242, 92, 132, 0.15);
+    }
+
+    .feature-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+
+    .feature-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* --- GALLERY SECTION --- */
+    .gallery {
+      padding: 100px 0;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .gallery-item {
+      height: 260px;
+      border-radius: var(--radius-md);
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      align-items: flex-end;
+      padding: 24px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.02);
+      box-shadow: var(--shadow-hover);
+    }
+
+    /* Pure CSS Decorative Box Gradients & Shapes */
+    .g-item-1 { background: linear-gradient(135deg, #FF9A9E 0%, #FECFEF 100%); }
+    .g-item-2 { background: linear-gradient(135deg, #A1C4FD 0%, #C2E9FB 100%); }
+    .g-item-3 { background: linear-gradient(135deg, #FFD1FF 0%, #FAD0C4 100%); }
+    .g-item-4 { background: linear-gradient(135deg, #FFECD2 0%, #FCB69F 100%); }
+    .g-item-5 { background: linear-gradient(135deg, #FAD0C4 0%, #FFD1FF 100%); }
+    .g-item-6 { background: linear-gradient(135deg, #D4FC79 0%, #96E6A1 100%); }
+
+    .gallery-overlay {
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(6px);
+      width: 100%;
+      padding: 16px 20px;
+      border-radius: var(--radius-sm);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .gallery-title {
+      font-weight: 700;
+      color: var(--text-dark);
+      font-size: 1rem;
+    }
+
+    .gallery-tag {
+      font-size: 0.75rem;
+      background: var(--primary);
+      color: #FFF;
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+    }
+
+    /* --- TESTIMONIALS SECTION --- */
+    .testimonials {
+      background: var(--hero-gradient);
+      padding: 90px 0;
+      border-radius: var(--radius-lg);
+    }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .testimonial-card {
+      background: var(--bg-card);
+      padding: 32px;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-soft);
+      position: relative;
+    }
+
+    .stars {
+      color: #FFC107;
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+    }
+
+    .testimonial-text {
+      font-style: italic;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+    }
+
+    .client-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .client-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--pink-gradient);
+      color: #FFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .client-name {
+      font-weight: 700;
+      color: var(--text-dark);
+      font-size: 0.95rem;
+    }
+
+    .client-location {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* --- ABOUT SECTION --- */
+    .about {
+      padding: 100px 0;
+    }
+
+    .about-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .about-card-decorative {
+      background: linear-gradient(135deg, #FFF0F4, #FFE3EC);
+      border-radius: var(--radius-lg);
+      padding: 40px;
+      height: 100%;
+      min-height: 340px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      border: 2px dashed rgba(242, 92, 132, 0.3);
+    }
+
+    .about-badge {
+      font-size: 3rem;
+      margin-bottom: 16px;
+    }
+
+    .about-stats {
+      display: flex;
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .stat-item {
+      background: #FFF;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .stat-number {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .about-text h3 {
+      font-size: 2rem;
+      color: var(--text-dark);
+      margin-bottom: 16px;
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    /* --- CONTACT & FOOTER SECTION --- */
+    .footer {
+      background: #231523;
+      color: #FFFFFF;
+      padding: 80px 0 30px;
+      border-top-left-radius: var(--radius-lg);
+      border-top-right-radius: var(--radius-lg);
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+      margin-bottom: 60px;
+    }
+
+    .footer-col h4 {
+      font-size: 1.2rem;
+      margin-bottom: 20px;
+      color: #FFF;
+      position: relative;
+      padding-bottom: 8px;
+    }
+
+    .footer-col h4::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 40px;
+      height: 3px;
+      background: var(--secondary);
+      border-radius: 2px;
+    }
+
+    .footer-col p, .footer-col li {
+      color: #D1C4D1;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .contact-icon {
+      font-size: 1.2rem;
+      color: var(--secondary);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 30px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: #9E8A9E;
+      font-size: 0.85rem;
+    }
+
+    /* --- RESPONSIVE STYLES --- */
+    @media (max-width: 992px) {
+      .about-wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .nav-links {
+        display: none; /* Simplification for clean layout on small screens */
+      }
+
+      .section-title h2 {
+        font-size: 1.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. STICKY NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#" class="logo">
+        <span class="logo-main">Grace & Glimmer</span>
+        <span class="logo-sub">Sparking With Elegance By Nazish</span>
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#why-us">Why Us</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+      <a href="https://wa.me/923000000000?text=Hello%20Nazish,%20I%20would%20like%20to%20book%20an%20appointment!" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.85rem;">Book Now</a>
+    </div>
+  </header>
+
+  <!-- 2. HERO SECTION -->
+  <section id="home" class="hero">
+    <div class="hero-bg-circle-1"></div>
+    <div class="hero-bg-circle-2"></div>
+    <div class="container">
+      <div class="hero-content">
+        <span class="hero-badge">✨ Welcome to Luxury Beauty</span>
+        <h1>Radiate Elegance & <span>Unmatched Glimmer</span></h1>
+        <p>Step into Lahore Cantt's premier salon sanctuary. Specialized in luxury hair treatments, skin rejuvenation, and bespoke bridal beauty handcrafted by Nazish.</p>
+        <div class="hero-cta">
+          <a href="https://wa.me/923000000000?text=Hi!%20I'd%20like%20to%20book%20a%20salon%20service." target="_blank" class="btn btn-whatsapp">
+            <span>💬</span> Book via WhatsApp
+          </a>
+          <a href="#services" class="btn" style="background: #FFF; color: var(--text-dark); box-shadow: var(--shadow-soft);">
+            Explore Services
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. SERVICES SECTION -->
+  <section id="services" class="services">
+    <div class="container">
+      <div class="section-title">
+        <h2>Our Premium Services</h2>
+        <p>Experience tailored beauty treatments designed to enhance your natural grace and charm.</p>
+      </div>
+
+      <div class="services-grid">
+        <!-- Service 1 -->
+        <div class="service-card">
+          <div>
+            <div class="service-icon">✂️</div>
+            <h3 class="service-title">Haircut & Styling</h3>
+            <p class="service-desc">Precision cutting, blowouts, and custom styling tailored perfectly to complement your facial features.</p>
+          </div>
+          <div class="service-footer">
+            <span class="service-price">PKR 3,500</span>
+            <span class="service-tag">Popular</span>
+          </div>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="service-card">
+          <div>
+            <div class="service-icon">🎨</div>
+            <h3 class="service-title">Premium Hair Color</h3>
+            <p class="service-desc">Rich dimensional balayage, highlights, or root touch-ups using damage-free ammonia-free dyes.</p>
+          </div>
+          <div class="service-footer">
+            <span class="service-price">PKR 14,000</span>
+            <span class="service-tag">Best Seller</span>
+          </div>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="service-card">
+          <div>
+            <div class="service-icon">🌸</div>
+            <h3 class="service-title">Hydrating Glow Facial</h3>
+            <p class="service-desc">Deep cleansing, exfoliation, and intense hydration treatment for a luminous, glass-skin radiant finish.</p>
+          </div>
+          <div class="service-footer">
+            <span class="service-price">PKR 6,500</span>
+            <span class="service-tag">Relaxing</span>
+          </div>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="service-card">
+          <div>
+            <div class="service-icon">👑</div>
+            <h3 class="service-title">Royal Bridal Makeup</h3>
+            <p class="service-desc">High-definition long-lasting makeup, hair artistry, dupatta setting, and complete bridal luxury styling.</p>
+          </div>
+          <div class="service-footer">
+            <span class="service-price">PKR 35,000</span>
+            <span class="service-tag">Signature</span>
+          </div>
+        </div>
+
+        <!-- Service 5 -->
+        <div class="service-card">
+          <div>
+            <div class="service-icon">💅</div>
+            <h3 class="service-title">Deluxe Mani & Pedi</h3>
+            <p class="service-desc">Soaking scrub, nail shaping, cuticle care, relaxing massage, and long-lasting gel polish application.</p>
+          </div>
+          <div class="service-footer">
+            <span class="service-price">PKR 4,500</span>
+            <span class="service-tag">Essential</span>
+          </div>
+        </div>
+
+        <!-- Service 6 -->
+        <div class="service-card">
+          <div>
+            <div class="service-icon">🌿</div>
+            <h3 class="service-title">Rejuvenating Body Spa</h3>
+            <p class="service-desc">Stress-relieving essential oil aroma massage designed to soothe body tension and revive energy.</p>
+          </div>
+          <div class="service-footer">
+            <span class="service-price">PKR 8,000</span>
+            <span class="service-tag">Therapeutic</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. WHY CHOOSE US -->
+  <section id="why-us" class="container">
+    <div class="why-us">
+      <div class="container">
+        <div class="section-title">
+          <h2>Why Choose Grace & Glimmer</h2>
+          <p>We combine passion, luxury products, and personalized care to deliver an unmatchable salon experience.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon-wrapper">✨</div>
+            <h3 class="feature-title">Expert Stylists</h3>
+            <p class="feature-desc">Led by Nazish, our team brings artistic vision and top-tier expertise to every appointment.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-wrapper">💎</div>
+            <h3 class="feature-title">Premium Products</h3>
+            <p class="feature-desc">We use only top-rated international hair and skincare products for safe, vibrant results.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-wrapper">💖</div>
+            <h3 class="feature-title">Personalized Care</h3>
+            <p class="feature-desc">Every consultation is tailored specifically to your unique skin type, hair texture, and style preferences.</p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon-wrapper">🛡️</div>
+            <h3 class="feature-title">Sanitized & Safe</h3>
+            <p class="feature-desc">We maintain strict medical-grade hygiene standards and sterilized equipment for your total peace of mind.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. GALLERY SECTION -->
+  <section id="gallery" class="gallery">
+    <div class="container">
+      <div class="section-title">
+        <h2>Style Gallery</h2>
+        <p>A peek into our signature transformations, hair art, and glowing client looks.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item g-item-1">
+          <div class="gallery-overlay">
+            <span class="gallery-title">Bridal Glamour</span>
+            <span class="gallery-tag">Makeup</span>
+          </div>
+        </div>
+
+        <div class="gallery-item g-item-2">
+          <div class="gallery-overlay">
+            <span class="gallery-title">Pastel Balayage</span>
+            <span class="gallery-tag">Hair Color</span>
+          </div>
+        </div>
+
+        <div class="gallery-item g-item-3">
+          <div class="gallery-overlay">
+            <span class="gallery-title">Radiant Glow</span>
+            <span class="gallery-tag">Facial</span>
+          </div>
+        </div>
+
+        <div class="gallery-item g-item-4">
+          <div class="gallery-overlay">
+            <span class="gallery-title">Elegant Updo</span>
+            <span class="gallery-tag">Hairstyle</span>
+          </div>
+        </div>
+
+        <div class="gallery-item g-item-5">
+          <div class="gallery-overlay">
+            <span class="gallery-title">Gel Art & Polish</span>
+            <span class="gallery-tag">Nails</span>
+          </div>
+        </div>
+
+        <div class="gallery-item g-item-6">
+          <div class="gallery-overlay">
+            <span class="gallery-title">Party Transformation</span>
+            <span class="gallery-tag">Full Look</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. TESTIMONIALS SECTION -->
+  <section class="container">
+    <div class="testimonials">
+      <div class="container">
+        <div class="section-title">
+          <h2>Love From Our Clients</h2>
+          <p>Read what our wonderful clients have to say about their experience with Nazish.</p>
+        </div>
+
+        <div class="testimonials-grid">
+          <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p class="testimonial-text">"Nazish gave me the most stunning bridal look for my Baraat! The makeup stayed flawless all night without feeling heavy. Highly recommended salon in Lahore Cantt!"</p>
+            <div class="client-info">
+              <div class="client-avatar">A</div>
+              <div>
+                <div class="client-name">Ayesha Khan</div>
+                <div class="client-location">Lahore Cantt</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p class="testimonial-text">"The hair coloring service is amazing. I was worried about hair damage, but my hair feels softer than before. Grace & Glimmer is now my go-to spot."</p>
+            <div class="client-info">
+              <div class="client-avatar">S</div>
+              <div>
+                <div class="client-name">Sana Malik</div>
+                <div class="client-location">Defence Phase 1</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="stars">★★★★★</div>
+            <p class="testimonial-text">"Super clean environment, friendly staff, and the glow facial did wonders for my dull skin. Amazing attention to detail by Nazish!"</p>
+            <div class="client-info">
+              <div class="client-avatar">Z</div>
+              <div>
+                <div class="client-name">Zainab Raza</div>
+                <div class="client-location">Gulberg, Lahore</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. ABOUT SECTION -->
+  <section id="about" class="about">
+    <div class="container">
+      <div class="about-wrapper">
+        <div class="about-card-decorative">
+          <div class="about-badge">💅✨</div>
+          <h4 style="font-size: 1.4rem; color: var(--primary); margin-bottom: 8px;">Elegance & Beauty</h4>
+          <p style="color: var(--text-muted); font-size: 0.95rem;">Crafting Confidence Daily</p>
+          
+          <div class="about-stats">
+            <div class="stat-item">
+              <div class="stat-number">8+</div>
+              <div class="stat-label">Years Exp.</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">3k+</div>
+              <div class="stat-label">Happy Clients</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-text">
+          <span class="hero-badge">About Us</span>
+          <h3>Crafting Beauty & Confidence With Passion</h3>
+          <p>Founded by <strong>Nazish</strong>, <strong>Grace & Glimmer</strong> is built on the belief that beauty care should be an empowering and pampering experience. Located conveniently in Lahore Cantt, our studio offers a bright, chic, and comforting retreat from daily stress.</p>
+          <p>Whether you need a quick refresh, a stunning hair transformation, or complete royal bridal styling, we use premium techniques and high-end products to bring out your inner glimmer.</p>
+          <a href="https://wa.me/923000000000?text=Hi%20Nazish,%20I'd%20like%20to%20know%20more%20about%20your%20services!" target="_blank" class="btn btn-primary" style="margin-top: 10px;">Connect With Nazish</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. CONTACT / FOOTER SECTION -->
+  <footer id="contact" class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Col 1 -->
+        <div class="footer-col">
+          <a href="#" class="logo" style="margin-bottom: 16px;">
+            <span class="logo-main" style="color: #FFF;">Grace & Glimmer</span>
+            <span class="logo-sub" style="color: var(--secondary);">Sparking With Elegance By Nazish</span>
+          </a>
+          <p>Your premier beauty studio for luxurious haircuts, skin facials, nail care, and bespoke bridal transformations.</p>
+        </div>
+
+        <!-- Col 2 -->
+        <div class="footer-col">
+          <h4>Business Hours</h4>
+          <ul>
+            <li>Monday - Saturday: 11:00 AM - 8:00 PM</li>
+            <li>Sunday: 1:00 PM - 7:00 PM</li>
+            <li style="color: var(--accent); font-weight: 600;">*Bridal appointments available by request</li>
+          </ul>
+        </div>
+
+        <!-- Col 3 -->
+        <div class="footer-col">
+          <h4>Our Location</h4>
+          <div class="contact-item">
+            <span class="contact-icon">📍</span>
+            <span>Shop # 65 Lahore Cantt, Lahore, Pakistan</span>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">💬</span>
+            <span>WhatsApp Booking Available 24/7</span>
+          </div>
+          <div style="margin-top: 16px;">
+            <a href="https://wa.me/923000000000?text=Hi%20Grace%20%26%20Glimmer,%20I'd%20like%20to%20book%20an%20appointment." target="_blank" class="btn btn-whatsapp" style="padding: 10px 20px; font-size: 0.9rem;">
+              <span>📲</span> Chat on WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2025 Grace & Glimmer By Nazish. All Rights Reserved. Designed with Elegance.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
